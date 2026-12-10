@@ -49,7 +49,7 @@ function ConfidencePathway() {
   const [active, setActive] = useState(0);
   return (
     <div className="bg-white rounded-2xl p-7 border border-[#E6EDF1] shadow-[0_2px_20px_rgba(10,31,68,0.04)] h-full flex flex-col">
-      <h3 className="text-2xl font-bold text-[#0A1F44] mb-1 tracking-tight">
+      <h3 className="text-2xl font-semibold text-foreground mb-1 tracking-tight">
         {ar ? "نبني الثقة، لا الإحباط." : "Build Confidence, Not Frustration."}
       </h3>
       <p className="text-sm text-slate-600 mb-6">
@@ -68,7 +68,7 @@ function ConfidencePathway() {
               onMouseEnter={() => setActive(i)}
               className={`w-full text-left rounded-xl border transition-all ${
                 isActive
-                  ? "border-primary bg-[#F0F8FF] shadow-sm"
+                  ? "border-primary bg-chip shadow-sm"
                   : "border-[#E6EDF1] bg-white hover:border-primary/40"
               }`}
             >
@@ -77,7 +77,7 @@ function ConfidencePathway() {
                   className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
                     isActive
                       ? "bg-primary text-white"
-                      : "bg-[#F0F8FF] text-primary"
+                      : "bg-chip text-primary"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -87,7 +87,7 @@ function ConfidencePathway() {
                     <span className="text-xs font-semibold text-slate-400">
                       0{i + 1}
                     </span>
-                    <span className="font-bold text-[#0A1F44]">{ar ? s.keyAr : s.key}</span>
+                    <span className="font-bold text-foreground">{ar ? s.keyAr : s.key}</span>
                   </div>
                   {isActive && (
                     <p className="text-sm text-slate-600 mt-1.5 leading-relaxed animate-fade-in">
@@ -111,14 +111,14 @@ function CollaborativeCoding() {
   const isOld = mode === "Old";
   return (
     <div className="bg-white rounded-2xl px-5 py-7 border border-[#E6EDF1] shadow-[0_2px_20px_rgba(10,31,68,0.04)] h-full flex flex-col">
-      <h3 className="text-2xl font-bold text-[#0A1F44] mb-1 tracking-tight">
+      <h3 className="text-2xl font-semibold text-foreground mb-1 tracking-tight">
         {ar ? "حلّ المشكلات في الوقت الفعلي." : "Real-Time Problem Solving."}
       </h3>
       <p className="text-sm text-slate-600 mb-6">
         {ar ? "لا نعرض الإجابة النهائية فقط، بل نعلّمهم كيف يفكّرون." : "We don't just show the final answer. We teach them how to think."}
       </p>
 
-      <div className="relative bg-[#F0F8FF] rounded-full p-1.5 grid grid-cols-2 mb-6">
+      <div className="relative bg-chip rounded-full p-1.5 grid grid-cols-2 mb-6">
         <span
           className={`absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-6px)] rounded-full bg-white shadow-[0_2px_10px_rgba(5,111,236,0.15)] border border-[#E6EDF1] transition-transform duration-300 ease-out ${
             isOld ? "translate-x-0" : "translate-x-full"
@@ -148,7 +148,7 @@ function CollaborativeCoding() {
         >
           <Bug className="w-6 h-6" />
         </div>
-        <Repeat className="w-5 h-5 text-[#F56A00]" />
+        <Repeat className="w-5 h-5 text-accent-ink" />
         <div
           className={`w-14 h-14 rounded-2xl flex items-center justify-center text-white transition-all duration-500 ${
             !isOld ? "bg-primary scale-110 shadow-lg shadow-blue-500/20" : "bg-slate-200 text-slate-400"
@@ -160,7 +160,7 @@ function CollaborativeCoding() {
 
       <div
         key={mode}
-        className="bg-[#F0F8FF] rounded-xl p-5 flex-1 animate-fade-in"
+        className="bg-chip rounded-xl p-5 flex-1 animate-fade-in"
       >
         <div className="text-sm font-bold text-primary mb-2">
           {ar
@@ -211,7 +211,7 @@ function RealWorldCreators() {
   const [active, setActive] = useState(0);
   return (
     <div className="bg-white rounded-2xl p-7 border border-[#E6EDF1] shadow-[0_2px_20px_rgba(10,31,68,0.04)] h-full flex flex-col">
-      <h3 className="text-2xl font-bold text-[#0A1F44] mb-1 tracking-tight">
+      <h3 className="text-2xl font-semibold text-foreground mb-1 tracking-tight">
         {ar ? "من مستهلكين إلى صنّاع." : "From Consumers to Creators."}
       </h3>
       <p className="text-sm text-slate-600 mb-6">
@@ -239,7 +239,7 @@ function RealWorldCreators() {
                 <div
                   className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 border-2 ${
                     isActive
-                      ? "bg-[#F56A00] border-[#F56A00] text-white scale-110 shadow-lg shadow-orange-500/30"
+                      ? "bg-accent border-accent text-white scale-110 shadow-lg shadow-orange-500/30"
                       : isPast
                       ? "bg-primary border-primary text-white"
                       : "bg-white border-[#E6EDF1] text-slate-400 group-hover:border-primary"
@@ -249,7 +249,7 @@ function RealWorldCreators() {
                 </div>
                 <span
                   className={`text-xs font-bold transition-colors ${
-                    isActive ? "text-[#F56A00]" : "text-[#0A1F44]"
+                    isActive ? "text-accent-ink" : "text-foreground"
                   }`}
                 >
                   {ar ? n.keyAr : n.key}
@@ -262,7 +262,7 @@ function RealWorldCreators() {
 
       <div
         key={active}
-        className="bg-[#F0F8FF] rounded-xl p-5 flex-1 animate-fade-in"
+        className="bg-chip rounded-xl p-5 flex-1 animate-fade-in"
       >
         <div className="text-sm font-bold text-primary mb-2">
           {ar ? JOURNEY_NODES[active].keyAr : JOURNEY_NODES[active].key}
@@ -282,7 +282,7 @@ export function EducationalApproach() {
     <section className="py-20 sm:py-24 px-4 sm:px-6 bg-white">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-14 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0A1F44] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground tracking-tight mb-4">
             {ar ? "كيف نعلّم، لا ماذا نعلّم فقط." : "How We Teach, Not Just What."}
           </h2>
           <p className="text-slate-600 text-lg max-w-2xl mx-auto">

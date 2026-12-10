@@ -2,7 +2,7 @@ import { withBase } from "@/lib/base";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ChevronDown, Menu } from "lucide-react";
-import ischoolLogo from "@/assets/ischool-logo.webp";
+import ischoolLogo from "@/assets/ischool-logo-white.svg";
 import { useLang } from "@/components/i18n/LanguageContext";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { GRADES } from "@/lib/curriculum";
@@ -71,11 +71,11 @@ export function SiteHeader() {
   const isCurriculumActive = currentPath.startsWith("/grade-");
 
   return (
-    <header className="sm:px-6 md:px-8 sm:pt-4" data-pdf-hide>
-      <div className="relative max-w-7xl mx-auto bg-card/95 backdrop-blur border border-[#E6EDF1] rounded-none sm:rounded-full border-x-0 sm:border-x px-4 sm:px-5 md:px-8 py-3 flex items-center gap-2 sm:gap-4 md:gap-8 shadow-sm">
+    <header className="site-header sticky top-0 z-40 bg-primary text-white" data-pdf-hide>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3 flex items-center gap-2 sm:gap-4 md:gap-8">
         <Link
           to="/"
-          className="flex items-center shrink-0 hover:opacity-80 transition-opacity"
+          className="flex items-center shrink-0 rounded-lg hover:opacity-90 transition-opacity"
         >
           <img src={ischoolLogo} alt="iSchool" className="h-7 sm:h-8 md:h-9 w-auto" />
         </Link>
@@ -90,10 +90,9 @@ export function SiteHeader() {
             <PopoverTrigger
               aria-current={isCurriculumActive ? "page" : undefined}
               className={
-                "relative inline-flex items-center gap-1 font-semibold text-sm px-3 py-2 rounded-full transition-colors outline-none " +
-                (isCurriculumActive
-                  ? "text-primary bg-primary/5"
-                  : "text-foreground hover:text-primary hover:bg-primary/5")
+                "relative inline-flex items-center gap-1.5 font-semibold text-[15px] min-h-11 px-4 py-2 rounded-full text-white transition-colors " +
+                (isCurriculumActive ? "bg-white/15" : "hover:bg-white/15") +
+                " data-[state=open]:bg-white/20"
               }
             >
               {curriculumLabel}
@@ -102,7 +101,7 @@ export function SiteHeader() {
             <PopoverContent
               align="center"
               sideOffset={12}
-              className="w-max max-w-[95vw] p-6 bg-card border border-[#E6EDF1] rounded-2xl shadow-pop"
+              className="w-max max-w-[95vw] p-6 bg-card border border-border rounded-3xl shadow-raise"
             >
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-5">
                 {GRADES.map((grade) => {
@@ -117,7 +116,7 @@ export function SiteHeader() {
                         onClick={(e) => onGradeClick(e, to)}
                         className="block group"
                       >
-                        <div className="text-sm font-bold uppercase tracking-wide text-accent">
+                        <div className="text-sm font-semibold text-accent-ink">
                           {gradeLabel}
                         </div>
                         <div className="text-lg font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
@@ -152,10 +151,10 @@ export function SiteHeader() {
           <LanguageToggle />
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger
-              className="lg:hidden inline-flex items-center justify-center text-foreground hover:text-primary transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-white hover:bg-white/15 transition-colors"
               aria-label={lang === "ar" ? "القائمة" : "Menu"}
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-6 h-6" />
             </SheetTrigger>
             <SheetContent side={lang === "ar" ? "left" : "right"} className="w-80 overflow-y-auto">
               <SheetTitle className="mb-4">
@@ -179,7 +178,7 @@ export function SiteHeader() {
                             (active ? "text-primary" : "text-foreground hover:text-primary")
                           }
                         >
-                          <span className="block text-[10px] uppercase tracking-wider text-accent font-semibold">
+                          <span className="block text-xs text-accent-ink font-semibold">
                             {gradeLabel}
                           </span>
                           {name}

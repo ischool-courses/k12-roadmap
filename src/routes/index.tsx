@@ -128,24 +128,20 @@ function HomePage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F0F8FF]">
+    <main className="min-h-screen bg-ice">
       <SiteHeader />
 
       {/* HERO */}
       <section
-        className="relative overflow-hidden py-20 sm:py-24 md:py-28"
-        style={{
-          background:
-            "radial-gradient(1100px 500px at 50% -10%, #DDEEFF 0%, transparent 60%), linear-gradient(to bottom, #F0F8FF 0%, #FFFFFF 100%)",
-        }}
+        className="home-hero relative overflow-hidden bg-primary text-white py-20 sm:py-24 md:py-28"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-          <h1 className="text-[34px] sm:text-[48px] md:text-[60px] lg:text-[72px] font-bold leading-[1.08] tracking-tight text-[#0A1F44] mb-7 text-balance">
+          <h1 className="text-[34px] sm:text-[48px] md:text-[60px] lg:text-[72px] font-semibold leading-[1.12] tracking-tight text-white mb-7 text-balance">
             <span className="block">{ar ? "جيل اليوم." : "Today's Generation."}</span>
-            <span className="block text-primary">{ar ? "قادة تكنولوجيا الغد." : "Tomorrow's Tech Leaders."}</span>
+            <span className="block text-yellow">{ar ? "قادة تكنولوجيا الغد." : "Tomorrow's Tech Leaders."}</span>
           </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto mb-10 text-pretty">
+          <p className="text-base sm:text-lg md:text-xl text-white/90 font-medium leading-relaxed max-w-2xl mx-auto mb-10 text-pretty">
             {ar
               ? "من البرمجة بالكتل إلى الذكاء الاصطناعي وهندسة الألعاب ثلاثية الأبعاد. استكشف أشمل خريطة تعليمية للبرمجة والتكنولوجيا في مراحل K-12، مصمَّمة لتحويل وقت الشاشة إلى مهارات احترافية."
               : "From block-based logic to Artificial Intelligence and 3D Game Engineering. Explore the most comprehensive K-12 coding and technology roadmap designed to turn screen time into professional skills."}
@@ -154,14 +150,14 @@ function HomePage() {
             <button
               type="button"
               onClick={scrollToJourney}
-              className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 bg-[#F56A00] text-white font-semibold text-base hover:bg-[#E55F00] transition-all shadow-lg shadow-orange-500/20 hover:shadow-orange-500/30 hover:-translate-y-0.5"
+              className="btn-raise btn-orange inline-flex items-center gap-2 rounded-full min-h-12 px-7 py-3.5 bg-accent text-white font-semibold text-base"
             >
               {ar ? "استكشف المنهج" : "Explore the Curriculum"}
               <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </button>
             <Link
               to="/grade-1"
-              className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 bg-white text-[#0A1F44] font-semibold text-base border-2 border-[#0A1F44]/10 hover:border-[#0A1F44]/30 transition-all hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-full min-h-12 px-7 py-3.5 bg-transparent text-white font-semibold text-base border-2 border-white/70 hover:bg-white/12 transition-colors"
             >
               {ar ? "ابدأ من الصفّ الأول" : "Start at Grade 1"}
             </Link>
@@ -177,12 +173,12 @@ function HomePage() {
               <li key={g.g}>
                 <Link
                   to={`/grade-${g.g}` as "/grade-1"}
-                  className="group flex h-full flex-col gap-1 rounded-2xl border border-[#E6EDF1] bg-white/80 px-3 py-3 text-start transition-[border-color,background-color,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white hover:shadow-soft focus-visible:border-primary"
+                  className="grade-tile group flex h-full flex-col gap-1 rounded-2xl bg-white px-3 py-3 text-start"
                 >
-                  <span className="text-xs font-semibold tabular-nums text-[#B04A00]">
+                  <span className="text-xs font-semibold tabular-nums text-accent-ink">
                     {ar ? `الصفّ ${g.g}` : `Grade ${g.g}`}
                   </span>
-                  <span className="text-[13px] sm:text-sm font-semibold leading-snug text-[#0A1F44] group-hover:text-primary">
+                  <span className="text-[13px] sm:text-sm font-semibold leading-snug text-foreground group-hover:text-primary">
                     {ar ? g.ar : g.en}
                   </span>
                   <span
@@ -205,7 +201,7 @@ function HomePage() {
       <section className="py-20 sm:py-24 px-4 sm:px-6 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14 sm:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0A1F44] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground tracking-tight">
               {ar ? "مختلفون بالتصميم." : "Built different. By design."}
             </h2>
           </div>
@@ -213,12 +209,12 @@ function HomePage() {
             {PILLARS.map((p) => (
               <div
                 key={p.title}
-                className="group bg-white rounded-2xl p-8 border border-[#E6EDF1] shadow-[0_2px_20px_rgba(10,31,68,0.04)] hover:shadow-[0_12px_40px_rgba(10,31,68,0.08)] hover:-translate-y-1 transition-all duration-300"
+                className="group bg-white rounded-3xl p-8 border border-border shadow-soft hover:shadow-pop hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="w-14 h-14 rounded-2xl bg-[#F0F8FF] text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                <div className="w-14 h-14 rounded-2xl bg-chip text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
                   <p.icon className="w-7 h-7" />
                 </div>
-                <h3 className="text-xl font-bold text-[#0A1F44] mb-3">{ar ? p.titleAr : p.title}</h3>
+                <h3 className="text-xl font-semibold text-foreground mb-3">{ar ? p.titleAr : p.title}</h3>
                 <p className="text-slate-600 leading-relaxed">{ar ? p.descAr : p.desc}</p>
               </div>
             ))}
@@ -229,11 +225,11 @@ function HomePage() {
       {/* JOURNEY */}
       <section
         ref={journeyRef}
-        className="py-20 sm:py-24 px-4 sm:px-6 bg-[#F0F8FF]"
+        className="py-20 sm:py-24 px-4 sm:px-6 bg-ice"
       >
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14 sm:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0A1F44] tracking-tight mb-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground tracking-tight mb-4">
               {ar ? "ستّة مستويات. خارطة طريق واحدة." : "Six Levels. One Roadmap."}
             </h2>
             <p className="text-slate-600 text-lg max-w-2xl mx-auto">
@@ -244,7 +240,7 @@ function HomePage() {
             {PHASES.map((phase, idx) => (
               <div
                 key={phase.title}
-                className="group relative bg-white rounded-2xl p-8 sm:p-10 border border-[#E6EDF1] shadow-[0_2px_20px_rgba(10,31,68,0.04)] hover:shadow-[0_20px_50px_rgba(10,31,68,0.1)] hover:-translate-y-1 transition-[transform,box-shadow] duration-300 ease-out flex flex-col"
+                className="group relative bg-white rounded-2xl p-8 sm:p-10 border border-border shadow-[0_2px_20px_rgba(10,31,68,0.04)] hover:shadow-[0_20px_50px_rgba(10,31,68,0.1)] hover:-translate-y-1 transition-[transform,box-shadow] duration-300 ease-out flex flex-col"
               >
                 <div className="relative flex flex-1 flex-col">
                   <div className="flex items-center gap-4 mb-5">
@@ -252,7 +248,7 @@ function HomePage() {
                       <phase.icon className="w-7 h-7" />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-[#0A1F44]">
+                      <div className="text-sm font-semibold text-foreground">
                         {ar ? `المستوى ${idx + 1}` : `Level ${idx + 1}`}
                       </div>
                       <div className="text-sm font-medium text-slate-600">
@@ -260,7 +256,7 @@ function HomePage() {
                       </div>
                     </div>
                   </div>
-                  <h3 className="text-2xl sm:text-[28px] leading-tight font-bold text-[#0A1F44] mb-3 tracking-tight text-balance">
+                  <h3 className="text-2xl sm:text-[28px] leading-tight font-semibold text-foreground mb-3 tracking-tight text-balance">
                     {ar ? phase.titleAr : phase.title}
                   </h3>
                   <p className="text-slate-600 leading-relaxed mb-6">{ar ? phase.descAr : phase.desc}</p>
@@ -269,7 +265,7 @@ function HomePage() {
                       <Link
                         key={g}
                         to={`/grade-${g}` as "/grade-1"}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#F0F8FF] hover:bg-primary hover:text-white text-primary px-3.5 py-1.5 text-sm font-semibold transition-colors"
+                        className="inline-flex items-center gap-1 rounded-full bg-ice hover:bg-primary hover:text-white text-primary px-3.5 py-1.5 text-sm font-semibold transition-colors"
                       >
                         {ar ? `الصفّ ${g}` : `Grade ${g}`}
                       </Link>
@@ -292,7 +288,7 @@ function HomePage() {
       <section className="py-20 sm:py-24 px-4 sm:px-6 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0A1F44] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground tracking-tight">
               {ar ? "أتقن أدوات المهنة" : "Master the Tools of the Trade"}
             </h2>
           </div>
@@ -307,7 +303,7 @@ function HomePage() {
                     key={i}
                     role={i < TECH_STACK.length ? "listitem" : undefined}
                     aria-hidden={i >= TECH_STACK.length || undefined}
-                    className="shrink-0 px-7 py-4 rounded-2xl bg-[#F0F8FF] border border-[#E6EDF1] text-[#0A1F44] font-semibold text-lg hover:bg-primary hover:text-white hover:border-primary hover:-translate-y-1 transition-all duration-300 cursor-default"
+                    className="shrink-0 px-7 py-4 rounded-2xl bg-white border border-border text-foreground font-semibold text-lg shadow-soft hover:bg-primary hover:text-white hover:border-primary hover:-translate-y-1 transition-all duration-300 cursor-default"
                   >
                     {tech}
                   </div>
@@ -319,17 +315,17 @@ function HomePage() {
       </section>
 
       {/* Footer CTA */}
-      <section className="py-16 px-4 sm:px-6 bg-[#0A1F44] text-white text-center">
+      <section className="py-16 sm:py-20 px-4 sm:px-6 bg-deep text-white text-center">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-4">
             {ar ? "جاهز لبدء الرحلة؟" : "Ready to start the journey?"}
           </h2>
-          <p className="text-white/70 mb-8">
+          <p className="text-white/85 font-medium mb-8">
             {ar ? "اختر صفّاً واستكشف المنهج الكامل بمشاريعه وأدواته." : "Pick a grade and explore the complete curriculum, projects, and tools."}
           </p>
           <Link
             to="/grade-1"
-            className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 bg-[#F56A00] text-white font-semibold hover:bg-[#E55F00] transition-all shadow-lg hover:-translate-y-0.5"
+            className="btn-raise btn-orange inline-flex items-center gap-2 rounded-full min-h-12 px-7 py-3.5 bg-accent text-white font-semibold"
           >
             {ar ? "ابدأ من الصفّ الأول" : "Start at Grade 1"}
             <ArrowRight className="w-4 h-4 rtl:rotate-180" />

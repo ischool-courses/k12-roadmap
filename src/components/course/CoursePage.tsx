@@ -257,7 +257,7 @@ function Loop({ course }: { course: Course }) {
   // Blue for the human base, orange for AI, navy for the human audit.
   const tones = [
     { bar: "bg-primary", ink: "text-primary", tile: "bg-primary-soft" },
-    { bar: "bg-accent", ink: "text-[#B04A00]", tile: "bg-accent-soft" },
+    { bar: "bg-accent", ink: "text-accent-ink", tile: "bg-accent-soft" },
     { bar: "bg-foreground", ink: "text-foreground", tile: "bg-muted" },
   ];
 
@@ -270,7 +270,7 @@ function Loop({ course }: { course: Course }) {
             as="div"
             defaultValue={loop.eyebrow.en}
             valueAr={loop.eyebrow.ar}
-            className="inline-flex items-center rounded-full bg-accent-soft text-[#B04A00] font-semibold text-sm px-4 py-1.5 mb-5"
+            className="inline-flex items-center rounded-full bg-accent-soft text-accent-ink font-semibold text-sm px-4 py-1.5 mb-5"
           />
           <h2 className={H2}>
             <EditableText id={`${k}-title-1`} as="span" defaultValue={loop.title[0].en} valueAr={loop.title[0].ar} className="block" />
@@ -516,7 +516,7 @@ function SessionList({ project }: { project: Project }) {
         {project.sessions.map((s) => (
           <li key={s.n} className="p-5 sm:p-6 grid grid-cols-[auto_1fr] gap-x-4">
             <span
-              className="grid place-items-center w-9 h-9 rounded-full bg-accent-soft text-[#B04A00] text-sm font-bold tabular-nums"
+              className="grid place-items-center w-9 h-9 rounded-full bg-accent-soft text-accent-ink text-sm font-bold tabular-nums"
               aria-label={lang === "ar" ? `الحصّة ${s.n}` : `Session ${s.n}`}
             >
               {s.n}

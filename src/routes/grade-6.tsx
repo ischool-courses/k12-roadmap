@@ -333,7 +333,7 @@ function ModuleNavToggle({
             aria-label={label}
             aria-current={isActive ? "true" : undefined}
             className={
-              "inline-flex items-center justify-center rounded-full whitespace-nowrap font-semibold text-sm text-[#F56A00] border border-[oklch(0.88_0.06_60)] bg-accent-soft overflow-hidden h-9 " +
+              "inline-flex items-center justify-center rounded-full whitespace-nowrap font-semibold text-sm text-accent-ink border border-[oklch(0.88_0.06_60)] bg-accent-soft overflow-hidden h-9 " +
               (isActive ? "px-3.5" : "w-9 px-0")
             }
           >

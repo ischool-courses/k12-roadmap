@@ -36,10 +36,10 @@ export function BeyondTheScreen() {
   const { lang } = useLang();
   const ar = lang === "ar";
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-6 bg-[#F0F8FF]">
+    <section className="py-20 sm:py-24 px-4 sm:px-6 bg-ice">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-14 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0A1F44] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground tracking-tight mb-4">
             {ar ? "نُعلّمهم البرمجة. فيتعلّمون كيف يفكّرون." : "We teach code. They learn how to think."}
           </h2>
           <p className="text-slate-600 text-lg max-w-2xl mx-auto">
@@ -53,10 +53,10 @@ export function BeyondTheScreen() {
               key={s.title}
               className="group bg-white rounded-2xl p-7 border border-[#E6EDF1] shadow-[0_2px_20px_rgba(10,31,68,0.04)] hover:shadow-[0_12px_40px_rgba(10,31,68,0.08)] hover:-translate-y-1 transition-all duration-300"
             >
-              <div className="w-14 h-14 rounded-2xl bg-[#F0F8FF] text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-white transition-colors">
+              <div className="w-14 h-14 rounded-2xl bg-chip text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-white transition-colors">
                 <s.icon className="w-7 h-7" />
               </div>
-              <h3 className="text-xl font-bold text-[#0A1F44] mb-2.5 tracking-tight">
+              <h3 className="text-xl font-semibold text-foreground mb-2.5 tracking-tight">
                 {ar ? s.titleAr : s.title}
               </h3>
               <p className="text-slate-600 leading-relaxed text-sm">{ar ? s.descAr : s.desc}</p>

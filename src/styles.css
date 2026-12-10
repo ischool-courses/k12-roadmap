@@ -71,42 +71,63 @@
 :root {
   --radius: 1rem;
 
-  /* iSchool brand palette: #056FEC blue, #FF7F1C orange, #FFD700 yellow */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.262 0.072 268); /* #1F2A55 */
+  /* iSchool brand palette (brand.ischooltech.com V1.0): Blue 60 · Orange 30 · Yellow 10 */
+  --brand-blue: #056FEC;
+  --brand-deep: #043FAD;
+  --brand-sky: #05ACFF;
+  --brand-orange: #FF7F1C;
+  --brand-orange-deep: #C76316;
+  --brand-yellow: #FFD700;
+  --brand-navy: #1F2A55;
+  --brand-ice: #F7FAFF;
+  --brand-chip: #EAF3FF;
+  --brand-ledge: #E1ECFA;     /* the raised edge under white cards */
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.09 260);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.09 260);
+  --background: #FFFFFF;
+  --foreground: var(--brand-navy);
 
-  --primary: oklch(0.58 0.22 256);          /* iSchool blue #056FEC */
-  --primary-foreground: oklch(1 0 0);
-  --primary-soft: oklch(0.9565 0.0167 230.91); /* #E6F3FA light blue */
-  --secondary: oklch(0.93 0.04 240);        /* #CAE2F0 */
-  --secondary-foreground: oklch(0.30 0.16 258); /* #043FAD deep */
-  --muted: oklch(0.97 0.02 240);
+  --card: #FFFFFF;
+  --card-foreground: var(--brand-navy);
+  --popover: #FFFFFF;
+  --popover-foreground: var(--brand-navy);
+
+  --primary: var(--brand-blue);
+  --primary-foreground: #FFFFFF;
+  --primary-soft: #E6F3FA;
+  --secondary: #CAE2F0;
+  --secondary-foreground: var(--brand-deep);
+  --muted: var(--brand-ice);
   --muted-foreground: #4B6577;
-  --accent: oklch(0.71 0.18 50);            /* iSchool orange #FF7F1C */
-  --accent-foreground: oklch(1 0 0);
-  --accent-soft: oklch(0.9616 0.0236 59.40); /* #FFEFE3 light orange */
-  --yellow: oklch(0.88 0.17 95);            /* iSchool yellow #FFD700 */
-  --destructive: oklch(0.6 0.22 25);
-  --destructive-foreground: oklch(1 0 0);
+  --accent: var(--brand-orange);
+  --accent-foreground: #FFFFFF;
+  --accent-ink: #B4560C;      /* orange for small text: 4.9:1 on white */
+  --accent-soft: #FFEFE3;
+  --yellow: var(--brand-yellow);
+  --destructive: #DE1F1F;
+  --destructive-foreground: #FFFFFF;
   --border: #E6EDF1;
-  --input: oklch(0.93 0.03 240);
-  --ring: oklch(0.58 0.22 256);
+  --input: #B1D1E6;
+  --ring: var(--brand-blue);
 
-  --grid-line: oklch(0.93 0.03 240);
-  --path-line: oklch(0.58 0.22 256);
+  --grid-line: #E6EDF1;
+  --path-line: var(--brand-blue);
 
-  --shadow-soft: 0 1px 2px oklch(0.2 0.05 260 / 0.04), 0 8px 24px -12px oklch(0.2 0.05 260 / 0.08);
-  --shadow-pop: 0 4px 12px -2px oklch(0.2 0.05 260 / 0.08), 0 20px 40px -16px oklch(0.2 0.05 260 / 0.12);
+  /* Brand depth: a solid raised ledge (as on the brand's highlighter and tiles)
+     plus one soft ambient shadow so it still reads as light, not a sticker. */
+  --shadow-soft: 0 6px 0 var(--brand-ledge), 0 18px 32px -24px rgb(4 63 173 / 0.28);
+  --shadow-pop: 0 8px 0 #D3E3F8, 0 26px 44px -24px rgb(4 63 173 / 0.38);
+  --shadow-raise: 0 10px 0 #D3E3F8, 0 30px 60px -28px rgb(4 63 173 / 0.45);
 
-  --transition-bounce: all 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: all 0.35s var(--ease-out);
 }
 
 @theme inline {
+  --color-deep: var(--brand-deep);
+  --color-sky: var(--brand-sky);
+  --color-ice: var(--brand-ice);
+  --color-chip: var(--brand-chip);
+  --color-accent-ink: var(--accent-ink);
   --color-primary-soft: var(--primary-soft);
   --color-accent-soft: var(--accent-soft);
   --color-yellow: var(--yellow);
@@ -143,26 +164,36 @@
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: "Somar Rounded", system-ui, sans-serif;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     font-weight: 600;
     text-wrap: balance;
   }
   p, li { text-wrap: pretty; }
   html { scroll-padding-top: 6rem; }
   ::selection {
-    background: oklch(0.58 0.22 256 / 0.18);
-    color: var(--color-foreground);
+    background: var(--brand-yellow);
+    color: var(--brand-navy);
   }
   :focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 3px solid var(--color-primary);
     outline-offset: 3px;
-    border-radius: 0.5rem;
   }
-  a { text-underline-offset: 0.2em; }
+  /* On brand-blue and orange surfaces the ring turns yellow, as in the brand system */
+  .site-header :focus-visible,
+  .bg-primary:focus-visible, .bg-primary :focus-visible,
+  .bg-accent:focus-visible, .bg-accent :focus-visible {
+    outline-color: var(--brand-yellow);
+  }
+  a { text-underline-offset: 0.25em; text-decoration-thickness: 0.08em; }
   html {
-    scrollbar-color: oklch(0.8 0.05 245) transparent;
+    scrollbar-color: #B1D1E6 var(--brand-ice);
     scrollbar-width: thin;
   }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--brand-ice); }
+  ::-webkit-scrollbar-thumb { background: #B1D1E6; border-radius: 999px; border: 2px solid var(--brand-ice); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--brand-blue); }
+  input, textarea { caret-color: var(--brand-blue); }
   button, input, textarea, select, optgroup {
     font-family: inherit;
   }
@@ -193,20 +224,22 @@
 @layer utilities {
   .shadow-soft { box-shadow: var(--shadow-soft); }
   .shadow-pop { box-shadow: var(--shadow-pop); }
+  .shadow-raise { box-shadow: var(--shadow-raise); }
   .transition-bounce { transition: var(--transition-bounce); }
 
   .module-chip {
     background: var(--accent-soft);
     color: #A64600;
-    border: 1px solid oklch(0.88 0.06 60);
+    border: 1px solid #FFD9BD;
     font-weight: 600;
+    box-shadow: 0 3px 0 #FFD9BD;
   }
   .font-mono-eyebrow {
     font-family: "Somar Rounded", system-ui, sans-serif;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--accent);
+    color: var(--accent-ink);
   }
 
   /* Editable region styling */
@@ -288,3 +321,55 @@
   .animate-marquee, .animate-float, .pulse-ring { animation: none !important; }
   *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ------------------------------------------------------------------
+   Brand surfaces (outside @layer so they settle the shared utilities)
+   The iSchool system raises things on a solid ledge in a deeper shade
+   of their own colour: pill buttons, the orange callout, white tiles.
+   ------------------------------------------------------------------ */
+.bg-primary.shadow-pop {
+  box-shadow: 0 4px 0 var(--brand-deep), 0 16px 28px -16px rgb(4 63 173 / 0.6);
+}
+:is(button, a).bg-primary.shadow-pop {
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), opacity 0.2s;
+}
+:is(button, a).bg-primary.shadow-pop:hover:not(:disabled) {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--brand-deep), 0 20px 32px -16px rgb(4 63 173 / 0.65);
+}
+:is(button, a).bg-primary.shadow-pop:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--brand-deep);
+}
+.bg-accent.shadow-pop {
+  box-shadow: 0 6px 0 var(--brand-orange-deep), 0 20px 32px -18px rgb(199 99 22 / 0.6);
+}
+.rounded-full.shadow-pop:not(.bg-primary):not(.bg-accent) {
+  box-shadow: 0 4px 0 #D3E3F8, 0 12px 22px -14px rgb(4 63 173 / 0.35);
+}
+
+/* Header: one solid brand-blue bar, white logo, as on brand.ischooltech.com */
+.site-header {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.12), 0 10px 30px -20px rgb(4 63 173 / 0.7);
+}
+
+/* Pill button raised on its own deeper shade; presses down on click */
+.btn-raise {
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background-color 0.2s;
+}
+.btn-orange { box-shadow: 0 4px 0 var(--brand-orange-deep), 0 16px 28px -16px rgb(199 99 22 / 0.7); }
+.btn-orange:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--brand-orange-deep), 0 20px 32px -16px rgb(199 99 22 / 0.7); }
+.btn-orange:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--brand-orange-deep); }
+
+/* Home: grade tiles sit on the blue hero as raised white keys */
+.grade-tile {
+  box-shadow: 0 5px 0 var(--brand-deep);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+.grade-tile:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--brand-deep); }
+.grade-tile:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--brand-deep); }
+.home-hero { background:
+  radial-gradient(900px 420px at 85% -10%, rgb(5 172 255 / 0.45), transparent 60%),
+  radial-gradient(700px 380px at 0% 110%, rgb(4 63 173 / 0.55), transparent 60%),
+  var(--brand-blue); }
