@@ -1,0 +1,290 @@
+@import "tw-animate-css";
+@import "tailwindcss" source(none);
+
+@font-face {
+  font-family: "Somar Rounded";
+  src: url("./assets/fonts/SomarRounded-Regular.woff2") format("woff2");
+  font-weight: 100 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Somar Rounded";
+  src: url("./assets/fonts/SomarRounded-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Somar Rounded";
+  src: url("./assets/fonts/SomarRounded-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Somar Rounded";
+  src: url("./assets/fonts/SomarRounded-Bold.woff2") format("woff2");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-stage-1: var(--stage-1);
+  --color-stage-2: var(--stage-2);
+  --color-stage-3: var(--stage-3);
+  --color-stage-4: var(--stage-4);
+  --font-display: "Somar Rounded", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* iSchool brand palette: #056FEC blue, #FF7F1C orange, #FFD700 yellow */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.262 0.072 268); /* #1F2A55 */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.09 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.09 260);
+
+  --primary: oklch(0.58 0.22 256);          /* iSchool blue #056FEC */
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(0.9565 0.0167 230.91); /* #E6F3FA light blue */
+  --secondary: oklch(0.93 0.04 240);        /* #CAE2F0 */
+  --secondary-foreground: oklch(0.30 0.16 258); /* #043FAD deep */
+  --muted: oklch(0.97 0.02 240);
+  --muted-foreground: #4B6577;
+  --accent: oklch(0.71 0.18 50);            /* iSchool orange #FF7F1C */
+  --accent-foreground: oklch(1 0 0);
+  --accent-soft: oklch(0.9616 0.0236 59.40); /* #FFEFE3 light orange */
+  --yellow: oklch(0.88 0.17 95);            /* iSchool yellow #FFD700 */
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: #E6EDF1;
+  --input: oklch(0.93 0.03 240);
+  --ring: oklch(0.58 0.22 256);
+
+  --grid-line: oklch(0.93 0.03 240);
+  --path-line: oklch(0.58 0.22 256);
+
+  --shadow-soft: 0 1px 2px oklch(0.2 0.05 260 / 0.04), 0 8px 24px -12px oklch(0.2 0.05 260 / 0.08);
+  --shadow-pop: 0 4px 12px -2px oklch(0.2 0.05 260 / 0.08), 0 20px 40px -16px oklch(0.2 0.05 260 / 0.12);
+
+  --transition-bounce: all 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@theme inline {
+  --color-primary-soft: var(--primary-soft);
+  --color-accent-soft: var(--accent-soft);
+  --color-yellow: var(--yellow);
+}
+
+.dark {
+  --background: oklch(0.18 0.04 265);
+  --foreground: oklch(0.96 0.01 250);
+  --card: oklch(0.24 0.05 265);
+  --card-foreground: oklch(0.96 0.01 250);
+  --popover: oklch(0.24 0.05 265);
+  --popover-foreground: oklch(0.96 0.01 250);
+  --primary: oklch(0.72 0.2 255);
+  --primary-foreground: oklch(0.15 0.04 265);
+  --secondary: oklch(0.3 0.05 265);
+  --secondary-foreground: oklch(0.96 0.01 250);
+  --muted: oklch(0.28 0.04 265);
+  --muted-foreground: oklch(0.7 0.03 255);
+  --accent: oklch(0.78 0.18 60);
+  --accent-foreground: oklch(0.18 0.04 265);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.2 255);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Somar Rounded", system-ui, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Somar Rounded", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  p, li { text-wrap: pretty; }
+  html { scroll-padding-top: 6rem; }
+  ::selection {
+    background: oklch(0.58 0.22 256 / 0.18);
+    color: var(--color-foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+  a { text-underline-offset: 0.2em; }
+  html {
+    scrollbar-color: oklch(0.8 0.05 245) transparent;
+    scrollbar-width: thin;
+  }
+  button, input, textarea, select, optgroup {
+    font-family: inherit;
+  }
+  /* Opt-out class for brand/proper names like "mBlock", "iSchool", "FlutterFlow" */
+  h1 .no-capitalize, h2 .no-capitalize, h3 .no-capitalize, h4 .no-capitalize,
+  .no-capitalize {
+    text-transform: none;
+  }
+  /* RTL/Arabic has no concept of capitalization — disable to avoid odd rendering */
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 {
+    text-transform: none;
+    line-height: 1.5;
+  }
+}
+
+/* Unify all gray/muted descriptive text: 14px mobile, 16px desktop, medium weight */
+:where(.text-muted-foreground, .text-slate-600) {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+@media (min-width: 640px) {
+  :where(.text-muted-foreground, .text-slate-600) {
+    font-size: 1rem;
+  }
+}
+
+@layer utilities {
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-pop { box-shadow: var(--shadow-pop); }
+  .transition-bounce { transition: var(--transition-bounce); }
+
+  .module-chip {
+    background: var(--accent-soft);
+    color: #A64600;
+    border: 1px solid oklch(0.88 0.06 60);
+    font-weight: 600;
+  }
+  .font-mono-eyebrow {
+    font-family: "Somar Rounded", system-ui, sans-serif;
+    letter-spacing: 0.02em;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* Editable region styling */
+  [contenteditable="true"] {
+    outline: none;
+    border-radius: 0.5rem;
+    transition: background 0.2s, box-shadow 0.2s;
+    padding: 0.0625rem 0.25rem;
+    margin: -0.0625rem -0.25rem;
+  }
+  [contenteditable="true"]:hover {
+    background: var(--color-primary-soft);
+  }
+  [contenteditable="true"]:focus {
+    background: var(--color-primary-soft);
+    box-shadow: 0 0 0 2px var(--color-primary) inset;
+  }
+}
+
+/* Floating background blobs */
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -30px) scale(1.05); }
+}
+.animate-float { animation: float-slow 12s ease-in-out infinite; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 oklch(0.62 0.22 255 / 0.5); }
+  70% { box-shadow: 0 0 0 18px oklch(0.62 0.22 255 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.62 0.22 255 / 0); }
+}
+.pulse-ring { animation: pulse-ring 2.4s infinite; }
+
+/* Print-to-PDF optimization */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html, body {
+    background: #ffffff !important;
+  }
+  header, nav[aria-label="Grade selection"], footer {
+    display: none !important;
+  }
+  .animate-float, .pulse-ring {
+    animation: none !important;
+  }
+  /* Expand all roadmap module cards in print */
+  [aria-expanded] + div [hidden],
+  details { all: revert; }
+  /* Avoid awkward page splits */
+  section, article, .rounded-3xl, .rounded-2xl {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  a[href]::after { content: ""; }
+}
+
+/* PDF export: hide chrome while html2canvas captures the document */
+.pdf-exporting [data-pdf-hide],
+.pdf-exporting header.sticky,
+.pdf-exporting nav[aria-label="Grade selection"] {
+  display: none !important;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-float, .pulse-ring { animation: none !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
