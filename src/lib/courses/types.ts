@@ -1,4 +1,6 @@
 // Data model for the V2 course pages (Grade 8 Flutter, Grade 9 Web).
+// The layout mirrors the other grade pages: hero, four learning outcomes,
+// tech stack, three-step roadmap, skills, graduation project.
 // Every user-facing string is bilingual. Arabic strings may wrap technical
 // English terms in {{…}} so they render as isolated LTR runs.
 
@@ -22,7 +24,6 @@ export type Project = {
   id: string;
   name: string;
   icon: LucideIcon;
-  tone: "blue" | "orange" | "sky";
   tagline: Bi;
   /** e.g. "S1–S4" */
   range: string;
@@ -30,51 +31,68 @@ export type Project = {
   sessions: Session[];
 };
 
-export type Tool = {
-  name: string;
-  use: Bi;
-  /** Session span, e.g. "S1–S12". */
-  when: string;
-  group: "code" | "ai" | "ship";
-};
+export type Outcome = { icon: string; title: Bi; body: Bi };
 
-export type Skill = { title: Bi; body: Bi };
-
-export type Showcase = {
+export type StackItem = {
+  id: string;
+  /** Logo image URLs, shown side by side in the tile. */
+  logos: string[];
+  tint: string;
   title: Bi;
   body: Bi;
-  points: Bi[];
 };
 
-export type AddOn = {
+export type Skill = { icon: string; title: Bi; body: Bi };
+
+export type CapstoneItem = {
+  id: string;
   title: Bi;
-  body: Bi;
-  sessions: { n: number; title: Bi; focus: Bi; output: Bi }[];
-  note: Bi;
+  intro: Bi;
+  bullets: Bi[];
+  /** A photo or illustration. When absent, a device mockup of `mockProject` is drawn. */
+  image?: string;
+  mockProject?: string;
+  alt: string;
 };
 
 export type Semester = {
   hash: "module-1" | "module-2";
-  chip: Bi;
+  moduleName: Bi;
   title: [Bi, Bi];
   body: Bi;
-  stats: Bi;
+  stats: [Bi, Bi];
+  /** Hero picture. When absent, a device mockup of `heroMock` is drawn. */
+  heroImage?: string;
+  heroMock?: string;
+  heroAlt: string;
+  badge: { label?: Bi; title: Bi };
+
+  outcomesTitle: [Bi, Bi];
+  outcomesBody: Bi;
+  outcomes: Outcome[];
+
+  stackTitle: Bi;
+  stackBody: Bi;
+  stack: StackItem[];
+
+  roadmapTitle: [Bi, Bi];
+  roadmapBody: Bi;
+  roadmapImages?: string[];
   projects: Project[];
-  tools: Tool[];
+
+  skillsTitle: Bi;
+  skillsBody: Bi;
   techSkills: Skill[];
   softSkills: Skill[];
-  showcase: Showcase;
-  addOn?: AddOn;
-};
 
-export type LoopStep = { share?: number; title: Bi; body: Bi };
+  capstoneTitle: [Bi, Bi];
+  capstoneBody: Bi;
+  capstone: CapstoneItem[];
+};
 
 export type Course = {
   grade: number;
   pdfName: string;
-  /** Short name of the course, used in the PDF and head tags. */
-  courseName: Bi;
   frame: "phone" | "browser";
-  loop: { title: Bi; body: Bi; steps: LoopStep[] };
   semesters: [Semester, Semester];
 };

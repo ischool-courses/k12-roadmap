@@ -1,50 +1,70 @@
+// Grade 8 and Grade 9 course pages.
+// The markup deliberately mirrors the hand-written grade pages (see grade-10.tsx)
+// so every grade reads as one site: hero, four learning outcomes, tech stack,
+// three-step roadmap, skills, graduation project. The only addition is a
+// collapsible session-by-session plan under the roadmap, which the PDF export
+// always prints open.
+
 import { useRef, useState, type ReactNode } from "react";
-import { CheckCircle2, Download, GitCommitHorizontal, Presentation, Store } from "lucide-react";
+import { ChevronDown, Download } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { GradePageTitle } from "@/components/GradePageTitle";
 import { PdfExportOverlay } from "@/components/PdfExportOverlay";
+import { ModuleTag } from "@/components/ModuleTag";
+import { VerticalRoadmap } from "@/components/VerticalRoadmap";
+import type { ModuleData } from "@/components/HorizontalRoadmap";
 import { EditableProvider } from "@/components/editable/EditableContext";
 import { EditableText } from "@/components/editable/EditableText";
+import { EditableImage } from "@/components/editable/EditableImage";
 import { LanguageProvider, renderBiDi, useLang, type Lang } from "@/components/i18n/LanguageContext";
 import { exportElementToPdf } from "@/lib/exportPdf";
+import { useIsPdfExporting } from "@/lib/pdfExportState";
 import { cn } from "@/lib/utils";
-import type { Bi, Course, Project, Semester, Skill, Tool } from "@/lib/courses/types";
+import iconLesson from "@/assets/icons/lesson.svg";
+import type { Bi, Course, Project, Semester, Skill } from "@/lib/courses/types";
 
 /* ------------------------------------------------------------------ helpers */
 
 const pick = (b: Bi, lang: Lang): ReactNode => (lang === "ar" ? renderBiDi(b.ar) : b.en);
 
-/** "S1–S4" → "Sessions 1–4" / "الحصص 1–4"; "S3" → "Session 3". */
-function sessionSpan(range: string, lang: Lang): ReactNode {
+/** "S1–S4" → "Sessions 1–4" / "الحصص {{1–4}}". */
+function sessionSpan(range: string, lang: Lang): string {
   const nums = range.replace(/S/g, "");
   const many = /[–,-]/.test(nums);
-  if (lang === "ar")
-    return (
-      <>
-        {many ? "الحصص" : "الحصّة"}{" "}
-        <span dir="ltr" style={{ unicodeBidi: "isolate" }}>
-          {nums}
-        </span>
-      </>
-    );
+  if (lang === "ar") return `${many ? "الحصص" : "الحصّة"} {{${nums}}}`;
   return `${many ? "Sessions" : "Session"} ${nums}`;
 }
 
-const TONE: Record<Project["tone"], { tile: string; ink: string; bar: string }> = {
-  blue: { tile: "bg-primary-soft", ink: "text-primary", bar: "bg-primary" },
-  orange: { tile: "bg-accent-soft", ink: "text-[#B04A00]", bar: "bg-accent" },
-  sky: { tile: "bg-[#E2F8FF]", ink: "text-[#0B6A94]", bar: "bg-[#2BB3E8]" },
-};
-
-const GROUP_LABEL: Record<Tool["group"], Bi> = {
-  code: { en: "Code & build", ar: "البرمجة والبناء" },
-  ai: { en: "AI assistants", ar: "مساعدو الذكاء الاصطناعي" },
-  ship: { en: "Test & ship", ar: "الاختبار والإطلاق" },
-};
-
-const H2 = "text-[26px] sm:text-[32px] md:text-[42px] font-semibold tracking-tight leading-[1.2] text-foreground";
+const H2 = "text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.3] mb-5 text-foreground";
 const WRAP = "max-w-7xl mx-auto px-4 sm:px-6";
 const HERO_BG = "linear-gradient(to bottom, #E2F8FF 0px, #E2F8FF 480px, var(--background) 900px)";
+
+/** Centered heading block, as on every grade page. */
+function SectionHead({ id, lines, body, accentSecond = false }: { id: string; lines: Bi[]; body: Bi; accentSecond?: boolean }) {
+  return (
+    <div className="text-center mb-12 sm:mb-16">
+      <h2 className={H2}>
+        {lines.map((l, i) => (
+          <EditableText
+            key={i}
+            id={`${id}-title-${i + 1}`}
+            as="span"
+            defaultValue={l.en}
+            valueAr={l.ar}
+            className={cn("block", accentSecond && i === 1 && "text-primary")}
+          />
+        ))}
+      </h2>
+      <EditableText
+        id={`${id}-body`}
+        as="p"
+        defaultValue={body.en}
+        valueAr={body.ar}
+        className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed"
+      />
+    </div>
+  );
+}
 
 /* --------------------------------------------------------------- the page */
 
@@ -68,9 +88,7 @@ function CoursePageInner({ course }: { course: Course }) {
     setExporting(true);
     setProgress({ current: 0, total: 1 });
     try {
-      await exportElementToPdf(exportRef.current, course.pdfName, (current, total) =>
-        setProgress({ current, total }),
-      );
+      await exportElementToPdf(exportRef.current, course.pdfName, (current, total) => setProgress({ current, total }));
     } catch (err) {
       console.error("PDF export failed", err);
     } finally {
@@ -79,6 +97,7 @@ function CoursePageInner({ course }: { course: Course }) {
   };
 
   const [s1, s2] = course.semesters;
+  const allProjects = [...s1.projects, ...s2.projects];
 
   return (
     <>
@@ -87,253 +106,332 @@ function CoursePageInner({ course }: { course: Course }) {
         <SiteHeader />
         <GradePageTitle grade={course.grade} />
 
-        <section id={s1.hash} className="scroll-mt-24">
-          <Hero course={course} semester={s1} index={0} onDownload={handleDownloadPdf} exporting={exporting} />
-          <Loop course={course} />
-          <SessionMap course={course} semester={s1} index={0} />
-          <Toolkit semester={s1} />
-          <Skills semester={s1} />
-          <ShowcaseBlock semester={s1} />
+        <section id={s1.hash}>
+          <Hero course={course} sem={s1} index={0} projects={allProjects} onDownload={handleDownloadPdf} exporting={exporting} />
+          <Outcomes course={course} sem={s1} index={0} />
+          <Stack course={course} sem={s1} index={0} />
+          <Roadmap course={course} sem={s1} index={0} />
+          <Skills course={course} sem={s1} index={0} />
+          <Capstone course={course} sem={s1} index={0} projects={allProjects} />
         </section>
 
         <section
           id={s2.hash}
           data-module-section
-          className="scroll-mt-24 border-t border-primary/15"
+          className="scroll-mt-24 mt-24 pt-12 border-t-2 border-primary/20 shadow-[0_-12px_32px_-16px_rgba(15,76,129,0.18)]"
           style={{ background: HERO_BG }}
         >
-          <Hero course={course} semester={s2} index={1} onDownload={handleDownloadPdf} exporting={exporting} />
-          <SessionMap course={course} semester={s2} index={1} />
-          <Toolkit semester={s2} />
-          <Skills semester={s2} />
-          <ShowcaseBlock semester={s2} />
-          {s2.addOn && <AddOnBlock semester={s2} />}
+          <Hero course={course} sem={s2} index={1} projects={allProjects} onDownload={handleDownloadPdf} exporting={exporting} />
+          <Stack course={course} sem={s2} index={1} />
+          <Outcomes course={course} sem={s2} index={1} />
+          <Roadmap course={course} sem={s2} index={1} />
+          <Skills course={course} sem={s2} index={1} />
+          <Capstone course={course} sem={s2} index={1} projects={allProjects} />
         </section>
       </main>
     </>
   );
 }
 
+type SectionProps = { course: Course; sem: Semester; index: number };
+const key = ({ course, index }: SectionProps) => `g${course.grade}${index ? "m2" : ""}`;
+const pdf = (name: string, index: number) => (index ? `${name}-m2` : name);
+
 /* ------------------------------------------------------------------- hero */
 
 function Hero({
   course,
-  semester,
+  sem,
   index,
+  projects,
   onDownload,
   exporting,
-}: {
-  course: Course;
-  semester: Semester;
-  index: number;
-  onDownload: () => void;
-  exporting: boolean;
-}) {
+}: SectionProps & { projects: Project[]; onDownload: () => void; exporting: boolean }) {
   const { lang } = useLang();
-  const id = `g${course.grade}-m${index + 1}`;
+  const k = key({ course, sem, index });
+  const mockProject = sem.heroMock ? projects.find((p) => p.id === sem.heroMock) : undefined;
+
   return (
-    <section data-pdf-section="hero" className={cn(WRAP, "pt-8 sm:pt-12 md:pt-16 pb-16 sm:pb-20 md:pb-24")}>
-      <div className="grid lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-16 items-center">
-        <div className="text-center lg:text-start">
-          <span className="inline-block module-chip rounded-full px-4 py-1 text-sm mb-5">{pick(semester.chip, lang)}</span>
-          <h2 className="font-semibold tracking-tight leading-[1.15] mb-6 text-[32px] sm:text-[46px] lg:text-[58px]">
+    <section data-pdf-section={pdf("hero", index)}>
+      <div className={cn(WRAP, "pt-6 sm:pt-10 md:pt-[72px] pb-16 sm:pb-20 md:pb-28")}>
+        <div className="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-16 items-center">
+          <div className="text-center lg:text-start pt-3 lg:pt-0">
+            <div className="flex justify-center lg:justify-start mb-2">
+              <ModuleTag number={(index + 1) as 1 | 2} name={sem.moduleName.en} nameAr={sem.moduleName.ar} lang={lang} />
+            </div>
+            <h1 className="text-[33px] sm:text-[45px] md:text-[57px] lg:text-[69px] font-semibold leading-[1.3] tracking-tight mb-6">
+              <EditableText
+                id={`${k}-hero-title-1`}
+                as="span"
+                defaultValue={sem.title[0].en}
+                valueAr={sem.title[0].ar}
+                className="block text-foreground text-[28px] sm:text-5xl lg:text-6xl"
+              />
+              <EditableText
+                id={`${k}-hero-title-2`}
+                as="span"
+                defaultValue={sem.title[1].en}
+                valueAr={sem.title[1].ar}
+                className="block text-primary text-[22px] sm:text-[45px] my-[4px] sm:my-[15px]"
+              />
+            </h1>
             <EditableText
-              id={`${id}-title-1`}
-              as="span"
-              defaultValue={semester.title[0].en}
-              valueAr={semester.title[0].ar}
-              className="block"
+              id={`${k}-hero-body`}
+              as="p"
+              defaultValue={sem.body.en}
+              valueAr={sem.body.ar}
+              className="text-base sm:text-lg text-slate-600 dark:text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8 sm:mb-10"
             />
-            <EditableText
-              id={`${id}-title-2`}
-              as="span"
-              defaultValue={semester.title[1].en}
-              valueAr={semester.title[1].ar}
-              className="block text-primary"
-            />
-          </h2>
-          <EditableText
-            id={`${id}-body`}
-            as="p"
-            defaultValue={semester.body.en}
-            valueAr={semester.body.ar}
-            className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-[60ch] mx-auto lg:mx-0 mb-8"
-          />
-          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-4">
             {index === 0 && (
-              <button
-                type="button"
-                onClick={onDownload}
-                disabled={exporting}
-                data-pdf-hide
-                className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 bg-primary text-primary-foreground font-semibold text-sm sm:text-base hover:opacity-90 transition-bounce shadow-pop disabled:opacity-60"
-              >
-                <Download className="w-4 h-4" aria-hidden />
-                {lang === "ar" ? renderBiDi("تحميل المنهج التفصيلي ({{PDF}})") : "Download Detailed Curriculum (PDF)"}
-                {exporting && <span className="text-xs opacity-80">· {lang === "ar" ? "جارٍ الإنشاء…" : "generating…"}</span>}
-              </button>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-5">
+                <button
+                  type="button"
+                  onClick={onDownload}
+                  disabled={exporting}
+                  data-pdf-hide
+                  className="inline-flex items-center gap-2 rounded-full px-5 sm:px-6 py-3 sm:py-3.5 bg-primary text-primary-foreground font-semibold text-sm sm:text-base hover:opacity-90 transition-bounce shadow-pop max-w-full disabled:opacity-60"
+                >
+                  <Download className="w-4 h-4" />
+                  <EditableText id={`${k}-cta-curriculum`} defaultValue="Download Detailed Curriculum (PDF)" valueAr="تحميل المنهج التفصيلي ({{PDF}})" />
+                  {exporting && <span className="text-xs opacity-80">· {lang === "ar" ? "جاري الإنشاء…" : "generating…"}</span>}
+                </button>
+              </div>
             )}
-            <span className="text-sm font-medium text-muted-foreground">{pick(semester.stats, lang)}</span>
-          </div>
-        </div>
-
-        <Lineup semester={semester} frame={course.frame} />
-      </div>
-    </section>
-  );
-}
-
-function Lineup({ semester, frame }: { semester: Semester; frame: Course["frame"] }) {
-  const { lang } = useLang();
-  const label =
-    frame === "phone"
-      ? { en: "The apps you'll ship", ar: "التطبيقات التي ستُطلقها" }
-      : { en: "What you'll ship", ar: "ما ستُطلقه" };
-  return (
-    <div className="w-full max-w-md mx-auto lg:mx-0 lg:justify-self-end rounded-3xl bg-card shadow-pop border border-border p-5 sm:p-6">
-      <p className="text-base font-semibold text-foreground mb-4 px-1">{pick(label, lang)}</p>
-      <ol className="space-y-3">
-        {semester.projects.map((p) => {
-          const tone = TONE[p.tone];
-          const Icon = p.icon;
-          return (
-            <li key={p.id}>
-              <a
-                href={`#${semester.hash}-${p.id}`}
-                className="group flex items-center gap-4 rounded-2xl p-3 hover:bg-muted transition-colors"
-              >
-                <span className={cn("grid place-items-center w-12 h-12 rounded-xl shrink-0", tone.tile)}>
-                  <Icon className={cn("w-6 h-6", tone.ink)} aria-hidden />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-semibold text-foreground leading-snug" dir="ltr" style={{ unicodeBidi: "isolate" }}>
-                    {p.name}
-                  </span>
-                  <span className="block text-sm text-muted-foreground leading-snug">{pick(p.tagline, lang)}</span>
-                  <span className="sm:hidden block text-xs font-semibold text-muted-foreground mt-0.5">{sessionSpan(p.range, lang)}</span>
-                </span>
-                <span className="hidden sm:block text-xs font-semibold text-muted-foreground whitespace-nowrap">{sessionSpan(p.range, lang)}</span>
-              </a>
-            </li>
-          );
-        })}
-      </ol>
-    </div>
-  );
-}
-
-/* ---------------------------------------------------- human-first loop */
-
-function Loop({ course }: { course: Course }) {
-  const { lang } = useLang();
-  const { loop } = course;
-  const weighted = loop.steps.every((s) => typeof s.share === "number");
-  const fills = ["bg-primary", "bg-accent", "bg-foreground"];
-  const inks = ["text-primary", "text-[#B04A00]", "text-foreground"];
-
-  return (
-    <section data-pdf-section="loop" style={{ backgroundColor: "#E6F3FA" }}>
-      <div className={cn(WRAP, "py-16 sm:py-20 md:py-24")}>
-        <div className="max-w-3xl mb-10 sm:mb-12 text-center lg:text-start mx-auto lg:mx-0">
-          <h2 className={cn(H2, "mb-4")}>{pick(loop.title, lang)}</h2>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">{pick(loop.body, lang)}</p>
-        </div>
-
-        {weighted && (
-          <div className="flex h-3 rounded-full overflow-hidden mb-6 gap-1" aria-hidden>
-            {loop.steps.map((s, i) => (
-              <div key={i} className={cn(fills[i], "first:rounded-s-full last:rounded-e-full")} style={{ flexGrow: s.share }} />
-            ))}
-          </div>
-        )}
-
-        <ol className={cn("grid gap-4 sm:gap-6", weighted ? "md:grid-cols-[4fr_4fr_2fr]" : "md:grid-cols-3")}>
-          {loop.steps.map((s, i) => (
-            <li key={i} className="relative rounded-2xl bg-card p-6 shadow-soft">
-              <span className={cn("block text-3xl font-bold tabular-nums leading-none mb-3", inks[i])}>
-                {weighted ? `${s.share}%` : i + 1}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-sm text-muted-foreground">
+              <img src={iconLesson} alt="" className="w-4 h-4 shrink-0" />
+              <span className="flex flex-nowrap items-center gap-0">
+                <EditableText id={`${k}-hero-stat-1`} as="span" defaultValue={sem.stats[0].en} valueAr={sem.stats[0].ar} />
+                <span aria-hidden>&nbsp;·&nbsp;</span>
+                <EditableText id={`${k}-hero-stat-2`} as="span" defaultValue={sem.stats[1].en} valueAr={sem.stats[1].ar} />
               </span>
-              <h3 className="text-lg font-semibold text-foreground mb-2">{pick(s.title, lang)}</h3>
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{pick(s.body, lang)}</p>
-              {i === 0 && (
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-                  <GitCommitHorizontal className="w-4 h-4" aria-hidden />
-                  {lang === "ar" ? renderBiDi("ثم نقطة حفظ في {{Git}}") : "Then a Git checkpoint"}
-                </span>
+            </div>
+          </div>
+
+          <div className="relative flex items-center justify-center">
+            <div className="relative inline-block w-full max-w-sm sm:max-w-md mx-auto">
+              {sem.heroImage ? (
+                <EditableImage
+                  id={`${k}-hero-image`}
+                  defaultSrc={sem.heroImage}
+                  alt={sem.heroAlt}
+                  width={1280}
+                  height={960}
+                  className="w-full h-auto max-h-[520px] object-contain rounded-2xl drop-shadow-2xl"
+                />
+              ) : (
+                mockProject && <DeviceMock frame={course.frame} project={mockProject} large />
               )}
-            </li>
-          ))}
-        </ol>
+              <div className="absolute -bottom-4 -right-2 md:-right-4 bg-accent text-accent-foreground rounded-2xl px-5 py-3 shadow-pop -rotate-3 max-w-[85%]">
+                {sem.badge.label && (
+                  <EditableText
+                    id={`${k}-hero-badge-eyebrow`}
+                    as="div"
+                    defaultValue={sem.badge.label.en}
+                    valueAr={sem.badge.label.ar}
+                    className="font-mono-eyebrow opacity-90 !text-accent-foreground"
+                  />
+                )}
+                <EditableText
+                  id={`${k}-hero-badge-title`}
+                  as="div"
+                  defaultValue={sem.badge.title.en}
+                  valueAr={sem.badge.title.ar}
+                  className="font-semibold text-lg leading-tight"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ---------------------------------------------------------- session map */
+/* --------------------------------------------------------------- outcomes */
 
-function SessionMap({ course, semester, index }: { course: Course; semester: Semester; index: number }) {
+function Outcomes(props: SectionProps) {
+  const { sem, index } = props;
+  const k = key(props);
+  return (
+    <section data-pdf-section={pdf("outcomes", index)} style={{ backgroundColor: "#E6F3FA" }}>
+      <div className={cn(WRAP, "py-16 sm:py-20 md:py-24")}>
+        <SectionHead id={`${k}-outcomes`} lines={sem.outcomesTitle} body={sem.outcomesBody} />
+        <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
+          {sem.outcomes.map((o, i) => (
+            <div
+              key={i}
+              className="group rounded-3xl border border-border/60 bg-card p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
+            >
+              <div className="mb-5 flex items-center justify-center w-12 h-12 rounded-full bg-primary-soft">
+                <img src={o.icon} alt="" aria-hidden="true" className="w-6 h-6" />
+              </div>
+              <EditableText
+                id={`${k}-outcome-${i + 1}-title`}
+                as="h3"
+                defaultValue={o.title.en}
+                valueAr={o.title.ar}
+                className="text-lg sm:text-xl font-semibold tracking-tight mb-2 leading-snug text-foreground"
+              />
+              <EditableText
+                id={`${k}-outcome-${i + 1}-body`}
+                as="p"
+                defaultValue={o.body.en}
+                valueAr={o.body.ar}
+                className="text-sm sm:text-[0.95rem] text-muted-foreground leading-relaxed"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ stack */
+
+function Stack(props: SectionProps) {
+  const { sem, index } = props;
+  const k = key(props);
+  return (
+    <section data-pdf-section={pdf("tools", index)} className={cn("bg-primary-soft/30", index === 1 && "mt-16")}>
+      <div className={cn(WRAP, "py-16 sm:py-20 md:py-24")}>
+        <SectionHead id={`${k}-tools`} lines={[sem.stackTitle]} body={sem.stackBody} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          {sem.stack.map((t) => (
+            <div
+              key={t.id}
+              className="group rounded-3xl border border-border/60 bg-card p-5 sm:p-6 shadow-soft hover:shadow-pop transition-all duration-300 hover:-translate-y-1 flex flex-col"
+            >
+              <div className={cn("rounded-2xl h-44 sm:h-52 mb-6 flex items-center justify-center gap-5 sm:gap-6 px-6", t.tint)}>
+                {t.logos.map((src, i) => (
+                  <img
+                    key={i}
+                    src={src}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className={cn(
+                      "object-contain",
+                      t.logos.length === 1 ? "w-20 h-20" : t.logos.length === 2 ? "w-16 h-16" : t.logos.length === 3 ? "w-12 h-12" : "w-10 h-10",
+                    )}
+                  />
+                ))}
+              </div>
+              <div className="px-2 pb-2">
+                <EditableText
+                  id={`${k}-tool-${t.id}-title`}
+                  as="h3"
+                  defaultValue={t.title.en}
+                  valueAr={t.title.ar}
+                  className="text-lg sm:text-xl font-semibold tracking-tight mb-2 text-foreground"
+                />
+                <EditableText
+                  id={`${k}-tool-${t.id}-body`}
+                  as="p"
+                  defaultValue={t.body.en}
+                  valueAr={t.body.ar}
+                  className="text-sm sm:text-[0.95rem] text-muted-foreground leading-relaxed"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- roadmap */
+
+function Roadmap(props: SectionProps) {
+  const { course, sem, index } = props;
   const { lang } = useLang();
-  const heading =
-    index === 0
-      ? { en: "Session by session.", ar: "حصّة بحصّة." }
-      : { en: "The second semester, session by session.", ar: "الفصل الثاني، حصّة بحصّة." };
-  const sub =
-    course.frame === "phone"
-      ? { en: "Each app adds new skills on top of the last one.", ar: "كل تطبيق يضيف مهارات جديدة فوق ما سبقه." }
-      : { en: "Each project adds new skills on top of the last one.", ar: "كل مشروع يضيف مهارات جديدة فوق ما سبقه." };
+  const exportingPdf = useIsPdfExporting();
+  const [open, setOpen] = useState(false);
+  const k = key(props);
+  const showPlan = open || exportingPdf;
+
+  const modules: ModuleData[] = sem.projects.map((p) => ({
+    id: `${k}-${p.id}`,
+    badge: sessionSpan(p.range, "en"),
+    badgeAr: sessionSpan(p.range, "ar"),
+    title: `${p.name}: ${p.tagline.en}`,
+    titleAr: `{{${p.name}}}: ${p.tagline.ar}`,
+    body: p.introduces.en,
+    bodyAr: p.introduces.ar,
+    skill: "",
+    lessons: [],
+  }));
+
+  const sessionCount = sem.projects.reduce((n, p) => n + p.sessions.length, 0);
 
   return (
-    <section data-pdf-section="roadmap">
-      <div className={cn(WRAP, "py-16 sm:py-20 md:py-24")}>
-        <div className="mb-10 sm:mb-14 text-center lg:text-start">
-          <h2 className={cn(H2, "mb-3")}>{pick(heading, lang)}</h2>
-          <p className="text-base sm:text-lg text-muted-foreground">{pick(sub, lang)}</p>
-        </div>
+    <section data-pdf-section={pdf("roadmap", index)}>
+      <div className={cn(WRAP, "py-16 sm:py-20 md:py-28")}>
+        <SectionHead id={`${k}-path`} lines={sem.roadmapTitle} body={sem.roadmapBody} />
+        <VerticalRoadmap modules={modules} images={sem.roadmapImages} />
 
-        <div className="space-y-12 sm:space-y-16">
-          {semester.projects.map((p) => (
-            <ProjectBlock key={p.id} project={p} anchor={`${semester.hash}-${p.id}`} />
-          ))}
+        <div className="mt-14 sm:mt-20 max-w-5xl mx-auto">
+          <div className="flex justify-center" data-pdf-hide>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={showPlan}
+              aria-controls={`${k}-session-plan`}
+              className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-card px-5 py-2.5 text-sm sm:text-base font-semibold text-primary hover:bg-primary-soft transition-colors"
+            >
+              {lang === "ar"
+                ? showPlan
+                  ? "إخفاء خطة الحصص"
+                  : `عرض خطة الحصص كاملة (${sessionCount})`
+                : showPlan
+                  ? "Hide the session plan"
+                  : `See all ${sessionCount} sessions`}
+              <ChevronDown className={cn("w-4 h-4 transition-transform", showPlan && "rotate-180")} aria-hidden />
+            </button>
+          </div>
+
+          {showPlan && (
+            <div id={`${k}-session-plan`} className="mt-10 space-y-10">
+              {sem.projects.map((p) => (
+                <SessionList key={p.id} project={p} />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>
   );
 }
 
-function ProjectBlock({ project, anchor }: { project: Project; anchor: string }) {
+function SessionList({ project }: { project: Project }) {
   const { lang } = useLang();
-  const tone = TONE[project.tone];
   const Icon = project.icon;
   return (
-    <article id={anchor} className="scroll-mt-28 grid lg:grid-cols-[300px_1fr] gap-6 lg:gap-12">
-      <header className="lg:sticky lg:top-28 self-start">
-        <div className="flex items-center gap-4 mb-4">
-          <span className={cn("grid place-items-center w-14 h-14 rounded-2xl shrink-0", tone.tile)}>
-            <Icon className={cn("w-7 h-7", tone.ink)} aria-hidden />
+    <article>
+      <div className="flex items-center gap-3 mb-4">
+        <span className="grid place-items-center w-10 h-10 rounded-full bg-primary-soft shrink-0">
+          <Icon className="w-5 h-5 text-primary" aria-hidden />
+        </span>
+        <h3 className="text-lg sm:text-xl font-semibold text-foreground">
+          <span dir="ltr" style={{ unicodeBidi: "isolate" }}>
+            {project.name}
           </span>
-          <div>
-            <h3 className="text-2xl font-semibold text-foreground leading-tight" dir="ltr" style={{ unicodeBidi: "isolate" }}>
-              {project.name}
-            </h3>
-            <p className={cn("text-sm font-semibold", tone.ink)}>{sessionSpan(project.range, lang)}</p>
-          </div>
-        </div>
-        <p className="text-base font-medium text-foreground mb-2">{pick(project.tagline, lang)}</p>
-        <p className="text-sm text-muted-foreground leading-relaxed">{pick(project.introduces, lang)}</p>
-      </header>
-
-      <ol className="rounded-3xl bg-card border border-border divide-y divide-border overflow-hidden">
+          <span className="text-muted-foreground font-normal"> · {renderBiDi(sessionSpan(project.range, lang))}</span>
+        </h3>
+      </div>
+      <ol className="rounded-3xl border border-border/60 bg-card shadow-soft divide-y divide-border/70 overflow-hidden">
         {project.sessions.map((s) => (
-          <li key={s.n} className="p-5 sm:p-6 grid grid-cols-[auto_1fr] gap-x-4 sm:gap-x-5">
+          <li key={s.n} className="p-5 sm:p-6 grid grid-cols-[auto_1fr] gap-x-4">
             <span
-              className={cn("grid place-items-center w-10 h-10 rounded-full text-sm font-bold tabular-nums", tone.tile, tone.ink)}
+              className="grid place-items-center w-9 h-9 rounded-full bg-accent-soft text-[#B04A00] text-sm font-bold tabular-nums"
               aria-label={lang === "ar" ? `الحصّة ${s.n}` : `Session ${s.n}`}
             >
               {s.n}
             </span>
             <div className="min-w-0">
-              <h4 className="text-base sm:text-lg font-semibold text-foreground leading-snug mb-1.5">{pick(s.title, lang)}</h4>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+              <h4 className="text-base font-semibold text-foreground leading-snug mb-1">{pick(s.title, lang)}</h4>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-2">
                 {s.focus.map((f, i) => (
                   <span key={i}>
                     {i > 0 && <span aria-hidden> · </span>}
@@ -341,23 +439,15 @@ function ProjectBlock({ project, anchor }: { project: Project; anchor: string })
                   </span>
                 ))}
               </p>
-              <ul className="flex flex-wrap gap-1.5 mb-3" aria-label={lang === "ar" ? "الأدوات" : "Tools"}>
-                {s.tools.map((tool) => (
-                  <li
-                    key={tool}
-                    dir="ltr"
-                    className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-secondary-foreground"
-                  >
-                    {tool}
-                  </li>
-                ))}
-              </ul>
-              <p className="flex items-start gap-2 text-sm text-foreground">
-                <CheckCircle2 className={cn("w-4 h-4 mt-0.5 shrink-0", tone.ink)} aria-hidden />
-                <span>
-                  <span className="font-semibold">{lang === "ar" ? "ما تبنيه: " : "You build: "}</span>
-                  {pick(s.output, lang)}
+              <p className="text-sm text-muted-foreground leading-relaxed mb-1">
+                <span className="font-semibold text-foreground">{lang === "ar" ? "الأدوات: " : "Tools: "}</span>
+                <span dir="ltr" style={{ unicodeBidi: "isolate" }}>
+                  {s.tools.join(", ")}
                 </span>
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                <span className="font-semibold text-foreground">{lang === "ar" ? "ما تبنيه: " : "You build: "}</span>
+                {pick(s.output, lang)}
               </p>
             </div>
           </li>
@@ -367,169 +457,248 @@ function ProjectBlock({ project, anchor }: { project: Project; anchor: string })
   );
 }
 
-/* ---------------------------------------------------------------- tools */
+/* ----------------------------------------------------------------- skills */
 
-function Toolkit({ semester }: { semester: Semester }) {
+function Skills(props: SectionProps) {
+  const { sem, index } = props;
   const { lang } = useLang();
-  const groups = (["code", "ai", "ship"] as const)
-    .map((g) => ({ g, items: semester.tools.filter((t) => t.group === g) }))
-    .filter((x) => x.items.length > 0);
-
+  const k = key(props);
   return (
-    <section data-pdf-section="tools" className="bg-primary-soft/40">
-      <div className={cn(WRAP, "py-16 sm:py-20 md:py-24")}>
-        <div className="mb-10 sm:mb-12 text-center lg:text-start">
-          <h2 className={cn(H2, "mb-3")}>{lang === "ar" ? "الأدوات." : "The toolkit."}</h2>
-          <p className="text-base sm:text-lg text-muted-foreground">
-            {lang === "ar"
-              ? "أدوات احترافية يستخدمها المطوّرون اليوم، ومتى يستخدمها الطلاب."
-              : "Professional tools developers use today, and when students pick each one up."}
-          </p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6">
-          {groups.map(({ g, items }) => (
-            <div key={g}>
-              <h3 className="text-sm font-semibold text-foreground mb-3 px-1">{pick(GROUP_LABEL[g], lang)}</h3>
-              <ul className="space-y-3">
-                {items.map((t) => (
-                  <li key={t.name} className="rounded-2xl bg-card p-5 shadow-soft">
-                    <div className="flex items-baseline justify-between gap-3 mb-1">
-                      <span className="font-semibold text-foreground" dir="ltr" style={{ unicodeBidi: "isolate" }}>
-                        {t.name}
-                      </span>
-                      <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">{sessionSpan(t.when, lang)}</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{pick(t.use, lang)}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+    <section data-pdf-section={pdf("skills", index)} style={{ backgroundColor: "#F7FAFF" }}>
+      <div className={cn(WRAP, "py-16 sm:py-20 md:py-28")}>
+        <SectionHead id={`${k}-skills`} lines={[sem.skillsTitle]} body={sem.skillsBody} />
+        <div className="space-y-10 lg:space-y-0 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_repeat(4,1fr)] lg:gap-x-10 lg:gap-y-5">
+          <SkillColumn label={lang === "ar" ? "المهارات التقنية" : "Technical Skills"} items={sem.techSkills} tint="bg-primary-soft" idPrefix={`${k}-skill`} />
+          <SkillColumn label={lang === "ar" ? "المهارات الشخصية" : "Soft Skills"} items={sem.softSkills} tint="bg-accent-soft" idPrefix={`${k}-softskill`} />
         </div>
       </div>
     </section>
   );
 }
 
-/* --------------------------------------------------------------- skills */
-
-function Skills({ semester }: { semester: Semester }) {
-  const { lang } = useLang();
+function SkillColumn({ label, items, tint, idPrefix }: { label: string; items: Skill[]; tint: string; idPrefix: string }) {
   return (
-    <section data-pdf-section="skills" style={{ backgroundColor: "#F7FAFF" }}>
-      <div className={cn(WRAP, "py-16 sm:py-20 md:py-24")}>
-        <h2 className={cn(H2, "mb-10 sm:mb-12 text-center lg:text-start")}>
-          {lang === "ar" ? "ما يخرج به الطلاب." : "What students walk away with."}
-        </h2>
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-10">
-          <SkillColumn
-            title={lang === "ar" ? "المهارات التقنية" : "Technical skills"}
-            items={semester.techSkills}
-            tile="bg-primary-soft"
-            ink="text-primary"
-          />
-          <SkillColumn
-            title={lang === "ar" ? "المهارات الشخصية" : "Soft skills"}
-            items={semester.softSkills}
-            tile="bg-accent-soft"
-            ink="text-[#B04A00]"
-          />
-        </div>
+    <div className="lg:grid lg:grid-rows-subgrid lg:row-span-5 gap-5 space-y-5 lg:space-y-0">
+      <div className="flex items-center gap-3">
+        <span className="text-foreground font-semibold">{label}</span>
+        <span className="h-px flex-1 bg-border" />
       </div>
-    </section>
-  );
-}
-
-function SkillColumn({ title, items, tile, ink }: { title: string; items: Skill[]; tile: string; ink: string }) {
-  const { lang } = useLang();
-  return (
-    <div className={cn("rounded-3xl p-6 sm:p-8", tile)}>
-      <h3 className={cn("text-xl font-semibold mb-5", ink)}>{title}</h3>
-      <ul className="grid sm:grid-cols-2 gap-4">
-        {items.map((s, i) => (
-          <li key={i} className="rounded-2xl bg-card p-5">
-            <p className="font-semibold text-foreground mb-1.5 leading-snug">{pick(s.title, lang)}</p>
-            <p className="text-sm text-muted-foreground leading-relaxed">{pick(s.body, lang)}</p>
-          </li>
-        ))}
-      </ul>
+      {items.map((s, i) => (
+        <div key={i} className={cn(tint, "rounded-3xl p-6 sm:p-7 h-full")}>
+          <div className="mb-4">
+            <img src={s.icon} alt="" className="w-8 h-8" />
+          </div>
+          <EditableText id={`${idPrefix}-${i + 1}-title`} as="h3" defaultValue={s.title.en} valueAr={s.title.ar} className="text-lg font-semibold mb-2" />
+          <EditableText id={`${idPrefix}-${i + 1}-body`} as="p" defaultValue={s.body.en} valueAr={s.body.ar} className="text-sm text-muted-foreground leading-relaxed" />
+        </div>
+      ))}
     </div>
   );
 }
 
-/* ------------------------------------------------------------- showcase */
+/* --------------------------------------------------------------- capstone */
 
-function ShowcaseBlock({ semester }: { semester: Semester }) {
-  const { lang } = useLang();
-  const sc = semester.showcase;
+function Capstone(props: SectionProps & { projects: Project[] }) {
+  const { course, sem, index, projects } = props;
+  const k = key(props);
   return (
-    <section data-pdf-section="capstone">
-      <div className={cn(WRAP, "py-16 sm:py-20 md:py-24")}>
-        <div className="rounded-3xl bg-foreground text-white p-8 sm:p-10 md:p-14 grid lg:grid-cols-[auto_1fr] gap-6 lg:gap-10">
-          <span className="grid place-items-center w-16 h-16 rounded-2xl bg-accent shrink-0">
-            <Presentation className="w-8 h-8 text-white" aria-hidden />
-          </span>
-          <div>
-            <h2 className="text-[24px] sm:text-[30px] md:text-[36px] font-semibold tracking-tight leading-tight mb-4">
-              {pick(sc.title, lang)}
-            </h2>
-            <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-[65ch] mb-6">{pick(sc.body, lang)}</p>
-            <ul className="grid md:grid-cols-3 gap-3">
-              {sc.points.map((pt, i) => (
-                <li key={i} className="flex items-start gap-2.5 rounded-2xl bg-white/10 p-4 text-sm leading-relaxed">
-                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#FFB27A]" aria-hidden />
-                  <span>{pick(pt, lang)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <section data-pdf-section={pdf("capstone", index)}>
+      <div className={cn(WRAP, "py-16 sm:py-20 md:py-28")}>
+        <SectionHead id={`${k}-capstone`} lines={sem.capstoneTitle} body={sem.capstoneBody} accentSecond />
+        <div className="space-y-12 sm:space-y-16">
+          {sem.capstone.map((p, idx) => {
+            const imageFirst = idx % 2 === 1;
+            const mock = p.mockProject ? projects.find((x) => x.id === p.mockProject) : undefined;
+            const TextBlock = (
+              <div>
+                <EditableText
+                  id={`${k}-capstone-${p.id}-title`}
+                  as="h3"
+                  defaultValue={p.title.en}
+                  valueAr={p.title.ar}
+                  className="text-[22px] sm:text-[28px] font-semibold text-primary mb-4"
+                />
+                <EditableText
+                  id={`${k}-capstone-${p.id}-intro`}
+                  as="p"
+                  defaultValue={p.intro.en}
+                  valueAr={p.intro.ar}
+                  className="text-muted-foreground leading-relaxed mb-4"
+                />
+                <ul className="space-y-3">
+                  {p.bullets.map((b, i) => (
+                    <li key={i} className="flex gap-3 text-muted-foreground leading-relaxed">
+                      <span className="mt-2.5 shrink-0 w-1 h-1 rounded-full bg-muted-foreground" />
+                      <EditableText id={`${k}-capstone-${p.id}-b${i}`} as="span" defaultValue={b.en} valueAr={b.ar} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+            const ImageBlock = (
+              <div
+                style={{ maxWidth: "calc(100% - 32px)" }}
+                className="w-full mx-auto overflow-hidden rounded-3xl aspect-[40/27] bg-primary-soft flex items-center justify-center"
+              >
+                {p.image ? (
+                  <EditableImage
+                    id={`${k}-capstone-${p.id}-image`}
+                    defaultSrc={p.image}
+                    alt={p.alt}
+                    loading="lazy"
+                    className="!w-full !h-full block object-cover"
+                  />
+                ) : p.mockProject === "play" ? (
+                  <PlayListingMock />
+                ) : (
+                  mock && <DeviceMock frame={course.frame} project={mock} />
+                )}
+              </div>
+            );
+            return (
+              <div key={p.id} className="grid gap-[44px] md:gap-[60px] items-center md:grid-cols-2">
+                {imageFirst ? (
+                  <>
+                    <div className="order-2 md:order-1">{ImageBlock}</div>
+                    <div className="order-1 md:order-2">{TextBlock}</div>
+                  </>
+                ) : (
+                  <>
+                    {TextBlock}
+                    {ImageBlock}
+                  </>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------------------------------------------------------------- add-on */
+/* --------------------------------------------------------- device mockups */
+// Drawn in code so each app the course actually builds can be shown, in the
+// brand palette, rather than a stock image of some other app.
 
-function AddOnBlock({ semester }: { semester: Semester }) {
+function AppHeader({ project }: { project: Project }) {
   const { lang } = useLang();
-  const a = semester.addOn!;
+  const Icon = project.icon;
   return (
-    <section data-pdf-section="add-on">
-      <div className={cn(WRAP, "pb-16 sm:pb-20 md:pb-24")}>
-        <div className="rounded-3xl border-2 border-dashed border-accent/50 bg-accent-soft/40 p-8 sm:p-10">
-          <div className="flex items-center gap-4 mb-4">
-            <span className="grid place-items-center w-12 h-12 rounded-xl bg-accent-soft shrink-0">
-              <Store className="w-6 h-6 text-[#B04A00]" aria-hidden />
-            </span>
-            <h2 className="text-[22px] sm:text-[28px] font-semibold tracking-tight leading-tight text-foreground">
-              {pick(a.title, lang)}
-            </h2>
+    <div className="flex items-center gap-2.5">
+      <span className="grid place-items-center w-9 h-9 rounded-xl bg-primary shrink-0">
+        <Icon className="w-5 h-5 text-white" aria-hidden />
+      </span>
+      <div className="min-w-0 text-start">
+        <div className="text-sm font-bold text-foreground leading-tight" dir="ltr" style={{ unicodeBidi: "isolate" }}>
+          {project.name}
+        </div>
+        <div className="text-[11px] text-muted-foreground leading-tight truncate">{pick(project.tagline, lang)}</div>
+      </div>
+    </div>
+  );
+}
+
+function SkeletonCard({ accent = false, wide = false }: { accent?: boolean; wide?: boolean }) {
+  return (
+    <div className={cn("rounded-xl p-3 space-y-2", accent ? "bg-accent-soft" : "bg-primary-soft")}>
+      <div className={cn("h-2 rounded-full", accent ? "bg-accent/60" : "bg-primary/50", wide ? "w-2/3" : "w-1/2")} />
+      <div className="h-2 rounded-full bg-foreground/10 w-5/6" />
+      <div className="h-2 rounded-full bg-foreground/10 w-3/5" />
+    </div>
+  );
+}
+
+function DeviceMock({ frame, project, large = false }: { frame: Course["frame"]; project: Project; large?: boolean }) {
+  if (frame === "phone") {
+    return (
+      <div
+        role="img"
+        aria-label={project.name}
+        className={cn(
+          "mx-auto border-foreground bg-card shadow-pop overflow-hidden flex flex-col",
+          large
+            ? "w-[250px] sm:w-[270px] h-[500px] sm:h-[540px] border-[7px] rounded-[2.2rem]"
+            : "w-[160px] sm:w-[180px] h-[300px] sm:h-[340px] my-4 border-[5px] rounded-[1.6rem]",
+        )}
+      >
+        <div className="h-5 flex justify-center items-end pb-0.5">
+          <div className="w-14 h-1.5 rounded-full bg-foreground/80" />
+        </div>
+        <div className={cn("flex-1 flex flex-col", large ? "p-4 gap-3" : "p-2.5 gap-2")}>
+          <AppHeader project={project} />
+          <div className="rounded-2xl bg-primary p-4">
+            <div className="h-2 w-1/3 rounded-full bg-white/60 mb-3" />
+            <div className="h-5 w-2/3 rounded-full bg-white" />
           </div>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-[65ch] mb-8">{pick(a.body, lang)}</p>
-          <ol className="grid md:grid-cols-3 gap-4 mb-6">
-            {a.sessions.map((s) => (
-              <li key={s.n} className="rounded-2xl bg-card p-5 shadow-soft">
-                <p className="flex items-center gap-3 font-semibold text-foreground mb-2 leading-snug">
-                  <span
-                    className="grid place-items-center w-8 h-8 rounded-full bg-accent-soft text-[#B04A00] text-sm font-bold shrink-0"
-                    aria-label={lang === "ar" ? `الحصّة ${s.n}` : `Session ${s.n}`}
-                  >
-                    {s.n}
-                  </span>
-                  <span>{pick(s.title, lang)}</span>
-                </p>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-3">{pick(s.focus, lang)}</p>
-                <p className="flex items-start gap-2 text-sm text-foreground">
-                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#B04A00]" aria-hidden />
-                  <span>{pick(s.output, lang)}</span>
-                </p>
-              </li>
+          <div className="grid grid-cols-2 gap-2">
+            <SkeletonCard />
+            <SkeletonCard accent />
+          </div>
+          <SkeletonCard wide />
+          {large && <SkeletonCard accent wide />}
+          <div className="mt-auto grid grid-cols-4 gap-2 pt-2 border-t border-border">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className={cn("h-1.5 rounded-full mx-auto w-6", i === 0 ? "bg-primary" : "bg-foreground/15")} />
             ))}
-          </ol>
-          <p className="text-sm text-muted-foreground leading-relaxed max-w-[75ch]">{pick(a.note, lang)}</p>
+          </div>
         </div>
       </div>
-    </section>
+    );
+  }
+  return (
+    <div role="img" aria-label={project.name} className={cn("mx-auto rounded-2xl bg-card shadow-pop overflow-hidden border border-border", large ? "w-full" : "w-[90%]")}>
+      <div className="flex items-center gap-1.5 px-3 py-2 bg-muted border-b border-border">
+        <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
+        <div className="ms-3 h-4 flex-1 max-w-[60%] rounded-full bg-card border border-border" />
+      </div>
+      <div className="p-4 sm:p-5 space-y-3">
+        <AppHeader project={project} />
+        <div className="grid grid-cols-3 gap-2.5">
+          <div className="col-span-2 rounded-xl bg-primary p-4 min-h-[92px] flex flex-col justify-end">
+            <div className="h-2 w-1/3 rounded-full bg-white/60 mb-2" />
+            <div className="h-4 w-2/3 rounded-full bg-white" />
+          </div>
+          <SkeletonCard accent />
+        </div>
+        <div className="grid grid-cols-3 gap-2.5">
+          <SkeletonCard />
+          <SkeletonCard />
+          <SkeletonCard accent />
+        </div>
+        {large && (
+          <div className="grid grid-cols-2 gap-2.5">
+            <SkeletonCard wide />
+            <SkeletonCard wide />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function PlayListingMock() {
+  const { lang } = useLang();
+  return (
+    <div role="img" aria-label="Google Play listing" className="w-[88%] rounded-2xl bg-card shadow-pop border border-border p-5 sm:p-6 text-start">
+      <div className="flex items-center gap-4 mb-4">
+        <span className="grid place-items-center w-14 h-14 rounded-2xl bg-primary shrink-0 text-white text-xl font-bold">A</span>
+        <div className="min-w-0">
+          <div className="font-semibold text-foreground">{lang === "ar" ? "تطبيقك" : "Your App"}</div>
+          <div className="text-xs text-muted-foreground">iSchool · {lang === "ar" ? "اختبار مغلق" : "Closed testing"}</div>
+        </div>
+      </div>
+      <div className="flex items-center gap-3 mb-4">
+        <span className="rounded-full bg-[#01875F] text-white text-sm font-semibold px-6 py-1.5">{lang === "ar" ? "تثبيت" : "Install"}</span>
+        <span className="text-xs text-muted-foreground">{lang === "ar" ? "12 مختبِراً · 14 يوماً" : "12 testers · 14 days"}</span>
+      </div>
+      <div className="grid grid-cols-4 gap-2">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className={cn("aspect-[9/16] rounded-lg", i % 2 ? "bg-accent-soft" : "bg-primary-soft")} />
+        ))}
+      </div>
+    </div>
   );
 }

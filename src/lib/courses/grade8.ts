@@ -4,66 +4,103 @@
 import { ChefHat, Clapperboard, CloudSun, Dumbbell, Shirt, Wallet } from "lucide-react";
 import type { Course } from "./types";
 
+import heroPhone from "@/assets/hero-phone.webp";
+import heroM2 from "@/assets/g8m2-capstone-ai.jpg";
+import pitchStage from "@/assets/pitch-stage.jpg";
+import g8m2Section1 from "@/assets/g8m2-section1.png";
+import g8m2Section2 from "@/assets/g8m2-section2.png";
+import g8m2Section3 from "@/assets/g8m2-section3.png";
+
+import iconCodeXml from "@/assets/icons/code-xml.svg";
+import iconBrick from "@/assets/icons/brick.svg";
+import iconDatabase from "@/assets/icons/database.svg";
+import iconController from "@/assets/icons/stadia-controller.svg";
+import iconArchitecture from "@/assets/icons/g8-architecture.svg";
+import iconData from "@/assets/icons/g8-data.svg";
+import iconAi from "@/assets/icons/g8-ai.svg";
+import iconLogic from "@/assets/icons/g8-logic.svg";
+import iconProblem from "@/assets/icons/g8-problem.svg";
+import iconTeam from "@/assets/icons/g8-team.svg";
+import iconSpeak from "@/assets/icons/g8-speak.svg";
+import iconBrand from "@/assets/icons/g8-brand.svg";
+
+import logoFlutter from "@/assets/logos/flutter.svg";
+import logoDart from "@/assets/logos/dart.svg";
+import logoAndroidStudio from "@/assets/logos/androidstudio.svg";
+import logoCopilot from "@/assets/logos/githubcopilot.svg";
+import logoGemini from "@/assets/logos/googlegemini.svg";
+import logoGit from "@/assets/logos/git.svg";
+import logoGithub from "@/assets/logos/github.svg";
+import logoFirebase from "@/assets/logos/firebase.svg";
+import logoGooglePlay from "@/assets/logos/googleplay.svg";
+
 export const GRADE_8: Course = {
   grade: 8,
   pdfName: "grade-8-flutter-app-engineering.pdf",
-  courseName: {
-    en: "AI-Accelerated Mobile App Engineering with Flutter",
-    ar: "هندسة تطبيقات الموبايل المسرَّعة بالذكاء الاصطناعي مع {{Flutter}}",
-  },
   frame: "phone",
-  loop: {
-    title: { en: "Human first. AI second. Human last.", ar: "الإنسان أولاً. الذكاء الاصطناعي ثانياً. والإنسان أخيراً." },
-    body: {
-      en: "Every session runs the 40/40/20 loop inside VS Code. Students write the core by hand, save a Git checkpoint, let AI scale it, then audit every change before it ships.",
-      ar: "كل حصّة تسير على حلقة {{40/40/20}} داخل {{VS Code}}. يكتب الطلاب الأساس بأيديهم، ويحفظون نقطة {{Git}}، ثم يوسّع الذكاء الاصطناعي العمل، ويراجعون كل تغيير قبل إطلاقه.",
-    },
-    steps: [
-      {
-        share: 40,
-        title: { en: "Human base", ar: "الأساس البشري" },
-        body: {
-          en: "AI extensions off. Students hand-code the data model, the logic and the core screen.",
-          ar: "إضافات الذكاء الاصطناعي مغلقة. يكتب الطلاب بأيديهم نموذج البيانات والمنطق والشاشة الأساسية.",
-        },
-      },
-      {
-        share: 40,
-        title: { en: "AI enhancement", ar: "التوسيع بالذكاء الاصطناعي" },
-        body: {
-          en: "After a Git checkpoint, Copilot or Antigravity scales the UI and the edge cases.",
-          ar: "بعد نقطة حفظ في {{Git}}، يوسّع {{Copilot}} أو {{Antigravity}} الواجهة والحالات الطرفية.",
-        },
-      },
-      {
-        share: 20,
-        title: { en: "Human audit", ar: "المراجعة البشرية" },
-        body: {
-          en: "Diff review, flutter analyze and real-device testing. Anything a student can't explain is removed.",
-          ar: "مراجعة الفروق و{{flutter analyze}} والاختبار على أجهزة حقيقية. أي شيء لا يستطيع الطالب شرحه يُحذف.",
-        },
-      },
-    ],
-  },
   semesters: [
     {
       hash: "module-1",
-      chip: { en: "Module 1 : Build It", ar: "الوحدة 1 : ابنِه" },
+      moduleName: { en: "Build It", ar: "ابنِه" },
       title: [
         { en: "Hand-code real apps", ar: "اكتب تطبيقات حقيقية بيدك" },
         { en: "with Dart & Flutter.", ar: "بـ {{Dart}} و{{Flutter}}." },
       ],
       body: {
-        en: "Students move from no-code to professional Dart and Flutter. They build three apps in VS Code, writing the core themselves before GitHub Copilot and Google Antigravity help scale it, and end the semester with a live app on Firebase Hosting.",
-        ar: "ينتقل الطلاب من البرمجة بدون كود إلى {{Dart}} و{{Flutter}} الاحترافيين. يبنون ثلاثة تطبيقات في {{VS Code}}، يكتبون أساسها بأنفسهم قبل أن يساعدهم {{GitHub Copilot}} و{{Google Antigravity}} في توسيعها، وينهون الفصل بتطبيق منشور على {{Firebase Hosting}}.",
+        en: "Students move from no-code to professional Dart and Flutter in VS Code. They write the core of every app by hand, save a Git checkpoint, then let GitHub Copilot and Google Antigravity help scale it, and audit every change before it ships.",
+        ar: "ينتقل الطلاب من البرمجة بدون كود إلى {{Dart}} و{{Flutter}} الاحترافيين في {{VS Code}}. يكتبون أساس كل تطبيق بأيديهم، ويحفظون نقطة {{Git}}، ثم يستعينون بـ {{GitHub Copilot}} و{{Google Antigravity}} لتوسيعه، ويراجعون كل تغيير قبل إطلاقه.",
       },
-      stats: { en: "12 sessions · 3 apps · Live on the web", ar: "12 حصّة · 3 تطبيقات · منشور على الويب" },
+      stats: [
+        { en: "3 apps · 12 sessions", ar: "3 تطبيقات · 12 حصّة" },
+        { en: "Human-first AI coding", ar: "برمجة بالذكاء الاصطناعي بقيادة الإنسان" },
+      ],
+      heroImage: heroPhone,
+      heroAlt: "A Flutter fitness app on a phone",
+      badge: {
+        label: { en: "Final Project", ar: "المشروع النهائي" },
+        title: { en: "Masroofi Pro — Live Wallet App", ar: "{{Masroofi Pro}} — تطبيق محفظة مباشر" },
+      },
+
+      outcomesTitle: [
+        { en: "Four Learning Outcomes.", ar: "أربع نتائج تعلّم." },
+        { en: "One real app engineer.", ar: "مهندس تطبيقات حقيقي." },
+      ],
+      outcomesBody: {
+        en: "Real engineering habits that last longer than any single tool.",
+        ar: "عادات هندسية حقيقية تدوم أطول من أي أداة.",
+      },
+      outcomes: [
+        { icon: iconCodeXml, title: { en: "Write Dart by Hand", ar: "اكتب {{Dart}} بيدك" }, body: { en: "Variables, functions, classes and data models written with AI switched off.", ar: "المتغيّرات والدوال والكلاسات ونماذج البيانات تُكتب والذكاء الاصطناعي مغلق." } },
+        { icon: iconBrick, title: { en: "Engineer Flutter UIs", ar: "هندسة واجهات {{Flutter}}" }, body: { en: "Widget trees, responsive grids, forms, gestures, timers and animations.", ar: "أشجار {{Widgets}} وشبكات متجاوبة ونماذج وإيماءات ومؤقّتات وحركات." } },
+        { icon: iconDatabase, title: { en: "Code with AI, Safely", ar: "برمج مع الذكاء الاصطناعي بأمان" }, body: { en: "The 40/40/20 loop: hand-code the base, scale with AI after a Git checkpoint, then audit every diff.", ar: "حلقة {{40/40/20}}: اكتب الأساس يدوياً، ووسّعه بالذكاء الاصطناعي بعد نقطة {{Git}}، ثم راجع كل فرق." } },
+        { icon: iconController, title: { en: "Ship a Live App", ar: "أطلِق تطبيقاً مباشراً" }, body: { en: "Zero-warning builds, a GitHub portfolio and a public web app on Firebase Hosting.", ar: "بناء بلا تحذيرات وملف أعمال على {{GitHub}} وتطبيق ويب عام على {{Firebase Hosting}}." } },
+      ],
+
+      stackTitle: { en: "The Tech Stack.", ar: "المنظومة التقنية." },
+      stackBody: {
+        en: "The same tools professional mobile engineers use every day.",
+        ar: "الأدوات نفسها التي يستخدمها مهندسو تطبيقات الموبايل المحترفون يومياً.",
+      },
+      stack: [
+        { id: "flutter", logos: [logoFlutter, logoDart], tint: "bg-primary-soft", title: { en: "Flutter & Dart", ar: "{{Flutter}} و{{Dart}}" }, body: { en: "Flutter 3.50.1 and Dart 3.14, written in VS Code and checked with flutter doctor on day one.", ar: "{{Flutter 3.50.1}} و{{Dart 3.14}}، يُكتبان في {{VS Code}} ويُفحصان بـ {{flutter doctor}} من اليوم الأول." } },
+        { id: "emulator", logos: [logoAndroidStudio], tint: "bg-[#E9F8EF]", title: { en: "Android Studio Emulator", ar: "محاكي {{Android Studio}}" }, body: { en: "Running and testing every app on a virtual phone, then on real devices.", ar: "تشغيل كل تطبيق واختباره على هاتف افتراضي، ثم على أجهزة حقيقية." } },
+        { id: "ai", logos: [logoCopilot, logoGemini], tint: "bg-[#F3F0FA]", title: { en: "Copilot, Stitch & Antigravity", ar: "{{Copilot}} و{{Stitch}} و{{Antigravity}}" }, body: { en: "GitHub Copilot as a tutor, Google Stitch for UI layouts and Google Antigravity as an agentic IDE, all audited diff by diff.", ar: "{{GitHub Copilot}} كمعلّم، و{{Google Stitch}} لتصميم الواجهات، و{{Google Antigravity}} كبيئة تطوير بوكلاء، وكلها تُراجَع فرقاً بفرق." } },
+        { id: "ship", logos: [logoGit, logoGithub, logoFirebase], tint: "bg-accent-soft", title: { en: "Git, GitHub & Firebase Hosting", ar: "{{Git}} و{{GitHub}} و{{Firebase Hosting}}" }, body: { en: "A checkpoint before every AI step, a public commit history, and a live web build shared by QR code.", ar: "نقطة حفظ قبل كل خطوة بالذكاء الاصطناعي، وسجلّ حفظ عام، ونسخة ويب مباشرة تُشارَك برمز {{QR}}." } },
+      ],
+
+      roadmapTitle: [
+        { en: "Three apps.", ar: "ثلاثة تطبيقات." },
+        { en: "Each one builds on the last.", ar: "كلٌّ منها يبني على ما قبله." },
+      ],
+      roadmapBody: {
+        en: "From a streetwear storefront to a live youth wallet app.",
+        ar: "من متجر ملابس شبابية إلى تطبيق محفظة مباشر للشباب.",
+      },
       projects: [
         {
           id: "threaddrop",
           name: "ThreadDrop",
           icon: Shirt,
-          tone: "blue",
           tagline: { en: "Streetwear & hoodie storefront", ar: "متجر ملابس شبابية وهوديز" },
           range: "S1–S4",
           introduces: {
@@ -123,7 +160,6 @@ export const GRADE_8: Course = {
           id: "fitforge",
           name: "FitForge",
           icon: Dumbbell,
-          tone: "orange",
           tagline: { en: "Interactive workout & rep builder", ar: "مُنشئ تمارين وعدّاد تكرارات تفاعلي" },
           range: "S5–S8",
           introduces: {
@@ -183,7 +219,6 @@ export const GRADE_8: Course = {
           id: "masroofi",
           name: "Masroofi Pro",
           icon: Wallet,
-          tone: "sky",
           tagline: { en: "Youth wallet & budget app", ar: "محفظة ومصروف للشباب" },
           range: "S9–S12",
           introduces: {
@@ -240,59 +275,128 @@ export const GRADE_8: Course = {
           ],
         },
       ],
-      tools: [
-        { name: "VS Code", group: "code", when: "S1–S12", use: { en: "The editor for every app, with AI switched on only after the hand-coded base.", ar: "المحرّر لكل التطبيقات، ولا يُفعَّل الذكاء الاصطناعي إلا بعد كتابة الأساس يدوياً." } },
-        { name: "Flutter & Dart SDK", group: "code", when: "S1–S12", use: { en: "Flutter 3.50.1 and Dart 3.14, checked with flutter doctor on day one.", ar: "{{Flutter 3.50.1}} و{{Dart 3.14}}، مع الفحص بـ {{flutter doctor}} من اليوم الأول." } },
-        { name: "Android Studio Emulator", group: "code", when: "S2–S12", use: { en: "Running and testing apps on a virtual phone.", ar: "تشغيل التطبيقات واختبارها على هاتف افتراضي." } },
-        { name: "Git & GitHub", group: "code", when: "S4–S12", use: { en: "A checkpoint before every AI step, and a public portfolio of commits.", ar: "نقطة حفظ قبل كل خطوة بالذكاء الاصطناعي، وملف أعمال عام من سجلّ الحفظ." } },
-        { name: "GitHub Copilot", group: "ai", when: "S2–S10", use: { en: "Tutor mode first, then Edits for UI, then agent mode for larger changes.", ar: "وضع المعلّم أولاً، ثم {{Edits}} للواجهات، ثم وضع الوكيل للتغييرات الأكبر." } },
-        { name: "Google Stitch", group: "ai", when: "S3", use: { en: "Generating mobile layouts that students turn into real Flutter code.", ar: "توليد تصاميم موبايل يحوّلها الطلاب إلى كود {{Flutter}} حقيقي." } },
-        { name: "Google Antigravity", group: "ai", when: "S10", use: { en: "An agentic AI IDE, audited line by line with Git diff.", ar: "بيئة تطوير ذكية بوكلاء، تُراجَع سطراً بسطر عبر {{Git diff}}." } },
-        { name: "Firebase Hosting", group: "ship", when: "S11–S12", use: { en: "Publishing the web build to a public URL shared by QR code.", ar: "نشر نسخة الويب على رابط عام يُشارَك برمز {{QR}}." } },
-      ],
+
+      skillsTitle: { en: "More than just code.", ar: "أكثر من مجرّد كود." },
+      skillsBody: {
+        en: "Every student leaves with hands-on engineering skills and the habits to use AI responsibly.",
+        ar: "يغادر كل طالب بمهارات هندسية عملية وعادات تجعله يستخدم الذكاء الاصطناعي بمسؤولية.",
+      },
       techSkills: [
-        { title: { en: "Dart from first principles", ar: "{{Dart}} من الأساس" }, body: { en: "Typed variables, functions, classes and data models written by hand before any AI help.", ar: "متغيّرات محدَّدة النوع ودوال وكلاسات ونماذج بيانات مكتوبة يدوياً قبل أي مساعدة من الذكاء الاصطناعي." } },
-        { title: { en: "Flutter UI engineering", ar: "هندسة واجهات {{Flutter}}" }, body: { en: "Widget trees, responsive grids, forms, gestures, timers and implicit animations.", ar: "أشجار {{Widgets}} وشبكات متجاوبة ونماذج وإيماءات ومؤقّتات وحركات ضمنية." } },
-        { title: { en: "AI-assisted development", ar: "التطوير بمساعدة الذكاء الاصطناعي" }, body: { en: "Directing Copilot, Stitch and Antigravity, then reviewing every diff they produce.", ar: "توجيه {{Copilot}} و{{Stitch}} و{{Antigravity}} ثم مراجعة كل فرق ينتجونه." } },
-        { title: { en: "Shipping & version control", ar: "الإطلاق وإدارة الإصدارات" }, body: { en: "Git checkpoints, zero-warning builds and a live web app on Firebase Hosting.", ar: "نقاط حفظ {{Git}} وبناء بلا تحذيرات وتطبيق ويب مباشر على {{Firebase Hosting}}." } },
+        { icon: iconArchitecture, title: { en: "Dart from First Principles", ar: "{{Dart}} من الأساس" }, body: { en: "Typed variables, functions, classes and data models written by hand before any AI help.", ar: "متغيّرات محدَّدة النوع ودوال وكلاسات ونماذج بيانات مكتوبة يدوياً قبل أي مساعدة من الذكاء الاصطناعي." } },
+        { icon: iconData, title: { en: "Flutter UI Engineering", ar: "هندسة واجهات {{Flutter}}" }, body: { en: "Widget trees, responsive grids, forms, gestures, timers and implicit animations.", ar: "أشجار {{Widgets}} وشبكات متجاوبة ونماذج وإيماءات ومؤقّتات وحركات ضمنية." } },
+        { icon: iconAi, title: { en: "AI-Assisted Development", ar: "التطوير بمساعدة الذكاء الاصطناعي" }, body: { en: "Directing Copilot, Stitch and Antigravity, then reviewing every diff they produce.", ar: "توجيه {{Copilot}} و{{Stitch}} و{{Antigravity}} ثم مراجعة كل فرق ينتجونه." } },
+        { icon: iconLogic, title: { en: "Shipping & Version Control", ar: "الإطلاق وإدارة الإصدارات" }, body: { en: "Git checkpoints, zero-warning builds and a live web app on Firebase Hosting.", ar: "نقاط حفظ {{Git}} وبناء بلا تحذيرات وتطبيق ويب مباشر على {{Firebase Hosting}}." } },
       ],
       softSkills: [
-        { title: { en: "Ownership of the code", ar: "امتلاك الكود" }, body: { en: "If a student can't explain a line, it doesn't ship. That rule builds real understanding.", ar: "إذا لم يستطع الطالب شرح سطر فلن يُطلَق. هذه القاعدة تبني فهماً حقيقياً." } },
-        { title: { en: "Critical review", ar: "المراجعة النقدية" }, body: { en: "Comparing human and AI solutions side by side and choosing the better one with reasons.", ar: "مقارنة حلول الطالب والذكاء الاصطناعي جنباً إلى جنب واختيار الأفضل مع التعليل." } },
-        { title: { en: "Debugging mindset", ar: "عقلية تصحيح الأخطاء" }, body: { en: "Testing edge cases on real devices and treating warnings as work still to do.", ar: "اختبار الحالات الطرفية على أجهزة حقيقية والتعامل مع التحذيرات كعمل لم ينتهِ بعد." } },
-        { title: { en: "Presenting to parents", ar: "العرض أمام أولياء الأمور" }, body: { en: "Walking an audience through live apps and the Git history behind them.", ar: "اصطحاب الجمهور في جولة داخل تطبيقات مباشرة وسجلّ {{Git}} الذي يقف خلفها." } },
+        { icon: iconProblem, title: { en: "Ownership of the Code", ar: "امتلاك الكود" }, body: { en: "If a student can't explain a line, it doesn't ship. That rule builds real understanding.", ar: "إذا لم يستطع الطالب شرح سطر فلن يُطلَق. هذه القاعدة تبني فهماً حقيقياً." } },
+        { icon: iconTeam, title: { en: "Critical Review", ar: "المراجعة النقدية" }, body: { en: "Comparing human and AI solutions side by side and choosing the better one with reasons.", ar: "مقارنة حلول الطالب والذكاء الاصطناعي جنباً إلى جنب واختيار الأفضل مع التعليل." } },
+        { icon: iconBrand, title: { en: "Debugging Mindset", ar: "عقلية تصحيح الأخطاء" }, body: { en: "Testing edge cases on real devices and treating warnings as work still to do.", ar: "اختبار الحالات الطرفية على أجهزة حقيقية والتعامل مع التحذيرات كعمل لم ينتهِ بعد." } },
+        { icon: iconSpeak, title: { en: "Presenting to Parents", ar: "العرض أمام أولياء الأمور" }, body: { en: "Walking an audience through live apps and the Git history behind them.", ar: "اصطحاب الجمهور في جولة داخل تطبيقات مباشرة وسجلّ {{Git}} الذي يقف خلفها." } },
       ],
-      showcase: {
-        title: { en: "Parent Meeting 1: My Developer Journey", ar: "لقاء أولياء الأمور 1: رحلتي كمطوّر" },
-        body: {
-          en: "In Session 12, students demo ThreadDrop, FitForge and Masroofi Pro live, then open their GitHub history to show which parts they built by hand and which parts AI accelerated.",
-          ar: "في الحصّة 12 يعرض الطلاب {{ThreadDrop}} و{{FitForge}} و{{Masroofi Pro}} مباشرة، ثم يفتحون سجلّ {{GitHub}} ليوضّحوا ما بنوه بأيديهم وما سرّعه الذكاء الاصطناعي.",
-        },
-        points: [
-          { en: "Three working apps, each with its own repository", ar: "ثلاثة تطبيقات تعمل، لكلٍّ منها مستودعه الخاص" },
-          { en: "Masroofi Pro live on a public URL, scanned by parents with a QR code", ar: "{{Masroofi Pro}} على رابط عام مباشر يفتحه أولياء الأمور برمز {{QR}}" },
-          { en: "A verified GitHub engineering portfolio", ar: "ملف أعمال هندسي موثّق على {{GitHub}}" },
-        ],
+
+      capstoneTitle: [
+        { en: "The Final Project", ar: "المشروع النهائي" },
+        { en: "Masroofi Pro, Live.", ar: "{{Masroofi Pro}} مباشرةً." },
+      ],
+      capstoneBody: {
+        en: "The semester ends with a real app on a public URL and a developer journey students present to their parents.",
+        ar: "ينتهي الفصل بتطبيق حقيقي على رابط عام ورحلة مطوّر يعرضها الطلاب أمام أولياء أمورهم.",
       },
+      capstone: [
+        {
+          id: "p1",
+          title: { en: "Masroofi Pro Youth Wallet", ar: "محفظة {{Masroofi Pro}} للشباب" },
+          intro: {
+            en: "A multi-screen budget app that logs income and expenses, keeps a live balance, and saves toward goals in animated Savings Vaults.",
+            ar: "تطبيق ميزانية متعدّد الشاشات يسجّل الدخل والمصروف، ويحافظ على رصيد مباشر، ويدّخر للأهداف في خزائن ادّخار متحرّكة.",
+          },
+          bullets: [
+            { en: "Multi-Screen Architecture: Tabs, navigation and data passed between screens.", ar: "بنية متعدّدة الشاشات: تبويبات وتنقّل وبيانات تنتقل بين الشاشات." },
+            { en: "Safe Undo: State rollback, milestone badges and implicit animations.", ar: "تراجع آمن: استرجاع الحالة وشارات إنجاز وحركات ضمنية." },
+            { en: "Live Deploy: Built for the web and shared with a QR code tested on real phones.", ar: "نشر مباشر: مبني للويب ويُشارَك برمز {{QR}} مُختبَر على هواتف حقيقية." },
+          ],
+          mockProject: "masroofi",
+          alt: "Masroofi Pro wallet app",
+        },
+        {
+          id: "p2",
+          title: { en: "My Developer Journey Showcase", ar: "عرض رحلتي كمطوّر" },
+          intro: {
+            en: "In Parent Meeting 1, students demo all three apps live and open their GitHub history to show which parts they built by hand and which parts AI accelerated.",
+            ar: "في لقاء أولياء الأمور الأول، يعرض الطلاب تطبيقاتهم الثلاثة مباشرة ويفتحون سجلّ {{GitHub}} ليوضّحوا ما بنوه بأيديهم وما سرّعه الذكاء الاصطناعي.",
+          },
+          bullets: [
+            { en: "Live QR Demo: Parents open the app on their own phones.", ar: "تجربة مباشرة برمز {{QR}}: يفتح أولياء الأمور التطبيق على هواتفهم." },
+            { en: "Verified GitHub Portfolio: Three repositories with a documented commit history.", ar: "ملف أعمال موثّق على {{GitHub}}: ثلاثة مستودعات بسجلّ حفظ موثّق." },
+          ],
+          image: pitchStage,
+          alt: "A student's developer portfolio on a laptop",
+        },
+      ],
     },
     {
       hash: "module-2",
-      chip: { en: "Module 2 : Connect It", ar: "الوحدة 2 : اربطه" },
+      moduleName: { en: "Connect It", ar: "اربطه" },
       title: [
-        { en: "Cloud data, live APIs", ar: "بيانات سحابية وواجهات {{API}} حيّة" },
-        { en: "and real AI apps.", ar: "وتطبيقات ذكاء اصطناعي حقيقية." },
+        { en: "Connect your apps", ar: "اربط تطبيقاتك" },
+        { en: "to the cloud and AI.", ar: "بالسحابة والذكاء الاصطناعي." },
       ],
       body: {
         en: "Students connect their apps to the world: REST APIs, Cloud Firestore and Firebase Auth, then the Gemini API running inside their own app. Every app is tested, secured and shipped as a web build and an Android APK.",
         ar: "يربط الطلاب تطبيقاتهم بالعالم: واجهات {{REST API}} و{{Cloud Firestore}} و{{Firebase Auth}}، ثم {{Gemini API}} يعمل داخل تطبيقهم. كل تطبيق يُختبَر ويُؤمَّن ويُطلَق كنسخة ويب وملف {{APK}} لأندرويد.",
       },
-      stats: { en: "12 sessions · 3 apps · Web + Android APK", ar: "12 حصّة · 3 تطبيقات · ويب و{{APK}} أندرويد" },
+      stats: [
+        { en: "3 apps · 12 sessions", ar: "3 تطبيقات · 12 حصّة" },
+        { en: "Web + Android APK", ar: "ويب و{{APK}} أندرويد" },
+      ],
+      heroImage: heroM2,
+      heroAlt: "An app shown on a laptop and a phone",
+      badge: {
+        label: { en: "Final Project", ar: "المشروع النهائي" },
+        title: { en: "ChefLens AI — Recipe & Macro Coach", ar: "{{ChefLens AI}} — وصفات ومدرّب تغذية" },
+      },
+
+      outcomesTitle: [
+        { en: "Four Learning Outcomes.", ar: "أربع نتائج تعلّم." },
+        { en: "Apps that talk to the world.", ar: "تطبيقات تتحدّث مع العالم." },
+      ],
+      outcomesBody: {
+        en: "From live data to AI features, built to keep working when things go wrong.",
+        ar: "من البيانات الحيّة إلى ميزات الذكاء الاصطناعي، مبنية لتستمر في العمل عندما يحدث خطأ.",
+      },
+      outcomes: [
+        { icon: iconCodeXml, title: { en: "Live APIs & Async Data", ar: "واجهات {{API}} حيّة وبيانات غير متزامنة" }, body: { en: "REST calls, JSON models and loading, error and data states that never leave a blank screen.", ar: "استدعاءات {{REST}} ونماذج {{JSON}} وحالات تحميل وخطأ وبيانات لا تترك شاشة فارغة." } },
+        { icon: iconBrick, title: { en: "Cloud Data & Sign-In", ar: "بيانات سحابية وتسجيل دخول" }, body: { en: "Cloud Firestore, Firebase Auth and Security Rules for real users.", ar: "{{Cloud Firestore}} و{{Firebase Auth}} و{{Security Rules}} لمستخدمين حقيقيين." } },
+        { icon: iconDatabase, title: { en: "AI Inside the App", ar: "الذكاء الاصطناعي داخل التطبيق" }, body: { en: "Gemini with system instructions, memory and validated JSON that becomes UI.", ar: "{{Gemini}} بتعليمات نظام وذاكرة و{{JSON}} متحقَّق منه يتحوّل إلى واجهة." } },
+        { icon: iconController, title: { en: "Test & Ship to Android", ar: "اختبر وأطلِق على أندرويد" }, body: { en: "Unit, widget and AI tests, App Check, and release APKs alongside live web builds.", ar: "اختبارات الوحدة و{{Widgets}} والذكاء الاصطناعي، و{{App Check}}، وملفات {{APK}} مع نسخ ويب مباشرة." } },
+      ],
+
+      stackTitle: { en: "The Tech Stack.", ar: "المنظومة التقنية." },
+      stackBody: {
+        en: "Cloud services and AI models used in production apps.",
+        ar: "خدمات سحابية ونماذج ذكاء اصطناعي تُستخدم في تطبيقات حقيقية.",
+      },
+      stack: [
+        { id: "firebase", logos: [logoFirebase], tint: "bg-accent-soft", title: { en: "Firebase", ar: "{{Firebase}}" }, body: { en: "Cloud Firestore, Authentication, Security Rules, App Check and Hosting, connected with the FlutterFire CLI.", ar: "{{Cloud Firestore}} والمصادقة و{{Security Rules}} و{{App Check}} والاستضافة، تُربط عبر {{FlutterFire CLI}}." } },
+        { id: "gemini", logos: [logoGemini], tint: "bg-[#F3F0FA]", title: { en: "Gemini API", ar: "{{Gemini API}}" }, body: { en: "The model behind ChefLens AI, wrapped in an AiService interface with prompts, temperature and memory.", ar: "النموذج الذي يشغّل {{ChefLens AI}}، مغلَّف بواجهة {{AiService}} مع الأوامر و{{Temperature}} والذاكرة." } },
+        { id: "flutter-tools", logos: [logoFlutter, logoDart], tint: "bg-primary-soft", title: { en: "Flutter Packages & Tests", ar: "حزم {{Flutter}} واختباراتها" }, body: { en: "http, fl_chart and flutter_test, chosen from pub.dev with the Dart & Flutter MCP Server, and debugged in DevTools.", ar: "{{http}} و{{fl_chart}} و{{flutter_test}} من {{pub.dev}} بمساعدة خادم {{Dart & Flutter MCP}}، وتُصحَّح بـ {{DevTools}}." } },
+        { id: "android", logos: [logoGooglePlay], tint: "bg-[#E9F8EF]", title: { en: "Android Release", ar: "إصدار أندرويد" }, body: { en: "Release APKs for every app, plus an optional add-on to publish the best one on Google Play.", ar: "ملفات {{APK}} لكل تطبيق، مع إضافة اختيارية لنشر أفضلها على {{Google Play}}." } },
+      ],
+
+      roadmapTitle: [
+        { en: "Three apps.", ar: "ثلاثة تطبيقات." },
+        { en: "A real AI product at the end.", ar: "منتج ذكاء اصطناعي حقيقي في النهاية." },
+      ],
+      roadmapBody: {
+        en: "From a live weather app to an AI recipe and nutrition coach.",
+        ar: "من تطبيق طقس مباشر إلى مدرّب وصفات وتغذية بالذكاء الاصطناعي.",
+      },
+      roadmapImages: [g8m2Section2, g8m2Section1, g8m2Section3],
       projects: [
         {
           id: "skycast",
           name: "SkyCast AI",
           icon: CloudSun,
-          tone: "sky",
           tagline: { en: "Hyper-local weather & UV radar", ar: "طقس محلّي دقيق ورادار للأشعة فوق البنفسجية" },
           range: "S1–S3",
           introduces: {
@@ -342,7 +446,6 @@ export const GRADE_8: Course = {
           id: "cinematch",
           name: "CineMatch",
           icon: Clapperboard,
-          tone: "orange",
           tagline: { en: "Movie & series watchlist swiping", ar: "قوائم مشاهدة الأفلام والمسلسلات بالسحب" },
           range: "S4–S5",
           introduces: {
@@ -380,7 +483,6 @@ export const GRADE_8: Course = {
           id: "cheflens",
           name: "ChefLens AI",
           icon: ChefHat,
-          tone: "blue",
           tagline: { en: "Fridge-to-recipe & macro coach", ar: "من الثلاجة إلى الوصفة ومدرّب تغذية" },
           range: "S6–S12",
           introduces: {
@@ -467,72 +569,79 @@ export const GRADE_8: Course = {
           ],
         },
       ],
-      tools: [
-        { name: "Dart & Flutter MCP Server", group: "ai", when: "S1", use: { en: "Giving AI assistants real context about the project and its packages.", ar: "إعطاء مساعدي الذكاء الاصطناعي سياقاً حقيقياً عن المشروع وحزمه." } },
-        { name: "Gemini API", group: "ai", when: "S6–S10", use: { en: "The model behind ChefLens AI, wrapped in an AiService interface.", ar: "النموذج الذي يشغّل {{ChefLens AI}}، مغلَّف بواجهة {{AiService}}." } },
-        { name: "Cloud Firestore", group: "code", when: "S2–S5", use: { en: "Real-time cloud data for favorite cities and shared watchlists.", ar: "بيانات سحابية لحظية للمدن المفضّلة وقوائم المشاهدة المشتركة." } },
-        { name: "Firebase Authentication", group: "code", when: "S4–S5", use: { en: "Sign-in for CineMatch users.", ar: "تسجيل الدخول لمستخدمي {{CineMatch}}." } },
-        { name: "fl_chart & flutter_test", group: "code", when: "S3", use: { en: "Hourly UV and temperature charts, plus unit and widget tests.", ar: "رسوم الأشعة والحرارة بالساعة، مع اختبارات الوحدة و{{Widgets}}." } },
-        { name: "Flutter DevTools", group: "code", when: "S5", use: { en: "Diagnosing a lifted-state bug in the Debug-the-Broken lab.", ar: "تشخيص خطأ في رفع الحالة خلال مختبر إصلاح الأعطال." } },
-        { name: "FlutterFire CLI", group: "ship", when: "S6", use: { en: "Connecting the app to Firebase with flutterfire configure.", ar: "ربط التطبيق بـ {{Firebase}} عبر {{flutterfire configure}}." } },
-        { name: "Firebase App Check", group: "ship", when: "S10", use: { en: "Protecting backend access before release.", ar: "حماية الوصول إلى الخادم قبل الإطلاق." } },
-        { name: "Firebase Hosting", group: "ship", when: "S11–S12", use: { en: "Live links for every app, shared by QR code on Demo Day.", ar: "روابط مباشرة لكل تطبيق تُشارَك برموز {{QR}} في يوم العرض." } },
-      ],
+
+      skillsTitle: { en: "More than just code.", ar: "أكثر من مجرّد كود." },
+      skillsBody: {
+        en: "Every student leaves able to build connected, AI-powered apps and to keep them reliable.",
+        ar: "يغادر كل طالب قادراً على بناء تطبيقات متّصلة تعمل بالذكاء الاصطناعي والحفاظ على موثوقيتها.",
+      },
       techSkills: [
-        { title: { en: "APIs & async data", ar: "واجهات {{API}} والبيانات غير المتزامنة" }, body: { en: "REST calls, JSON models and loading, error and data states that never leave a blank screen.", ar: "استدعاءات {{REST}} ونماذج {{JSON}} وحالات تحميل وخطأ وبيانات لا تترك شاشة فارغة أبداً." } },
-        { title: { en: "Cloud & security", ar: "السحابة والأمان" }, body: { en: "Cloud Firestore, Firebase Auth, Security Rules and App Check.", ar: "{{Cloud Firestore}} و{{Firebase Auth}} و{{Security Rules}} و{{App Check}}." } },
-        { title: { en: "AI inside the app", ar: "الذكاء الاصطناعي داخل التطبيق" }, body: { en: "Gemini behind a service interface, with prompts, temperature, memory and validated JSON output.", ar: "{{Gemini}} خلف واجهة خدمة، مع الأوامر و{{Temperature}} والذاكرة ومخرجات {{JSON}} متحقَّق منها." } },
-        { title: { en: "Testing & release", ar: "الاختبار والإطلاق" }, body: { en: "Unit, widget and AI regression tests, Android APKs and live web builds.", ar: "اختبارات الوحدة و{{Widgets}} واختبارات انحدار للذكاء الاصطناعي، وملفات {{APK}} ونسخ ويب مباشرة." } },
+        { icon: iconArchitecture, title: { en: "APIs & Async Data", ar: "واجهات {{API}} والبيانات غير المتزامنة" }, body: { en: "REST calls, JSON models and FutureBuilder/StreamBuilder states.", ar: "استدعاءات {{REST}} ونماذج {{JSON}} وحالات {{FutureBuilder}} و{{StreamBuilder}}." } },
+        { icon: iconData, title: { en: "Cloud & Security", ar: "السحابة والأمان" }, body: { en: "Cloud Firestore, Firebase Auth, Security Rules and App Check.", ar: "{{Cloud Firestore}} و{{Firebase Auth}} و{{Security Rules}} و{{App Check}}." } },
+        { icon: iconAi, title: { en: "AI Inside the App", ar: "الذكاء الاصطناعي داخل التطبيق" }, body: { en: "Gemini behind a service interface, with prompts, temperature, memory and validated JSON output.", ar: "{{Gemini}} خلف واجهة خدمة، مع الأوامر و{{Temperature}} والذاكرة ومخرجات {{JSON}} متحقَّق منها." } },
+        { icon: iconLogic, title: { en: "Testing & Release", ar: "الاختبار والإطلاق" }, body: { en: "Unit, widget and AI regression tests, Android APKs and live web builds.", ar: "اختبارات الوحدة و{{Widgets}} واختبارات انحدار للذكاء الاصطناعي، وملفات {{APK}} ونسخ ويب مباشرة." } },
       ],
       softSkills: [
-        { title: { en: "Systematic debugging", ar: "تصحيح الأخطاء بمنهجية" }, body: { en: "Reproducing, isolating and fixing a planted bug instead of guessing.", ar: "إعادة إنتاج خطأ مقصود وعزله وإصلاحه بدلاً من التخمين." } },
-        { title: { en: "Responsible AI use", ar: "الاستخدام المسؤول للذكاء الاصطناعي" }, body: { en: "Measuring cost and latency, and planning for what happens when the model fails.", ar: "قياس التكلفة وزمن الاستجابة، والتخطيط لما يحدث عندما يفشل النموذج." } },
-        { title: { en: "Quality ownership", ar: "امتلاك الجودة" }, body: { en: "Writing test cases first and shipping only what passes them.", ar: "كتابة حالات الاختبار أولاً وإطلاق ما ينجح فيها فقط." } },
-        { title: { en: "Demo Day confidence", ar: "الثقة في يوم العرض" }, body: { en: "A rehearsed 3-minute demo on several devices in front of parents.", ar: "عرض مُتمرَّن عليه مدّته 3 دقائق على عدّة أجهزة أمام أولياء الأمور." } },
+        { icon: iconProblem, title: { en: "Systematic Debugging", ar: "تصحيح الأخطاء بمنهجية" }, body: { en: "Reproducing, isolating and fixing a planted bug instead of guessing.", ar: "إعادة إنتاج خطأ مقصود وعزله وإصلاحه بدلاً من التخمين." } },
+        { icon: iconTeam, title: { en: "Responsible AI Use", ar: "الاستخدام المسؤول للذكاء الاصطناعي" }, body: { en: "Measuring cost and latency, and planning for what happens when the model fails.", ar: "قياس التكلفة وزمن الاستجابة، والتخطيط لما يحدث عندما يفشل النموذج." } },
+        { icon: iconBrand, title: { en: "Quality Ownership", ar: "امتلاك الجودة" }, body: { en: "Writing test cases first and shipping only what passes them.", ar: "كتابة حالات الاختبار أولاً وإطلاق ما ينجح فيها فقط." } },
+        { icon: iconSpeak, title: { en: "Demo Day Confidence", ar: "الثقة في يوم العرض" }, body: { en: "A rehearsed 3-minute demo on several devices in front of parents.", ar: "عرض مُتمرَّن عليه مدّته 3 دقائق على عدّة أجهزة أمام أولياء الأمور." } },
       ],
-      showcase: {
-        title: { en: "Parent Meeting 2: Demo Day", ar: "لقاء أولياء الأمور 2: يوم العرض" },
-        body: {
-          en: "Parents scan QR codes and try SkyCast AI, CineMatch and ChefLens AI on their own phones while students present the full six-app portfolio.",
-          ar: "يمسح أولياء الأمور رموز {{QR}} ويجرّبون {{SkyCast AI}} و{{CineMatch}} و{{ChefLens AI}} على هواتفهم بينما يعرض الطلاب ملف أعمالهم الكامل من ستّة تطبيقات.",
-        },
-        points: [
-          { en: "Six apps, each live on the web, with Android APKs", ar: "ستّة تطبيقات، كلٌّ منها مباشر على الويب، مع ملفات {{APK}} لأندرويد" },
-          { en: "A passed AI test report for ChefLens AI v1.0", ar: "تقرير اختبار ذكاء اصطناعي ناجح لـ {{ChefLens AI v1.0}}" },
-          { en: "A complete GitHub engineering profile", ar: "حساب هندسي مكتمل على {{GitHub}}" },
-        ],
+
+      capstoneTitle: [
+        { en: "The Graduation Project", ar: "مشروع التخرّج" },
+        { en: "ChefLens AI.", ar: "{{ChefLens AI}}." },
+      ],
+      capstoneBody: {
+        en: "Students finish the year with a hardened AI app, a six-app portfolio and a live Demo Day for parents.",
+        ar: "ينهي الطلاب العام بتطبيق ذكاء اصطناعي محصّن وملف أعمال من ستّة تطبيقات ويوم عرض مباشر لأولياء الأمور.",
       },
-      addOn: {
-        title: { en: "Optional add-on: Publish to Google Play", ar: "إضافة اختيارية: النشر على {{Google Play}}" },
-        body: {
-          en: "Students pick their strongest app and take it from laptop to a Google Play listing in three sessions.",
-          ar: "يختار الطلاب أقوى تطبيقاتهم وينقلونه من الحاسوب إلى صفحة على {{Google Play}} خلال ثلاث حصص.",
+      capstone: [
+        {
+          id: "p1",
+          title: { en: "ChefLens AI: Fridge-to-Recipe Coach", ar: "{{ChefLens AI}}: من الثلاجة إلى الوصفة" },
+          intro: {
+            en: "Students build an AI app that turns what's in the fridge into recipes and macro cards, with a nutrition coach that remembers the conversation.",
+            ar: "يبني الطلاب تطبيق ذكاء اصطناعي يحوّل ما في الثلاجة إلى وصفات وبطاقات قيم غذائية، مع مدرّب تغذية يتذكّر المحادثة.",
+          },
+          bullets: [
+            { en: "Prompt Lab: System instructions, personas and temperature controls.", ar: "مختبر الأوامر: تعليمات النظام والشخصيات والتحكّم في {{Temperature}}." },
+            { en: "Generative UI: Validated JSON turned into recipe checklists and macro cards.", ar: "واجهة مولَّدة: {{JSON}} متحقَّق منه يتحوّل إلى قوائم وصفات وبطاقات قيم غذائية." },
+            { en: "Production Ready: Retries, App Check and a passed AI test report.", ar: "جاهز للإنتاج: إعادة المحاولة و{{App Check}} وتقرير اختبار ناجح." },
+          ],
+          mockProject: "cheflens",
+          alt: "ChefLens AI recipe app",
         },
-        sessions: [
-          {
-            n: 1,
-            title: { en: "Store Readiness & Assets", ar: "جاهزية المتجر والمواد" },
-            focus: { en: "Adaptive icon, screenshots, store copy, privacy and content declarations", ar: "أيقونة متكيّفة ولقطات شاشة ووصف المتجر وإقرارات الخصوصية والمحتوى" },
-            output: { en: "Complete store listing asset pack", ar: "حزمة مواد كاملة لصفحة المتجر" },
+        {
+          id: "p2",
+          title: { en: "Demo Day: A Six-App Portfolio", ar: "يوم العرض: ملف أعمال من ستّة تطبيقات" },
+          intro: {
+            en: "In Parent Meeting 2, parents scan QR codes and try SkyCast AI, CineMatch and ChefLens AI on their own phones while students present their full portfolio.",
+            ar: "في لقاء أولياء الأمور الثاني، يمسح أولياء الأمور رموز {{QR}} ويجرّبون {{SkyCast AI}} و{{CineMatch}} و{{ChefLens AI}} على هواتفهم بينما يعرض الطلاب ملف أعمالهم الكامل.",
           },
-          {
-            n: 2,
-            title: { en: "Signing, Packaging & Upload", ar: "التوقيع والتحزيم والرفع" },
-            focus: { en: "Upload keystore and flutter build appbundle", ar: "مفتاح الرفع و{{flutter build appbundle}}" },
-            output: { en: "Signed .aab uploaded to Closed Testing", ar: "ملف {{.aab}} موقَّع مرفوع إلى الاختبار المغلق" },
-          },
-          {
-            n: 3,
-            title: { en: "Closed Testing, Bug Fixes & Go Live", ar: "الاختبار المغلق وإصلاح الأخطاء والإطلاق" },
-            focus: { en: "14-day closed test, tester feedback and a version-bumped hotfix", ar: "اختبار مغلق لمدّة 14 يوماً وملاحظات المختبِرين وإصلاح بإصدار جديد" },
-            output: { en: "Live or submitted Google Play listing", ar: "صفحة على {{Google Play}} منشورة أو مُقدَّمة للمراجعة" },
-          },
-        ],
-        note: {
-          en: "Publishing runs through a parent or school account. Google requires account owners to be 18 or older, and new personal accounts need 12 testers over 14 days of closed testing.",
-          ar: "يتم النشر عبر حساب وليّ الأمر أو المدرسة، لأن {{Google}} يشترط أن يكون مالك الحساب 18 عاماً أو أكثر، وتحتاج الحسابات الشخصية الجديدة إلى 12 مختبِراً لمدّة 14 يوماً من الاختبار المغلق.",
+          bullets: [
+            { en: "Live Links & APKs: Every app runs on the web and on Android.", ar: "روابط مباشرة وملفات {{APK}}: كل تطبيق يعمل على الويب وأندرويد." },
+            { en: "GitHub Profile: Six repositories with a clear engineering history.", ar: "حساب {{GitHub}}: ستّة مستودعات بسجلّ هندسي واضح." },
+          ],
+          image: heroM2,
+          alt: "A student's app portfolio on a laptop and phone",
         },
-      },
+        {
+          id: "p3",
+          title: { en: "Optional Add-On: Publish to Google Play", ar: "إضافة اختيارية: النشر على {{Google Play}}" },
+          intro: {
+            en: "In three extra sessions, students take their strongest app from laptop to a Google Play listing. Publishing runs through a parent or school account, because Google requires account owners to be 18 or older.",
+            ar: "في ثلاث حصص إضافية، ينقل الطلاب أقوى تطبيقاتهم من الحاسوب إلى صفحة على {{Google Play}}. يتم النشر عبر حساب وليّ الأمر أو المدرسة، لأن {{Google}} يشترط أن يكون مالك الحساب 18 عاماً أو أكثر.",
+          },
+          bullets: [
+            { en: "Store Readiness: Icon, screenshots, store copy and privacy declarations.", ar: "جاهزية المتجر: الأيقونة ولقطات الشاشة ووصف المتجر وإقرارات الخصوصية." },
+            { en: "Signing & Upload: A signed app bundle (.aab) uploaded to Closed Testing.", ar: "التوقيع والرفع: حزمة تطبيق موقَّعة ({{.aab}}) تُرفع إلى الاختبار المغلق." },
+            { en: "Go Live: 12 testers over 14 days, a hotfix, then submission to production.", ar: "الإطلاق: 12 مختبِراً لمدّة 14 يوماً، ثم إصلاح، ثم التقديم للنشر." },
+          ],
+          mockProject: "play",
+          alt: "An app listing on Google Play",
+        },
+      ],
     },
   ],
 };

@@ -4,51 +4,116 @@
 import { CarFront, KanbanSquare, Lightbulb, MapPin, Satellite, Ticket } from "lucide-react";
 import type { Course } from "./types";
 
+import heroImg from "@/assets/g9-hero.png";
+import showcaseM1 from "@/assets/g9-capstone-2.png";
+import showcaseM2 from "@/assets/g9-m2-capstone-2.webp";
+import g9Module01 from "@/assets/g9-module-01.webp";
+import g9Module02 from "@/assets/g9-module-02.webp";
+import g9Module03 from "@/assets/g9-module-03.webp";
+import g9M2Module01 from "@/assets/g9-m2-module-01.webp";
+import g9M2Module02 from "@/assets/g9-m2-module-02.webp";
+import g9M2Module03 from "@/assets/g9-m2-module-03.webp";
+
+import iconCodeXml from "@/assets/icons/code-xml.svg";
+import iconBrick from "@/assets/icons/brick.svg";
+import iconDatabase from "@/assets/icons/database.svg";
+import iconController from "@/assets/icons/stadia-controller.svg";
+import iconSyntax from "@/assets/icons/g5-syntax.svg";
+import iconGame from "@/assets/icons/g5-game.svg";
+import iconLogic from "@/assets/icons/g5-logic.svg";
+import iconDebug from "@/assets/icons/g5-debug.svg";
+import iconCreative from "@/assets/icons/g5-creative.svg";
+import iconResilience from "@/assets/icons/g5-resilience.svg";
+import iconPortfolio from "@/assets/icons/g5-portfolio.svg";
+import iconPitch from "@/assets/icons/g5-pitch.svg";
+
+import logoHtml from "@/assets/logos/html5.svg";
+import logoCss from "@/assets/logos/css.svg";
+import logoJs from "@/assets/logos/javascript.svg";
+import logoTailwind from "@/assets/logos/tailwindcss.svg";
+import logoCursor from "@/assets/logos/cursor.svg";
+import logoV0 from "@/assets/logos/v0.svg";
+import logoChrome from "@/assets/logos/googlechrome.svg";
+import logoLighthouse from "@/assets/logos/lighthouse.svg";
+import logoGithub from "@/assets/logos/github.svg";
+import logoVercel from "@/assets/logos/vercel.svg";
+import logoNode from "@/assets/logos/nodedotjs.svg";
+import logoExpress from "@/assets/logos/express.svg";
+import logoMongo from "@/assets/logos/mongodb.svg";
+import logoPostman from "@/assets/logos/postman.svg";
+import logoJwt from "@/assets/logos/jsonwebtokens.svg";
+import logoZod from "@/assets/logos/zod.svg";
+import logoGemini from "@/assets/logos/googlegemini.svg";
+import logoRender from "@/assets/logos/render.svg";
+
 export const GRADE_9: Course = {
   grade: 9,
   pdfName: "grade-9-ai-accelerated-web-development.pdf",
-  courseName: { en: "AI-Accelerated Web Development", ar: "تطوير الويب المسرَّع بالذكاء الاصطناعي" },
   frame: "browser",
-  loop: {
-    title: { en: "Hand-code the base. Scale with AI. Audit it all.", ar: "اكتب الأساس بيدك. وسّع بالذكاء الاصطناعي. وراجع كل شيء." },
-    body: {
-      en: "Each new project starts in Cursor with AI turned off. Once the structure is the student's own, AI scales it under a project rules file, and every change is reviewed before it goes live.",
-      ar: "يبدأ كل مشروع جديد في {{Cursor}} والذكاء الاصطناعي مغلق. وبعد أن يصبح الهيكل من صنع الطالب، يوسّعه الذكاء الاصطناعي وفق ملف قواعد للمشروع، وتُراجَع كل التغييرات قبل نشرها.",
-    },
-    steps: [
-      {
-        title: { en: "AI off", ar: "الذكاء الاصطناعي مغلق" },
-        body: { en: "Semantic HTML, JavaScript data and the first auth routes are written by hand.", ar: "تُكتب صفحات {{HTML}} الدلالية وبيانات {{JavaScript}} وأول مسارات تسجيل الدخول يدوياً." },
-      },
-      {
-        title: { en: "AI on, with rules", ar: "الذكاء الاصطناعي يعمل بقواعد" },
-        body: { en: "Cursor, v0 and MCP tools add features, guided by the project's own AI rules file.", ar: "يضيف {{Cursor}} و{{v0}} وأدوات {{MCP}} الميزات، بتوجيه من ملف قواعد الذكاء الاصطناعي الخاص بالمشروع." },
-      },
-      {
-        title: { en: "Audit and ship", ar: "راجِع وأطلِق" },
-        body: { en: "DevTools, Lighthouse, security labs and browser tests before every deploy.", ar: "{{DevTools}} و{{Lighthouse}} ومختبرات الأمان واختبارات المتصفّح قبل كل نشر." },
-      },
-    ],
-  },
   semesters: [
     {
       hash: "module-1",
-      chip: { en: "Module 1 : Front-End Engineering", ar: "الوحدة 1 : هندسة الواجهات الأمامية" },
+      moduleName: { en: "Front-End Engineering", ar: "هندسة الواجهات الأمامية" },
       title: [
         { en: "Build the front end", ar: "ابنِ الواجهة الأمامية" },
         { en: "and make it interactive.", ar: "واجعلها تفاعلية." },
       ],
       body: {
-        en: "Students learn how the web works, hand-code semantic HTML and responsive CSS, then bring pages to life with JavaScript, local storage and live APIs. Three projects go live on the web, audited with DevTools and Lighthouse.",
-        ar: "يتعلّم الطلاب كيف يعمل الويب، ويكتبون بأيديهم {{HTML}} دلالياً و{{CSS}} متجاوباً، ثم يحيون الصفحات بـ {{JavaScript}} والتخزين المحلّي وواجهات {{API}} حيّة. تُنشر ثلاثة مشاريع على الويب بعد تدقيقها بـ {{DevTools}} و{{Lighthouse}}.",
+        en: "Students learn how the web works, hand-code semantic HTML and responsive CSS in Cursor with AI turned off, then bring pages to life with JavaScript, local storage and live APIs. Three projects go live, audited with DevTools and Lighthouse.",
+        ar: "يتعلّم الطلاب كيف يعمل الويب، ويكتبون بأيديهم {{HTML}} دلالياً و{{CSS}} متجاوباً في {{Cursor}} والذكاء الاصطناعي مغلق، ثم يحيون الصفحات بـ {{JavaScript}} والتخزين المحلّي وواجهات {{API}} حيّة. تُنشر ثلاثة مشاريع بعد تدقيقها بـ {{DevTools}} و{{Lighthouse}}.",
       },
-      stats: { en: "12 sessions · 3 projects · Live on the web", ar: "12 حصّة · 3 مشاريع · منشورة على الويب" },
+      stats: [
+        { en: "3 projects · 12 sessions", ar: "3 مشاريع · 12 حصّة" },
+        { en: "Live on the web", ar: "منشورة على الويب" },
+      ],
+      heroImage: heroImg,
+      heroAlt: "A responsive website shown in a browser",
+      badge: {
+        label: { en: "Final Project", ar: "المشروع النهائي" },
+        title: { en: "SpaceTrack Mission Control", ar: "لوحة تحكّم {{SpaceTrack}}" },
+      },
+
+      outcomesTitle: [
+        { en: "Four Learning Outcomes.", ar: "أربع نتائج تعلّم." },
+        { en: "One front-end engineer.", ar: "مهندس واجهات أمامية." },
+      ],
+      outcomesBody: {
+        en: "Hand-coded foundations first, then AI that follows the project's own rules.",
+        ar: "أساس مكتوب يدوياً أولاً، ثم ذكاء اصطناعي يلتزم بقواعد المشروع.",
+      },
+      outcomes: [
+        { icon: iconCodeXml, title: { en: "Semantic, Responsive Pages", ar: "صفحات دلالية ومتجاوبة" }, body: { en: "HTML5 landmarks, Flexbox, Grid and Tailwind CSS v4, tested on every screen size.", ar: "عناصر {{HTML5}} الدلالية و{{Flexbox}} و{{Grid}} و{{Tailwind CSS v4}}، مُختبَرة على كل المقاسات." } },
+        { icon: iconBrick, title: { en: "Interactive JavaScript", ar: "{{JavaScript}} تفاعلي" }, body: { en: "Arrays, objects, the DOM and localStorage that turn data into a working app.", ar: "المصفوفات والكائنات و{{DOM}} و{{localStorage}} لتحويل البيانات إلى تطبيق يعمل." } },
+        { icon: iconDatabase, title: { en: "Live Data & Maps", ar: "بيانات حيّة وخرائط" }, body: { en: "fetch, async/await, live space APIs, Leaflet maps and Chart.js charts.", ar: "{{fetch}} و{{async/await}} وواجهات فضائية حيّة وخرائط {{Leaflet}} ورسوم {{Chart.js}}." } },
+        { icon: iconController, title: { en: "Audit & Deploy", ar: "التدقيق والنشر" }, body: { en: "DevTools MCP audits, Lighthouse scores of 90+ and three live sites.", ar: "تدقيقات {{DevTools MCP}} ونتائج {{Lighthouse}} 90 فأكثر وثلاثة مواقع مباشرة." } },
+      ],
+
+      stackTitle: { en: "The Tech Stack.", ar: "المنظومة التقنية." },
+      stackBody: {
+        en: "Modern front-end tools, with AI switched on only after the hand-coded base.",
+        ar: "أدوات واجهات أمامية حديثة، ولا يُفعَّل الذكاء الاصطناعي إلا بعد كتابة الأساس يدوياً.",
+      },
+      stack: [
+        { id: "web", logos: [logoHtml, logoCss, logoJs], tint: "bg-accent-soft", title: { en: "HTML, CSS & JavaScript", ar: "{{HTML}} و{{CSS}} و{{JavaScript}}" }, body: { en: "The core of the web, written by hand: semantic structure, responsive layout and interactive logic.", ar: "أساس الويب مكتوباً يدوياً: هيكل دلالي وتخطيط متجاوب ومنطق تفاعلي." } },
+        { id: "ai", logos: [logoCursor, logoV0], tint: "bg-[#F1F3F6]", title: { en: "Cursor & v0", ar: "{{Cursor}} و{{v0}}" }, body: { en: "Cursor as editor and tutor, guided by a project rules file, and v0 by Vercel for UI that students review diff by diff.", ar: "{{Cursor}} محرّراً ومعلّماً بتوجيه من ملف قواعد المشروع، و{{v0}} من {{Vercel}} لواجهات يراجعها الطلاب فرقاً بفرق." } },
+        { id: "style", logos: [logoTailwind], tint: "bg-primary-soft", title: { en: "Tailwind CSS v4", ar: "{{Tailwind CSS v4}}" }, body: { en: "Utility-first styling for fast, consistent and responsive designs.", ar: "تنسيق قائم على الأصناف المساعدة لتصاميم سريعة ومتّسقة ومتجاوبة." } },
+        { id: "ship", logos: [logoChrome, logoLighthouse, logoGithub, logoVercel], tint: "bg-[#FFF4E8]", title: { en: "DevTools, Lighthouse & Deploy", ar: "{{DevTools}} و{{Lighthouse}} والنشر" }, body: { en: "Chrome DevTools and its MCP server for audits, Git and GitHub for history, and Vercel or Cloudflare Pages for live sites.", ar: "{{Chrome DevTools}} وخادم {{MCP}} الخاص به للتدقيق، و{{Git}} و{{GitHub}} للسجلّ، و{{Vercel}} أو {{Cloudflare Pages}} للنشر." } },
+      ],
+
+      roadmapTitle: [
+        { en: "Three projects.", ar: "ثلاثة مشاريع." },
+        { en: "A live dashboard at the end.", ar: "لوحة تحكّم مباشرة في النهاية." },
+      ],
+      roadmapBody: {
+        en: "From a car launch website to a mission-control dashboard with live space data.",
+        ar: "من موقع إطلاق سيارة إلى لوحة تحكّم فضائية ببيانات حيّة.",
+      },
+      roadmapImages: [g9Module01, g9Module02, g9Module03],
       projects: [
         {
           id: "voltdrive",
           name: "VoltDrive",
           icon: CarFront,
-          tone: "blue",
           tagline: { en: "Car launch website", ar: "موقع إطلاق سيارة" },
           range: "S1–S4",
           introduces: {
@@ -107,7 +172,6 @@ export const GRADE_9: Course = {
           id: "boardflow",
           name: "BoardFlow",
           icon: KanbanSquare,
-          tone: "orange",
           tagline: { en: "Kanban task board", ar: "لوحة مهام {{Kanban}}" },
           range: "S5–S8",
           introduces: {
@@ -165,7 +229,6 @@ export const GRADE_9: Course = {
           id: "spacetrack",
           name: "SpaceTrack",
           icon: Satellite,
-          tone: "sky",
           tagline: { en: "Live mission-control dashboard", ar: "لوحة تحكّم فضائية مباشرة" },
           range: "S9–S12",
           introduces: {
@@ -219,44 +282,68 @@ export const GRADE_9: Course = {
           ],
         },
       ],
-      tools: [
-        { name: "Cursor", group: "ai", when: "S1–S12", use: { en: "AI off for new foundations, then tutor mode, then a project rules file.", ar: "مغلق لبناء الأساس، ثم وضع المعلّم، ثم ملف قواعد للمشروع." } },
-        { name: "Chrome DevTools", group: "code", when: "S2–S8", use: { en: "Inspecting layout, testing breakpoints and finding console errors.", ar: "فحص التخطيط واختبار نقاط التجاوب وإيجاد أخطاء وحدة التحكّم." } },
-        { name: "Tailwind CSS v4", group: "code", when: "S3–S4", use: { en: "Utility-first styling for the VoltDrive launch site.", ar: "تنسيق قائم على الأصناف المساعدة لموقع {{VoltDrive}}." } },
-        { name: "v0 by Vercel", group: "ai", when: "S3", use: { en: "Generating UI that students review diff by diff.", ar: "توليد واجهات يراجعها الطلاب فرقاً بفرق." } },
-        { name: "Chrome DevTools MCP", group: "ai", when: "S8–S11", use: { en: "Letting AI audit console errors and DOM performance.", ar: "السماح للذكاء الاصطناعي بتدقيق أخطاء وحدة التحكّم وأداء {{DOM}}." } },
-        { name: "Leaflet & Chart.js", group: "code", when: "S10", use: { en: "A live orbit map and a stats chart for SpaceTrack.", ar: "خريطة مدار مباشرة ورسم إحصاءات لـ {{SpaceTrack}}." } },
-        { name: "Lighthouse", group: "ship", when: "S11", use: { en: "Performance and accessibility audits, aiming for 90+.", ar: "تدقيق الأداء وإمكانية الوصول بهدف 90 فأكثر." } },
-        { name: "Git, GitHub & Vercel", group: "ship", when: "S4–S12", use: { en: "Version history and live deploys on Vercel or Cloudflare Pages.", ar: "سجلّ الإصدارات والنشر المباشر على {{Vercel}} أو {{Cloudflare Pages}}." } },
-      ],
+
+      skillsTitle: { en: "More than just websites.", ar: "أكثر من مجرّد مواقع." },
+      skillsBody: {
+        en: "Every student leaves with real front-end skills and the judgment to direct AI instead of following it.",
+        ar: "يغادر كل طالب بمهارات واجهات أمامية حقيقية وحكمة توجيه الذكاء الاصطناعي بدلاً من اتّباعه.",
+      },
       techSkills: [
-        { title: { en: "Semantic, responsive pages", ar: "صفحات دلالية ومتجاوبة" }, body: { en: "HTML5 landmarks, Flexbox, Grid and Tailwind CSS v4, tested on phone, tablet and desktop.", ar: "عناصر {{HTML5}} الدلالية و{{Flexbox}} و{{Grid}} و{{Tailwind CSS v4}}، مُختبَرة على الهاتف والجهاز اللوحي والحاسوب." } },
-        { title: { en: "JavaScript & the DOM", ar: "{{JavaScript}} و{{DOM}}" }, body: { en: "Arrays, objects, events, search and localStorage that turn data into a working board.", ar: "المصفوفات والكائنات والأحداث والبحث و{{localStorage}} لتحويل البيانات إلى لوحة تعمل." } },
-        { title: { en: "Live data & visualization", ar: "البيانات الحيّة وتمثيلها" }, body: { en: "fetch, async/await, polling, maps and charts with loading and offline states.", ar: "{{fetch}} و{{async/await}} والاستعلام الدوري والخرائط والرسوم مع حالات التحميل وانقطاع الاتصال." } },
-        { title: { en: "Auditing & deploying", ar: "التدقيق والنشر" }, body: { en: "DevTools MCP, Lighthouse 90+, Git and three live sites.", ar: "{{DevTools MCP}} و{{Lighthouse}} بنتيجة 90 فأكثر و{{Git}} وثلاثة مواقع مباشرة." } },
+        { icon: iconSyntax, title: { en: "Semantic HTML & CSS", ar: "{{HTML}} و{{CSS}} الدلاليان" }, body: { en: "Landmarks, Flexbox, Grid and Tailwind CSS v4, tested on phone, tablet and desktop.", ar: "العناصر الدلالية و{{Flexbox}} و{{Grid}} و{{Tailwind CSS v4}}، مُختبَرة على الهاتف والجهاز اللوحي والحاسوب." } },
+        { icon: iconGame, title: { en: "JavaScript & the DOM", ar: "{{JavaScript}} و{{DOM}}" }, body: { en: "Arrays, objects, events, search and localStorage.", ar: "المصفوفات والكائنات والأحداث والبحث و{{localStorage}}." } },
+        { icon: iconLogic, title: { en: "Live Data & Visualization", ar: "البيانات الحيّة وتمثيلها" }, body: { en: "fetch, async/await, polling, maps and charts with loading and offline states.", ar: "{{fetch}} و{{async/await}} والاستعلام الدوري والخرائط والرسوم مع حالات التحميل وانقطاع الاتصال." } },
+        { icon: iconDebug, title: { en: "Auditing & Deploying", ar: "التدقيق والنشر" }, body: { en: "DevTools MCP, Lighthouse 90+, Git and live deploys.", ar: "{{DevTools MCP}} و{{Lighthouse}} 90 فأكثر و{{Git}} والنشر المباشر." } },
       ],
       softSkills: [
-        { title: { en: "Thinking before prompting", ar: "التفكير قبل كتابة الأمر" }, body: { en: "Building the structure by hand first, so AI output can be judged rather than trusted.", ar: "بناء الهيكل يدوياً أولاً، ليُحكَم على ناتج الذكاء الاصطناعي بدلاً من الوثوق به." } },
-        { title: { en: "Writing rules for AI", ar: "كتابة قواعد للذكاء الاصطناعي" }, body: { en: "Turning a project's standards into a rules file the AI has to follow.", ar: "تحويل معايير المشروع إلى ملف قواعد يلتزم به الذكاء الاصطناعي." } },
-        { title: { en: "Attention to the user", ar: "الاهتمام بالمستخدم" }, body: { en: "Empty states, loading skeletons and accessibility scores, not just features.", ar: "الحالات الفارغة وهياكل التحميل ونتائج إمكانية الوصول، لا الميزات فقط." } },
-        { title: { en: "Explaining the work", ar: "شرح العمل" }, body: { en: "Walking parents through a live site and the Git history behind it.", ar: "اصطحاب أولياء الأمور في جولة داخل موقع مباشر وسجلّ {{Git}} الذي يقف خلفه." } },
+        { icon: iconCreative, title: { en: "Thinking Before Prompting", ar: "التفكير قبل كتابة الأمر" }, body: { en: "Building the structure by hand first, so AI output can be judged rather than trusted.", ar: "بناء الهيكل يدوياً أولاً، ليُحكَم على ناتج الذكاء الاصطناعي بدلاً من الوثوق به." } },
+        { icon: iconResilience, title: { en: "Writing Rules for AI", ar: "كتابة قواعد للذكاء الاصطناعي" }, body: { en: "Turning a project's standards into a rules file the AI has to follow.", ar: "تحويل معايير المشروع إلى ملف قواعد يلتزم به الذكاء الاصطناعي." } },
+        { icon: iconPortfolio, title: { en: "Attention to the User", ar: "الاهتمام بالمستخدم" }, body: { en: "Empty states, loading skeletons and accessibility scores, not just features.", ar: "الحالات الفارغة وهياكل التحميل ونتائج إمكانية الوصول، لا الميزات فقط." } },
+        { icon: iconPitch, title: { en: "Explaining the Work", ar: "شرح العمل" }, body: { en: "Walking parents through a live site and the Git history behind it.", ar: "اصطحاب أولياء الأمور في جولة داخل موقع مباشر وسجلّ {{Git}} الذي يقف خلفه." } },
       ],
-      showcase: {
-        title: { en: "Parent Meeting 1: Front-End Architect Showcase", ar: "لقاء أولياء الأمور 1: عرض مهندس الواجهات" },
-        body: {
-          en: "In Session 12, students demo VoltDrive, BoardFlow and SpaceTrack live and use their Git history to show the human base and the AI scale.",
-          ar: "في الحصّة 12 يعرض الطلاب {{VoltDrive}} و{{BoardFlow}} و{{SpaceTrack}} مباشرة، ويستخدمون سجلّ {{Git}} لإظهار أساس الطالب وتوسيع الذكاء الاصطناعي.",
-        },
-        points: [
-          { en: "Three live sites, each with its own repository", ar: "ثلاثة مواقع مباشرة، لكلٍّ منها مستودعه الخاص" },
-          { en: "A Lighthouse-audited dashboard shared by QR code", ar: "لوحة مُدقَّقة بـ {{Lighthouse}} تُشارَك برمز {{QR}}" },
-          { en: "A GitHub history that separates human work from AI work", ar: "سجلّ {{GitHub}} يفصل عمل الطالب عن عمل الذكاء الاصطناعي" },
-        ],
+
+      capstoneTitle: [
+        { en: "The Final Project", ar: "المشروع النهائي" },
+        { en: "SpaceTrack, Live.", ar: "{{SpaceTrack}} مباشرةً." },
+      ],
+      capstoneBody: {
+        en: "The semester ends with a live, audited dashboard and a showcase where students explain how they built it.",
+        ar: "ينتهي الفصل بلوحة تحكّم مباشرة ومُدقَّقة وعرض يشرح فيه الطلاب كيف بنوها.",
       },
+      capstone: [
+        {
+          id: "p1",
+          title: { en: "SpaceTrack Mission Control", ar: "لوحة تحكّم {{SpaceTrack}}" },
+          intro: {
+            en: "A dashboard that follows the International Space Station on a live map, charts mission stats and shows the latest spaceflight news.",
+            ar: "لوحة تتبع محطة الفضاء الدولية على خريطة مباشرة، وترسم إحصاءات المهمّات، وتعرض آخر أخبار رحلات الفضاء.",
+          },
+          bullets: [
+            { en: "Live APIs: fetch, async/await and polite polling with offline handling.", ar: "واجهات حيّة: {{fetch}} و{{async/await}} واستعلام دوري مهذّب مع معالجة الانقطاع." },
+            { en: "Maps & Charts: A Leaflet orbit map and Chart.js stats with loading skeletons.", ar: "خرائط ورسوم: خريطة مدار بـ {{Leaflet}} وإحصاءات بـ {{Chart.js}} مع هياكل تحميل." },
+            { en: "Audited Deploy: Lighthouse 90+ and a live URL shared by QR code.", ar: "نشر مُدقَّق: {{Lighthouse}} 90 فأكثر ورابط مباشر يُشارَك برمز {{QR}}." },
+          ],
+          mockProject: "spacetrack",
+          alt: "SpaceTrack mission-control dashboard",
+        },
+        {
+          id: "p2",
+          title: { en: "Front-End Architect Showcase", ar: "عرض مهندس الواجهات" },
+          intro: {
+            en: "In Parent Meeting 1, students demo VoltDrive, BoardFlow and SpaceTrack live and use their Git history to show the human base and the AI scale.",
+            ar: "في لقاء أولياء الأمور الأول، يعرض الطلاب {{VoltDrive}} و{{BoardFlow}} و{{SpaceTrack}} مباشرة، ويستخدمون سجلّ {{Git}} لإظهار أساس الطالب وتوسيع الذكاء الاصطناعي.",
+          },
+          bullets: [
+            { en: "Three Live Sites: Each with its own repository.", ar: "ثلاثة مواقع مباشرة: لكلٍّ منها مستودعه الخاص." },
+            { en: "Honest Git History: What the student wrote and what AI added.", ar: "سجلّ {{Git}} صادق: ما كتبه الطالب وما أضافه الذكاء الاصطناعي." },
+          ],
+          image: showcaseM1,
+          alt: "A student presenting a website on stage",
+        },
+      ],
     },
     {
       hash: "module-2",
-      chip: { en: "Module 2 : Full-Stack & AI", ar: "الوحدة 2 : تطوير شامل وذكاء اصطناعي" },
+      moduleName: { en: "Full-Stack & AI", ar: "تطوير شامل وذكاء اصطناعي" },
       title: [
         { en: "Build your own backend", ar: "ابنِ خادمك الخاص" },
         { en: "with real security and AI.", ar: "بأمان حقيقي وذكاء اصطناعي." },
@@ -265,13 +352,58 @@ export const GRADE_9: Course = {
         en: "Students write their own APIs in Node.js and Express, store data in MongoDB Atlas, hand-code secure logins, try to hack their own app, and run AI safely from the server. The semester ends with a real product launch for parents.",
         ar: "يكتب الطلاب واجهات {{API}} خاصّة بهم بـ {{Node.js}} و{{Express}}، ويخزّنون البيانات في {{MongoDB Atlas}}، ويكتبون تسجيل دخول آمناً بأيديهم، ويحاولون اختراق تطبيقهم، ويشغّلون الذكاء الاصطناعي بأمان من الخادم. ينتهي الفصل بإطلاق منتج حقيقي أمام أولياء الأمور.",
       },
-      stats: { en: "12 sessions · 3 builds · Full-stack launch", ar: "12 حصّة · 3 مشاريع · إطلاق شامل" },
+      stats: [
+        { en: "3 projects · 12 sessions", ar: "3 مشاريع · 12 حصّة" },
+        { en: "Full-stack launch", ar: "إطلاق منتج شامل" },
+      ],
+      heroMock: "pitchlab",
+      heroAlt: "PitchLab AI startup validator",
+      badge: {
+        label: { en: "Final Project", ar: "المشروع النهائي" },
+        title: { en: "PitchLab AI — Startup Validator", ar: "{{PitchLab AI}} — مقيّم الأفكار الناشئة" },
+      },
+
+      outcomesTitle: [
+        { en: "Four Learning Outcomes.", ar: "أربع نتائج تعلّم." },
+        { en: "One full-stack developer.", ar: "مطوّر شامل." },
+      ],
+      outcomesBody: {
+        en: "Everything behind the screen: servers, databases, security and AI.",
+        ar: "كل ما يقف خلف الشاشة: الخوادم وقواعد البيانات والأمان والذكاء الاصطناعي.",
+      },
+      outcomes: [
+        { icon: iconCodeXml, title: { en: "Design Real APIs", ar: "تصميم واجهات {{API}} حقيقية" }, body: { en: "Node.js and Express routes with validation and error handling.", ar: "مسارات {{Node.js}} و{{Express}} مع التحقّق ومعالجة الأخطاء." } },
+        { icon: iconBrick, title: { en: "Work with Databases", ar: "العمل مع قواعد البيانات" }, body: { en: "MongoDB Atlas models, query filters and safe, read-only AI access.", ar: "نماذج {{MongoDB Atlas}} وفلاتر الاستعلام ووصول آمن للقراءة فقط للذكاء الاصطناعي." } },
+        { icon: iconDatabase, title: { en: "Secure Your App", ar: "أمّن تطبيقك" }, body: { en: "bcrypt, JWT and role guards, then a lab where students attack and patch their own app.", ar: "{{bcrypt}} و{{JWT}} وحماية الأدوار، ثم مختبر يهاجم فيه الطلاب تطبيقهم ويسدّون ثغراته." } },
+        { icon: iconController, title: { en: "Run AI from the Server", ar: "شغّل الذكاء الاصطناعي من الخادم" }, body: { en: "Keys in .env, strict JSON schemas, rate limits, logging and browser tests.", ar: "مفاتيح في {{.env}} ومخطّطات {{JSON}} صارمة وتحديد للمعدّل وتسجيل واختبارات متصفّح." } },
+      ],
+
+      stackTitle: { en: "The Tech Stack.", ar: "المنظومة التقنية." },
+      stackBody: {
+        en: "The backend tools behind real web products.",
+        ar: "أدوات الخادم التي تقف خلف منتجات الويب الحقيقية.",
+      },
+      stack: [
+        { id: "node", logos: [logoNode, logoExpress], tint: "bg-[#EEF6EA]", title: { en: "Node.js & Express", ar: "{{Node.js}} و{{Express}}" }, body: { en: "Hand-coded API routes for every backend, tested request by request in Postman.", ar: "مسارات {{API}} مكتوبة يدوياً لكل خادم، تُختبَر طلباً بطلب في {{Postman}}." } },
+        { id: "mongo", logos: [logoMongo, logoPostman], tint: "bg-primary-soft", title: { en: "MongoDB Atlas & Postman", ar: "{{MongoDB Atlas}} و{{Postman}}" }, body: { en: "A cloud database with Mongoose models and filters, plus Postman for testing and the security lab.", ar: "قاعدة بيانات سحابية بنماذج {{Mongoose}} وفلاتر، مع {{Postman}} للاختبار ولمختبر الأمان." } },
+        { id: "security", logos: [logoJwt, logoZod], tint: "bg-[#F3F0FA]", title: { en: "JWT, bcrypt & Zod", ar: "{{JWT}} و{{bcrypt}} و{{Zod}}" }, body: { en: "Hashed passwords, signed tokens, role guards and strict validation of every request and AI reply.", ar: "كلمات مرور مشفّرة و{{Tokens}} موقَّعة وحماية الأدوار وتحقّق صارم من كل طلب ومن كل ردّ للذكاء الاصطناعي." } },
+        { id: "ai", logos: [logoGemini, logoRender, logoVercel], tint: "bg-accent-soft", title: { en: "Gemini API & Deploy", ar: "{{Gemini API}} والنشر" }, body: { en: "AI called from the server with keys in .env, deployed on Render and Vercel.", ar: "ذكاء اصطناعي يُستدعى من الخادم مع حفظ المفاتيح في {{.env}}، منشور على {{Render}} و{{Vercel}}." } },
+      ],
+
+      roadmapTitle: [
+        { en: "Three builds.", ar: "ثلاثة مشاريع." },
+        { en: "A real product launch at the end.", ar: "إطلاق منتج حقيقي في النهاية." },
+      ],
+      roadmapBody: {
+        en: "From a study-spot API to an AI startup validator that real users try live.",
+        ar: "من واجهة {{API}} لأماكن المذاكرة إلى مقيّم أفكار ناشئة بالذكاء الاصطناعي يجرّبه مستخدمون حقيقيون.",
+      },
+      roadmapImages: [g9M2Module02, g9M2Module01, g9M2Module03],
       projects: [
         {
           id: "spotcheck",
           name: "SpotCheck API",
           icon: MapPin,
-          tone: "sky",
           tagline: { en: "Study-spot finder API", ar: "واجهة {{API}} للعثور على أماكن المذاكرة" },
           range: "S1–S3",
           introduces: {
@@ -318,7 +450,6 @@ export const GRADE_9: Course = {
           id: "passgate",
           name: "PassGate",
           icon: Ticket,
-          tone: "orange",
           tagline: { en: "Event ticketing with QR passes", ar: "حجز تذاكر الفعاليات ببطاقات {{QR}}" },
           range: "S4–S6",
           introduces: {
@@ -366,7 +497,6 @@ export const GRADE_9: Course = {
           id: "pitchlab",
           name: "PitchLab AI",
           icon: Lightbulb,
-          tone: "blue",
           tagline: { en: "AI startup pitch validator", ar: "مقيّم أفكار الشركات الناشئة بالذكاء الاصطناعي" },
           range: "S7–S12",
           introduces: {
@@ -434,41 +564,64 @@ export const GRADE_9: Course = {
           ],
         },
       ],
-      tools: [
-        { name: "Node.js & Express", group: "code", when: "S1–S10", use: { en: "Hand-coded API routes for every backend in the semester.", ar: "مسارات {{API}} مكتوبة يدوياً لكل خوادم الفصل." } },
-        { name: "MongoDB Atlas & Mongoose", group: "code", when: "S2–S10", use: { en: "Cloud database, models and query filters.", ar: "قاعدة بيانات سحابية ونماذج وفلاتر استعلام." } },
-        { name: "Postman", group: "code", when: "S1–S6", use: { en: "Testing every request, and attacking the app in the security lab.", ar: "اختبار كل طلب، ومهاجمة التطبيق في مختبر الأمان." } },
-        { name: "Zod", group: "code", when: "S3, S8", use: { en: "Validating requests and strict JSON from the AI.", ar: "التحقّق من الطلبات ومن {{JSON}} الصارم القادم من الذكاء الاصطناعي." } },
-        { name: "bcrypt & JWT", group: "code", when: "S4–S6", use: { en: "Hashed passwords, signed tokens and role guards.", ar: "كلمات مرور مشفّرة و{{Tokens}} موقَّعة وحماية الأدوار." } },
-        { name: "MongoDB MCP", group: "ai", when: "S2", use: { en: "Letting AI read the database safely, in read-only mode.", ar: "السماح للذكاء الاصطناعي بقراءة قاعدة البيانات بأمان، في وضع القراءة فقط." } },
-        { name: "Gemini or OpenRouter API", group: "ai", when: "S7–S10", use: { en: "AI called from the server, with keys kept in .env.", ar: "ذكاء اصطناعي يُستدعى من الخادم، مع حفظ المفاتيح في {{.env}}." } },
-        { name: "Playwright", group: "ship", when: "S9", use: { en: "Automated browser tests, alongside express-rate-limit and logging.", ar: "اختبارات متصفّح آلية، مع {{express-rate-limit}} والتسجيل." } },
-        { name: "Render & Vercel", group: "ship", when: "S3, S10", use: { en: "Live backend on Render and live front end on Vercel.", ar: "خادم مباشر على {{Render}} وواجهة مباشرة على {{Vercel}}." } },
-      ],
+
+      skillsTitle: { en: "More than just code.", ar: "أكثر من مجرّد كود." },
+      skillsBody: {
+        en: "Every student leaves able to build, secure and launch a full-stack product.",
+        ar: "يغادر كل طالب قادراً على بناء منتج شامل وتأمينه وإطلاقه.",
+      },
       techSkills: [
-        { title: { en: "API design", ar: "تصميم واجهات {{API}}" }, body: { en: "REST routes, query filters, validation and error middleware in Express.", ar: "مسارات {{REST}} وفلاتر الاستعلام والتحقّق و{{Middleware}} الأخطاء في {{Express}}." } },
-        { title: { en: "Databases", ar: "قواعد البيانات" }, body: { en: "MongoDB Atlas models and queries, inspected safely with a read-only MCP.", ar: "نماذج واستعلامات {{MongoDB Atlas}}، تُفحَص بأمان عبر {{MCP}} للقراءة فقط." } },
-        { title: { en: "Authentication & security", ar: "المصادقة والأمان" }, body: { en: "bcrypt, JWT, role guards, CORS and patching real flaws in their own app.", ar: "{{bcrypt}} و{{JWT}} وحماية الأدوار و{{CORS}} وسدّ ثغرات حقيقية في تطبيقهم." } },
-        { title: { en: "AI platforms", ar: "منصّات الذكاء الاصطناعي" }, body: { en: "Server-side AI with strict schemas, rate limits, token logging and tests.", ar: "ذكاء اصطناعي من جهة الخادم بمخطّطات صارمة وتحديد للمعدّل وتسجيل {{Tokens}} واختبارات." } },
+        { icon: iconSyntax, title: { en: "API Design", ar: "تصميم واجهات {{API}}" }, body: { en: "REST routes, query filters, validation and error middleware in Express.", ar: "مسارات {{REST}} وفلاتر الاستعلام والتحقّق و{{Middleware}} الأخطاء في {{Express}}." } },
+        { icon: iconGame, title: { en: "Databases", ar: "قواعد البيانات" }, body: { en: "MongoDB Atlas models and queries, inspected safely with a read-only MCP.", ar: "نماذج واستعلامات {{MongoDB Atlas}}، تُفحَص بأمان عبر {{MCP}} للقراءة فقط." } },
+        { icon: iconLogic, title: { en: "Authentication & Security", ar: "المصادقة والأمان" }, body: { en: "bcrypt, JWT, role guards, CORS and patching real flaws.", ar: "{{bcrypt}} و{{JWT}} وحماية الأدوار و{{CORS}} وسدّ ثغرات حقيقية." } },
+        { icon: iconDebug, title: { en: "AI Platforms", ar: "منصّات الذكاء الاصطناعي" }, body: { en: "Server-side AI with strict schemas, rate limits, token logging and tests.", ar: "ذكاء اصطناعي من جهة الخادم بمخطّطات صارمة وتحديد للمعدّل وتسجيل {{Tokens}} واختبارات." } },
       ],
       softSkills: [
-        { title: { en: "Security mindset", ar: "عقلية أمنية" }, body: { en: "Thinking like an attacker to protect real users.", ar: "التفكير كمهاجم لحماية مستخدمين حقيقيين." } },
-        { title: { en: "Systems thinking", ar: "التفكير المنظومي" }, body: { en: "Seeing how front end, API, database and AI fit together.", ar: "رؤية كيف تتكامل الواجهة الأمامية والـ {{API}} وقاعدة البيانات والذكاء الاصطناعي." } },
-        { title: { en: "Product judgment", ar: "حسّ المنتج" }, body: { en: "Designing a startup validator that gives useful, honest feedback.", ar: "تصميم مقيّم أفكار يقدّم ملاحظات مفيدة وصادقة." } },
-        { title: { en: "Launching to real users", ar: "الإطلاق لمستخدمين حقيقيين" }, body: { en: "Running a live launch where parents sign up and use the product.", ar: "إدارة إطلاق مباشر يسجّل فيه أولياء الأمور ويستخدمون المنتج." } },
+        { icon: iconCreative, title: { en: "Security Mindset", ar: "عقلية أمنية" }, body: { en: "Thinking like an attacker to protect real users.", ar: "التفكير كمهاجم لحماية مستخدمين حقيقيين." } },
+        { icon: iconResilience, title: { en: "Systems Thinking", ar: "التفكير المنظومي" }, body: { en: "Seeing how front end, API, database and AI fit together.", ar: "رؤية كيف تتكامل الواجهة الأمامية والـ {{API}} وقاعدة البيانات والذكاء الاصطناعي." } },
+        { icon: iconPortfolio, title: { en: "Product Judgment", ar: "حسّ المنتج" }, body: { en: "Designing an AI validator that gives useful, honest feedback.", ar: "تصميم مقيّم بالذكاء الاصطناعي يقدّم ملاحظات مفيدة وصادقة." } },
+        { icon: iconPitch, title: { en: "Launching to Real Users", ar: "الإطلاق لمستخدمين حقيقيين" }, body: { en: "Running a live launch where parents sign up and use the product.", ar: "إدارة إطلاق مباشر يسجّل فيه أولياء الأمور ويستخدمون المنتج." } },
       ],
-      showcase: {
-        title: { en: "Parent Meeting 2: Full-Stack Product Launch", ar: "لقاء أولياء الأمور 2: إطلاق منتج شامل" },
-        body: {
-          en: "The final session is a real launch. Parents scan a QR code, create accounts, book seats in PassGate and try PitchLab AI live, while students present a portfolio hub that links all six builds.",
-          ar: "الحصّة الأخيرة إطلاق حقيقي. يمسح أولياء الأمور رمز {{QR}} وينشئون حسابات ويحجزون مقاعد في {{PassGate}} ويجرّبون {{PitchLab AI}} مباشرة، بينما يعرض الطلاب مركز أعمال يربط المشاريع الستّة.",
-        },
-        points: [
-          { en: "Six live builds: three front ends and three full-stack apps", ar: "ستّة مشاريع مباشرة: ثلاث واجهات أمامية وثلاثة تطبيقات شاملة" },
-          { en: "A documented API_TEST_CASES.md and a hardened, rate-limited AI API", ar: "ملف {{API_TEST_CASES.md}} موثّق وواجهة ذكاء اصطناعي محصّنة ومحدودة المعدّل" },
-          { en: "A developer portfolio with live URLs, repos and architecture diagrams", ar: "ملف أعمال للمطوّر بروابط مباشرة ومستودعات ومخطّطات بنية" },
-        ],
+
+      capstoneTitle: [
+        { en: "The Graduation Project", ar: "مشروع التخرّج" },
+        { en: "A Full-Stack Launch.", ar: "إطلاق منتج شامل." },
+      ],
+      capstoneBody: {
+        en: "Students finish the year by launching a secure, AI-powered product that parents use live.",
+        ar: "ينهي الطلاب العام بإطلاق منتج آمن يعمل بالذكاء الاصطناعي يستخدمه أولياء الأمور مباشرة.",
       },
+      capstone: [
+        {
+          id: "p1",
+          title: { en: "PitchLab AI Startup Validator", ar: "مقيّم الأفكار الناشئة {{PitchLab AI}}" },
+          intro: {
+            en: "Users submit a startup idea and get a scorecard and SWOT analysis from an AI that runs safely on the student's own server.",
+            ar: "يقدّم المستخدمون فكرة شركة ناشئة ويحصلون على بطاقة تقييم وتحليل {{SWOT}} من ذكاء اصطناعي يعمل بأمان على خادم الطالب.",
+          },
+          bullets: [
+            { en: "Server-Side AI: API keys never reach the browser.", ar: "ذكاء اصطناعي من جهة الخادم: مفاتيح {{API}} لا تصل إلى المتصفّح أبداً." },
+            { en: "Strict Schemas: Zod-validated JSON turned into scorecards and SWOT cards.", ar: "مخطّطات صارمة: {{JSON}} متحقَّق منه بـ {{Zod}} يتحوّل إلى بطاقات تقييم و{{SWOT}}." },
+            { en: "Reliability: Rate limits, token and latency logs, and browser tests.", ar: "الموثوقية: تحديد المعدّل وتسجيل {{Tokens}} وزمن الاستجابة واختبارات المتصفّح." },
+          ],
+          mockProject: "pitchlab",
+          alt: "PitchLab AI scorecard",
+        },
+        {
+          id: "p2",
+          title: { en: "Full-Stack Product Launch", ar: "إطلاق منتج شامل" },
+          intro: {
+            en: "In Parent Meeting 2, parents scan a QR code, create accounts, book seats in PassGate and try PitchLab AI live, while students present a portfolio hub linking all six builds.",
+            ar: "في لقاء أولياء الأمور الثاني، يمسح أولياء الأمور رمز {{QR}} وينشئون حسابات ويحجزون مقاعد في {{PassGate}} ويجرّبون {{PitchLab AI}} مباشرة، بينما يعرض الطلاب مركز أعمال يربط المشاريع الستّة.",
+          },
+          bullets: [
+            { en: "Six Live Builds: Three front ends and three full-stack apps.", ar: "ستّة مشاريع مباشرة: ثلاث واجهات أمامية وثلاثة تطبيقات شاملة." },
+            { en: "Developer Portfolio: Live URLs, repositories and architecture diagrams.", ar: "ملف أعمال المطوّر: روابط مباشرة ومستودعات ومخطّطات بنية." },
+          ],
+          image: showcaseM2,
+          alt: "A student presenting a full-stack app on stage",
+        },
+      ],
     },
   ],
 };
