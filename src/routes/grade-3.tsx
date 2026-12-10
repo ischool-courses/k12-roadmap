@@ -20,8 +20,8 @@ import tynkerLogoAsset from "@/assets/tynker-logo.png";
 const g3M2HeroImg = g3M2HeroAsset;
 const tynkerLogo = tynkerLogoAsset;
 
-import fitmeAppAsset from "@/assets/g3-capstone.gif.asset.json";
-const fitmeAppImg = fitmeAppAsset.url;
+import fitmeAppAsset from "@/assets/g3-capstone.webp";
+const fitmeAppImg = fitmeAppAsset;
 import fitmeAppStaticImg from "@/assets/g2-capstone-1-static.webp";
 import pitchStageAsset from "@/assets/g3-pitch.png";
 const pitchStageImg = pitchStageAsset;
