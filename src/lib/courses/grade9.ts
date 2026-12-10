@@ -4,8 +4,9 @@
 import { CarFront, KanbanSquare, Lightbulb, MapPin, Satellite, Ticket } from "lucide-react";
 import type { Course } from "./types";
 
-import heroImg from "@/assets/g9-hero.png";
-import showcaseM1 from "@/assets/g9-capstone-2.png";
+// Real captures of the course projects, rendered from their source code.
+import heroImg from "@/assets/g9-hero-voltdrive.webp";
+import showcaseM1 from "@/assets/g9-showcase-live.webp";
 import showcaseM2 from "@/assets/g9-m2-capstone-2.webp";
 import g9Module01 from "@/assets/g9-module-01.webp";
 import g9Module02 from "@/assets/g9-module-02.webp";
@@ -50,6 +51,47 @@ export const GRADE_9: Course = {
   grade: 9,
   pdfName: "grade-9-ai-accelerated-web-development.pdf",
   frame: "browser",
+  loop: {
+    eyebrow: { en: "Our method · 40/40/20", ar: "منهجيتنا · {{40/40/20}}" },
+    title: [
+      { en: "Hand-code the base.", ar: "اكتب الأساس بيدك." },
+      { en: "Scale with AI. Audit it all.", ar: "وسّع بالذكاء الاصطناعي. وراجع كل شيء." },
+    ],
+    body: {
+      en: "Every project runs the 40/40/20 loop. It starts in Cursor with AI turned off. Once the structure is the student's own, AI scales it under a project rules file, and every change is reviewed before it goes live.",
+      ar: "كل مشروع يسير على حلقة {{40/40/20}}. يبدأ في {{Cursor}} والذكاء الاصطناعي مغلق. وبعد أن يصبح الهيكل من صنع الطالب، يوسّعه الذكاء الاصطناعي وفق ملف قواعد للمشروع، وتُراجَع كل التغييرات قبل نشرها.",
+    },
+    steps: [
+      {
+        share: 40,
+        title: { en: "Human base, AI off", ar: "الأساس البشري، والذكاء الاصطناعي مغلق" },
+        body: {
+          en: "Semantic HTML, JavaScript data and the first API routes are written by hand, then committed to Git.",
+          ar: "تُكتب صفحات {{HTML}} الدلالية وبيانات {{JavaScript}} وأول مسارات الـ{{API}} يدوياً، ثم تُحفظ في {{Git}}.",
+        },
+      },
+      {
+        share: 40,
+        title: { en: "AI on, with rules", ar: "الذكاء الاصطناعي يعمل بقواعد" },
+        body: {
+          en: "Cursor, v0 and MCP tools add features, guided by the project's own AI rules file.",
+          ar: "يضيف {{Cursor}} و{{v0}} وأدوات {{MCP}} الميزات، بتوجيه من ملف قواعد الذكاء الاصطناعي الخاص بالمشروع.",
+        },
+      },
+      {
+        share: 20,
+        title: { en: "Human audit", ar: "المراجعة البشرية" },
+        body: {
+          en: "DevTools, Lighthouse, security labs and browser tests before every deploy.",
+          ar: "{{DevTools}} و{{Lighthouse}} ومختبرات الأمان واختبارات المتصفّح قبل كل نشر.",
+        },
+      },
+    ],
+    rule: {
+      en: "The rule: if you can't explain a line, it doesn't ship.",
+      ar: "القاعدة: إذا لم تستطع شرح السطر، فلن يُنشر.",
+    },
+  },
   semesters: [
     {
       hash: "module-1",
@@ -67,7 +109,7 @@ export const GRADE_9: Course = {
         { en: "Live on the web", ar: "منشورة على الويب" },
       ],
       heroImage: heroImg,
-      heroAlt: "A responsive website shown in a browser",
+      heroAlt: "The VoltDrive website students build",
       badge: {
         label: { en: "Final Project", ar: "المشروع النهائي" },
         title: { en: "SpaceTrack Mission Control", ar: "لوحة تحكّم {{SpaceTrack}}" },
@@ -337,7 +379,7 @@ export const GRADE_9: Course = {
             { en: "Honest Git History: What the student wrote and what AI added.", ar: "سجلّ {{Git}} صادق: ما كتبه الطالب وما أضافه الذكاء الاصطناعي." },
           ],
           image: showcaseM1,
-          alt: "A student presenting a website on stage",
+          alt: "VoltDrive and BoardFlow running in the browser",
         },
       ],
     },

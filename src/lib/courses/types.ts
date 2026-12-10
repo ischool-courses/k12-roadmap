@@ -90,9 +90,13 @@ export type Semester = {
   capstone: CapstoneItem[];
 };
 
+/** One step of the 40/40/20 human-first loop; share is the percentage of session time. */
+export type LoopStep = { share: number; title: Bi; body: Bi };
+
 export type Course = {
   grade: number;
   pdfName: string;
   frame: "phone" | "browser";
+  loop: { eyebrow: Bi; title: [Bi, Bi]; body: Bi; steps: [LoopStep, LoopStep, LoopStep]; rule: Bi };
   semesters: [Semester, Semester];
 };

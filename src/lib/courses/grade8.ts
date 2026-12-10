@@ -4,9 +4,13 @@
 import { ChefHat, Clapperboard, CloudSun, Dumbbell, Shirt, Wallet } from "lucide-react";
 import type { Course } from "./types";
 
-import heroPhone from "@/assets/hero-phone.webp";
-import heroM2 from "@/assets/g8m2-capstone-ai.jpg";
-import pitchStage from "@/assets/pitch-stage.jpg";
+// Real screenshots of the course apps (from the project files), composed into phone frames.
+import heroPhone from "@/assets/g8-hero-apps.webp";
+import heroM2 from "@/assets/g8m2-hero-apps.webp";
+import masroofiLive from "@/assets/g8-masroofi-live.webp";
+import showcaseS1 from "@/assets/g8-showcase-s1.webp";
+import chefLensLive from "@/assets/g8m2-cheflens-live.webp";
+import demoDay from "@/assets/g8m2-demo-day.webp";
 import g8m2Section1 from "@/assets/g8m2-section1.png";
 import g8m2Section2 from "@/assets/g8m2-section2.png";
 import g8m2Section3 from "@/assets/g8m2-section3.png";
@@ -38,6 +42,47 @@ export const GRADE_8: Course = {
   grade: 8,
   pdfName: "grade-8-flutter-app-engineering.pdf",
   frame: "phone",
+  loop: {
+    eyebrow: { en: "Our method · 40/40/20", ar: "منهجيتنا · {{40/40/20}}" },
+    title: [
+      { en: "Human first. AI second.", ar: "الإنسان أولاً. الذكاء الاصطناعي ثانياً." },
+      { en: "Human last.", ar: "والإنسان أخيراً." },
+    ],
+    body: {
+      en: "Every session runs the 40/40/20 loop inside VS Code. Students write the core by hand, save a Git checkpoint, let AI scale it, then audit every change before it ships.",
+      ar: "كل حصّة تسير على حلقة {{40/40/20}} داخل {{VS Code}}. يكتب الطلاب الأساس بأيديهم، ويحفظون نقطة {{Git}}، ثم يوسّع الذكاء الاصطناعي العمل، ويراجعون كل تغيير قبل إطلاقه.",
+    },
+    steps: [
+      {
+        share: 40,
+        title: { en: "Human base", ar: "الأساس البشري" },
+        body: {
+          en: "AI extensions off. Students hand-code the data model, the logic and the core screen, then save a Git checkpoint.",
+          ar: "إضافات الذكاء الاصطناعي مغلقة. يكتب الطلاب بأيديهم نموذج البيانات والمنطق والشاشة الأساسية، ثم يحفظون نقطة في {{Git}}.",
+        },
+      },
+      {
+        share: 40,
+        title: { en: "AI enhancement", ar: "التوسيع بالذكاء الاصطناعي" },
+        body: {
+          en: "From the checkpoint, GitHub Copilot, Google Stitch or Antigravity scale the UI, the polish and the edge cases.",
+          ar: "انطلاقاً من نقطة الحفظ، يوسّع {{GitHub Copilot}} أو {{Google Stitch}} أو {{Antigravity}} الواجهة والتفاصيل والحالات الطرفية.",
+        },
+      },
+      {
+        share: 20,
+        title: { en: "Human audit", ar: "المراجعة البشرية" },
+        body: {
+          en: "Diff review, flutter analyze and real-device testing. Anything a student can't explain is removed.",
+          ar: "مراجعة الفروق و{{flutter analyze}} والاختبار على أجهزة حقيقية. أي شيء لا يستطيع الطالب شرحه يُحذف.",
+        },
+      },
+    ],
+    rule: {
+      en: "The rule: if you can't explain a line, it doesn't ship.",
+      ar: "القاعدة: إذا لم تستطع شرح السطر، فلن يُطلق.",
+    },
+  },
   semesters: [
     {
       hash: "module-1",
@@ -55,7 +100,7 @@ export const GRADE_8: Course = {
         { en: "Human-first AI coding", ar: "برمجة بالذكاء الاصطناعي بقيادة الإنسان" },
       ],
       heroImage: heroPhone,
-      heroAlt: "A Flutter fitness app on a phone",
+      heroAlt: "ThreadDrop, Masroofi Pro and FitForge apps on phones",
       badge: {
         label: { en: "Final Project", ar: "المشروع النهائي" },
         title: { en: "Masroofi Pro — Live Wallet App", ar: "{{Masroofi Pro}} — تطبيق محفظة مباشر" },
@@ -315,8 +360,8 @@ export const GRADE_8: Course = {
             { en: "Safe Undo: State rollback, milestone badges and implicit animations.", ar: "تراجع آمن: استرجاع الحالة وشارات إنجاز وحركات ضمنية." },
             { en: "Live Deploy: Built for the web and shared with a QR code tested on real phones.", ar: "نشر مباشر: مبني للويب ويُشارَك برمز {{QR}} مُختبَر على هواتف حقيقية." },
           ],
-          mockProject: "masroofi",
-          alt: "Masroofi Pro wallet app",
+          image: masroofiLive,
+          alt: "Masroofi Pro screens: wallet, add transaction, savings vaults and summary",
         },
         {
           id: "p2",
@@ -329,8 +374,8 @@ export const GRADE_8: Course = {
             { en: "Live QR Demo: Parents open the app on their own phones.", ar: "تجربة مباشرة برمز {{QR}}: يفتح أولياء الأمور التطبيق على هواتفهم." },
             { en: "Verified GitHub Portfolio: Three repositories with a documented commit history.", ar: "ملف أعمال موثّق على {{GitHub}}: ثلاثة مستودعات بسجلّ حفظ موثّق." },
           ],
-          image: pitchStage,
-          alt: "A student's developer portfolio on a laptop",
+          image: showcaseS1,
+          alt: "ThreadDrop, Masroofi Pro and FitForge running on phones",
         },
       ],
     },
@@ -350,7 +395,7 @@ export const GRADE_8: Course = {
         { en: "Web + Android APK", ar: "ويب و{{APK}} أندرويد" },
       ],
       heroImage: heroM2,
-      heroAlt: "An app shown on a laptop and a phone",
+      heroAlt: "SkyCast AI, ChefLens AI and CineMatch apps on phones",
       badge: {
         label: { en: "Final Project", ar: "المشروع النهائي" },
         title: { en: "ChefLens AI — Recipe & Macro Coach", ar: "{{ChefLens AI}} — وصفات ومدرّب تغذية" },
@@ -609,8 +654,8 @@ export const GRADE_8: Course = {
             { en: "Generative UI: Validated JSON turned into recipe checklists and macro cards.", ar: "واجهة مولَّدة: {{JSON}} متحقَّق منه يتحوّل إلى قوائم وصفات وبطاقات قيم غذائية." },
             { en: "Production Ready: Retries, App Check and a passed AI test report.", ar: "جاهز للإنتاج: إعادة المحاولة و{{App Check}} وتقرير اختبار ناجح." },
           ],
-          mockProject: "cheflens",
-          alt: "ChefLens AI recipe app",
+          image: chefLensLive,
+          alt: "ChefLens AI screens: Ask, Prompt Lab, Coach and Fridge",
         },
         {
           id: "p2",
@@ -623,8 +668,8 @@ export const GRADE_8: Course = {
             { en: "Live Links & APKs: Every app runs on the web and on Android.", ar: "روابط مباشرة وملفات {{APK}}: كل تطبيق يعمل على الويب وأندرويد." },
             { en: "GitHub Profile: Six repositories with a clear engineering history.", ar: "حساب {{GitHub}}: ستّة مستودعات بسجلّ هندسي واضح." },
           ],
-          image: heroM2,
-          alt: "A student's app portfolio on a laptop and phone",
+          image: demoDay,
+          alt: "SkyCast AI, ChefLens AI and CineMatch running on phones",
         },
         {
           id: "p3",

@@ -6,7 +6,7 @@
 // always prints open.
 
 import { useRef, useState, type ReactNode } from "react";
-import { ChevronDown, Download } from "lucide-react";
+import { ChevronDown, Download, GitCommitHorizontal, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { GradePageTitle } from "@/components/GradePageTitle";
 import { PdfExportOverlay } from "@/components/PdfExportOverlay";
@@ -108,6 +108,7 @@ function CoursePageInner({ course }: { course: Course }) {
 
         <section id={s1.hash}>
           <Hero course={course} sem={s1} index={0} projects={allProjects} onDownload={handleDownloadPdf} exporting={exporting} />
+          <Loop course={course} />
           <Outcomes course={course} sem={s1} index={0} />
           <Stack course={course} sem={s1} index={0} />
           <Roadmap course={course} sem={s1} index={0} />
@@ -208,7 +209,7 @@ function Hero({
           </div>
 
           <div className="relative flex items-center justify-center">
-            <div className="relative inline-block w-full max-w-sm sm:max-w-md mx-auto">
+            <div className="relative inline-block w-full max-w-sm sm:max-w-lg mx-auto">
               {sem.heroImage ? (
                 <EditableImage
                   id={`${k}-hero-image`}
@@ -240,6 +241,97 @@ function Hero({
                 />
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------- 40/40/20 method */
+
+function Loop({ course }: { course: Course }) {
+  const { lang } = useLang();
+  const { loop } = course;
+  const k = `g${course.grade}-loop`;
+  // Blue for the human base, orange for AI, navy for the human audit.
+  const tones = [
+    { bar: "bg-primary", ink: "text-primary", tile: "bg-primary-soft" },
+    { bar: "bg-accent", ink: "text-[#B04A00]", tile: "bg-accent-soft" },
+    { bar: "bg-foreground", ink: "text-foreground", tile: "bg-muted" },
+  ];
+
+  return (
+    <section data-pdf-section="loop" className="bg-card">
+      <div className={cn(WRAP, "py-16 sm:py-20 md:py-24")}>
+        <div className="text-center mb-12 sm:mb-14">
+          <EditableText
+            id={`${k}-eyebrow`}
+            as="div"
+            defaultValue={loop.eyebrow.en}
+            valueAr={loop.eyebrow.ar}
+            className="inline-flex items-center rounded-full bg-accent-soft text-[#B04A00] font-semibold text-sm px-4 py-1.5 mb-5"
+          />
+          <h2 className={H2}>
+            <EditableText id={`${k}-title-1`} as="span" defaultValue={loop.title[0].en} valueAr={loop.title[0].ar} className="block" />
+            <EditableText id={`${k}-title-2`} as="span" defaultValue={loop.title[1].en} valueAr={loop.title[1].ar} className="block text-primary" />
+          </h2>
+          <EditableText
+            id={`${k}-body`}
+            as="p"
+            defaultValue={loop.body.en}
+            valueAr={loop.body.ar}
+            className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed"
+          />
+        </div>
+
+        {/* Proportional bar: each segment is that step's share of session time. */}
+        <div className="flex gap-1.5 mb-6 sm:mb-8" aria-hidden>
+          {loop.steps.map((s, i) => (
+            <div key={i} style={{ flexGrow: s.share, flexBasis: 0 }} className="min-w-0">
+              <div className={cn("h-3 rounded-full", tones[i].bar)} />
+              <div className={cn("mt-2 text-xs sm:text-sm font-semibold truncate", tones[i].ink)}>
+                {s.share}% · {pick(s.title, lang)}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <ol className="grid gap-5 sm:gap-6 md:grid-cols-[4fr_4fr_2.6fr]">
+          {loop.steps.map((s, i) => (
+            <li key={i} className="rounded-3xl border border-border/60 bg-card p-6 sm:p-7 shadow-soft flex flex-col">
+              <div className={cn("inline-flex self-start items-baseline rounded-2xl px-4 py-2 mb-5", tones[i].tile)}>
+                <span className={cn("text-4xl sm:text-5xl font-bold tabular-nums leading-none", tones[i].ink)}>{s.share}</span>
+                <span className={cn("text-xl font-bold ms-0.5", tones[i].ink)}>%</span>
+              </div>
+              <EditableText
+                id={`${k}-step-${i + 1}-title`}
+                as="h3"
+                defaultValue={s.title.en}
+                valueAr={s.title.ar}
+                className="text-lg sm:text-xl font-semibold tracking-tight mb-2 leading-snug text-foreground"
+              />
+              <EditableText
+                id={`${k}-step-${i + 1}-body`}
+                as="p"
+                defaultValue={s.body.en}
+                valueAr={s.body.ar}
+                className="text-sm sm:text-[0.95rem] text-muted-foreground leading-relaxed"
+              />
+              {i === 0 && (
+                <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+                  <GitCommitHorizontal className="w-4 h-4" aria-hidden />
+                  {lang === "ar" ? renderBiDi("ثم نقطة حفظ في {{Git}}") : "Then a Git checkpoint"}
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-8 sm:mt-10 flex justify-center">
+          <div className="inline-flex items-center gap-2.5 rounded-full bg-primary-soft px-5 py-2.5 text-sm sm:text-base font-semibold text-primary text-center">
+            <ShieldCheck className="w-5 h-5 shrink-0" aria-hidden />
+            <EditableText id={`${k}-rule`} as="span" defaultValue={loop.rule.en} valueAr={loop.rule.ar} />
           </div>
         </div>
       </div>
