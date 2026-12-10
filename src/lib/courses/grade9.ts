@@ -7,7 +7,9 @@ import type { Course } from "./types";
 // Real captures of the course projects, rendered from their source code.
 import heroImg from "@/assets/g9-hero-voltdrive.webp";
 import showcaseM1 from "@/assets/g9-showcase-live.webp";
-import showcaseM2 from "@/assets/g9-m2-capstone-2.webp";
+import showcaseM2 from "@/assets/g9-passgate-live.webp";
+import heroM2 from "@/assets/g9m2-hero-spotcheck.webp";
+import spaceTrackLive from "@/assets/g9-spacetrack-live.webp";
 import g9Module01 from "@/assets/g9-module-01.webp";
 import g9Module02 from "@/assets/g9-module-02.webp";
 import g9Module03 from "@/assets/g9-module-03.webp";
@@ -364,8 +366,8 @@ export const GRADE_9: Course = {
             { en: "Maps & Charts: A Leaflet orbit map and Chart.js stats with loading skeletons.", ar: "خرائط ورسوم: خريطة مدار بـ {{Leaflet}} وإحصاءات بـ {{Chart.js}} مع هياكل تحميل." },
             { en: "Audited Deploy: Lighthouse 90+ and a live URL shared by QR code.", ar: "نشر مُدقَّق: {{Lighthouse}} 90 فأكثر ورابط مباشر يُشارَك برمز {{QR}}." },
           ],
-          mockProject: "spacetrack",
-          alt: "SpaceTrack mission-control dashboard",
+          image: spaceTrackLive,
+          alt: "SpaceTrack tracking the ISS live on a map, with altitude chart and news",
         },
         {
           id: "p2",
@@ -398,8 +400,8 @@ export const GRADE_9: Course = {
         { en: "3 projects · 12 sessions", ar: "3 مشاريع · 12 حصّة" },
         { en: "Full-stack launch", ar: "إطلاق منتج شامل" },
       ],
-      heroMock: "pitchlab",
-      heroAlt: "PitchLab AI startup validator",
+      heroImage: heroM2,
+      heroAlt: "SpotCheck API: seeding the database in Cursor, then the live API returning study spots",
       badge: {
         label: { en: "Final Project", ar: "المشروع النهائي" },
         title: { en: "PitchLab AI — Startup Validator", ar: "{{PitchLab AI}} — مقيّم الأفكار الناشئة" },
@@ -661,7 +663,7 @@ export const GRADE_9: Course = {
             { en: "Developer Portfolio: Live URLs, repositories and architecture diagrams.", ar: "ملف أعمال المطوّر: روابط مباشرة ومستودعات ومخطّطات بنية." },
           ],
           image: showcaseM2,
-          alt: "A student presenting a full-stack app on stage",
+          alt: "PassGate: logging in, reserving seats, a QR ticket and the organizer dashboard",
         },
       ],
     },
