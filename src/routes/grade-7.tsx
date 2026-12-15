@@ -8,17 +8,17 @@ import { VerticalRoadmap } from "@/components/VerticalRoadmap";
 import g7Module01 from "@/assets/g7-module-01.png";
 import g7Module02 from "@/assets/g7-module-02.png";
 import g7Module03 from "@/assets/g7-module-03.png";
-import g7Module2Hero from "@/assets/g7-module2-hero.webp";
+import g7Module2Hero from "@/assets/g7m2-talabat-redesign.webp";
 import g7m2Pitch from "@/assets/g7m2-pitch.jpg";
 import g7m2Section1 from "@/assets/g7m2-section1.png";
 import g7m2Section2 from "@/assets/g7m2-section2.png";
 import g7m2Section3 from "@/assets/g7m2-section3.webp";
 import { Download } from "lucide-react";
-import heroImg from "@/assets/g7-hero-v2.webp";
+import heroImg from "@/assets/g7-hero-activea.webp";
 import ischoolLogo from "@/assets/ischool-logo.webp";
-import fitmeAppImg from "@/assets/g7-capstone-1.webp";
-import webAppUiGif from "@/assets/g7m2-web-app-ui.webp";
-import fitmeAppStaticImg from "@/assets/g4-capstone-1-static.webp";
+import fitmeAppImg from "@/assets/g7-capstone-activea.webp";
+import webAppUiGif from "@/assets/g7m2-talabat-redesign.webp";
+import fitmeAppStaticImg from "@/assets/g7-capstone-activea.webp";
 import pitchStageImg from "@/assets/g7-capstone-2-behance.png";
 import logoPictoblox from "@/assets/g7-tool-1.png";
 import logoCanva from "@/assets/g4-tool-2.webp";
@@ -294,7 +294,7 @@ function Grade7PageInner() {
                 <EditableImage
                   id="g7-hero-image"
                   defaultSrc={heroImg}
-                  alt="Grade 7 App Designer hero"
+                  alt="Activea fitness app onboarding screen"
                   width={1024}
                   height={1536}
                   className="w-full h-full object-contain rounded-2xl drop-shadow-2xl"
@@ -765,7 +765,7 @@ function Grade7PageInner() {
                 </div>
                 <div className="relative flex items-start justify-center">
                   <div className="relative w-full max-w-[520px] mx-auto aspect-[3/2]">
-                    <img src={g7Module2Hero} alt="Module 2 hero" className="w-full h-full object-cover rounded-3xl drop-shadow-2xl" />
+                    <img src={g7Module2Hero} alt="Talabat website redesign in Figma" className="w-full h-full object-cover rounded-3xl drop-shadow-2xl" />
                     <div className="absolute -bottom-4 -right-2 md:-right-4 bg-accent text-accent-foreground rounded-2xl px-5 py-3 shadow-pop -rotate-3">
                       <div className="font-mono-eyebrow opacity-90 !text-accent-foreground">{lang === "ar" ? "المشروع النهائي" : "Final Project"}</div>
                       <div className="font-semibold text-lg leading-tight">{lang === "ar" ? "إعادة تصميم موقع طلبات" : "Talabat Website Redesign"}</div>

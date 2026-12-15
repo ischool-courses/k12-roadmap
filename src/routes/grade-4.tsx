@@ -19,7 +19,8 @@ import fitmeAppStaticImg from "@/assets/g4-capstone-1-static.webp";
 import pitchStageImg from "@/assets/g4-pitch-v2.png";
 import pitchM2Img from "@/assets/g4-m2-pitch.webp";
 import marioPreviewImg from "@/assets/g4-sneak.webp";
-import chatquestImg from "@/assets/g4-m2-chatquest.webp";
+import chatquestImg from "@/assets/g4-m2-frosty-splash-app.webp";
+import frostyCapstoneImg from "@/assets/g4-m2-frosty-splash-capstone.webp";
 import chatgptLogo from "@/assets/g4-m2-chatgpt-logo.png";
 import marioPreviewStaticImg from "@/assets/g4-sneak-static.webp";
 import aiMlImg from "@/assets/g4-ai-ml-classifier-v2.png";
@@ -1054,7 +1055,7 @@ function Module2Section() {
   ];
 
   const capstones = [
-    { id: "c1", title: "Frosty Splash AI App", titleAr: "تطبيق {{Frosty Splash}} الذكي", body: "Students design an AI-powered application for the Frosty Splash brand. Using generative AI tools and effective prompts, they create its logo, promotional video, voice-over, app screens and a simple maze game, reviewing every result responsibly.", bodyAr: "يصمم الطلاب تطبيقًا مدعومًا بالذكاء الاصطناعي لعلامة {{Frosty Splash}}. وباستخدام أدوات الذكاء الاصطناعي التوليدي والأوامر الفعّالة، ينشئون الشعار والفيديو الترويجي والتعليق الصوتي وشاشات التطبيق ولعبة متاهة بسيطة، مع مراجعة كل نتيجة بمسؤولية.", image: chatquestImg, alt: "GPT Assistant ChatQuest interface", fit: "contain" as const },
+    { id: "c1", title: "Frosty Splash AI App", titleAr: "تطبيق {{Frosty Splash}} الذكي", body: "Students design an AI-powered application for the Frosty Splash brand. Using generative AI tools and effective prompts, they create its logo, promotional video, voice-over, app screens and a simple maze game, reviewing every result responsibly.", bodyAr: "يصمم الطلاب تطبيقًا مدعومًا بالذكاء الاصطناعي لعلامة {{Frosty Splash}}. وباستخدام أدوات الذكاء الاصطناعي التوليدي والأوامر الفعّالة، ينشئون الشعار والفيديو الترويجي والتعليق الصوتي وشاشات التطبيق ولعبة متاهة بسيطة، مع مراجعة كل نتيجة بمسؤولية.", image: frostyCapstoneImg, alt: "Frosty Splash AI app home screen", fit: "contain" as const },
     { id: "c2", title: "Present & Explore AI Careers", titleAr: "العرض واستكشاف وظائف الذكاء الاصطناعي", body: "Students present their app and explain its purpose and features, then create a 4–5 slide presentation about an AI career with Canva AI and share it on their Padlet profile.", bodyAr: "يعرض الطلاب تطبيقهم ويشرحون هدفه ومميزاته، ثم ينشئون عرضًا من 4 إلى 5 شرائح عن إحدى وظائف الذكاء الاصطناعي باستخدام {{Canva AI}} ويشاركونه على صفحتهم في {{Padlet}}.", image: pitchM2Img, alt: "Student presenting their AI chatbot project on stage to an audience of parents", fit: "cover" as const },
   ];
 
@@ -1094,7 +1095,7 @@ function Module2Section() {
             <div className="relative inline-block w-full max-w-xs sm:max-w-sm mx-auto">
               <img
                 src={chatquestImg}
-                alt="A generative AI project built in PictoBlox"
+                alt="Frosty Splash AI app home screen"
                 className="w-full h-auto object-contain rounded-2xl drop-shadow-2xl"
               />
               <div className="absolute -bottom-4 -right-2 md:-right-4 bg-accent text-accent-foreground rounded-2xl px-5 py-3 shadow-pop -rotate-3">

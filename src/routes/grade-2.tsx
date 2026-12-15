@@ -15,15 +15,15 @@ import g2M2Module02 from "@/assets/g2-m2-module-02.png";
 import g2M2Module03 from "@/assets/g2-m2-module-03.png";
 import { Download } from "lucide-react";
 import heroImg from "@/assets/g2-hero.webp";
-import g2M2HeroAsset from "@/assets/g2-m2-hero.webp";
+import g2M2HeroAsset from "@/assets/g2-m2-garden-maze.webp";
 import ischoolLogo from "@/assets/ischool-logo.webp";
-import fitmeAppImg from "@/assets/g2-capstone-1.webp";
-import fitmeAppStaticImg from "@/assets/g2-capstone-1-static.webp";
+import fitmeAppImg from "@/assets/g2-capstone-dance-party.webp";
+import fitmeAppStaticImg from "@/assets/g2-capstone-dance-party.webp";
 import pitchStageImg from "@/assets/g2-pitch-v2.png";
 import g2M2PitchImg from "@/assets/g2-m2-pitch.jpg";
 import marioPreviewImg from "@/assets/g2-sneak.jpg";
 import marioPreviewStaticImg from "@/assets/g2-sneak-static.webp";
-import g2M2SpaceMissionAsset from "@/assets/g2-m2-space-mission.webp";
+import g2M2SpaceMissionAsset from "@/assets/g2-m2-garden-maze.webp";
 import logoPython from "@/assets/g2-tool-2.webp";
 import iconLesson from "@/assets/icons/lesson.svg";
 import logoMblock from "@/assets/g2-tool-1.webp";
@@ -953,7 +953,7 @@ function Grade2PageInner() {
                     "الوصول إلى المخرج: استخدم شروط {{IF}} لإنهاء اللعبة عندما يصل اللاعب إلى المخرج.",
                   ],
                   image: g2M2SpaceMissionAsset,
-                  exportImage: marioPreviewStaticImg as string | undefined,
+                  exportImage: g2M2SpaceMissionAsset as string | undefined,
                   alt: "Garden Maze game preview",
                 },
                 {
@@ -993,7 +993,7 @@ function Grade2PageInner() {
                   ],
                   image: fitmeAppImg,
                   exportImage: fitmeAppStaticImg as string | undefined,
-                  alt: "AI dance party preview",
+                  alt: "AI dance party: a tiger dancer generated from a student prompt in Mix & Move with AI",
                 },
                 {
                   id: "p2",
