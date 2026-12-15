@@ -14,7 +14,7 @@ import g2M2Module01 from "@/assets/g2-m2-module-01.png";
 import g2M2Module02 from "@/assets/g2-m2-module-02.png";
 import g2M2Module03 from "@/assets/g2-m2-module-03.png";
 import { Download } from "lucide-react";
-import heroImg from "@/assets/g2-hero.webp";
+import heroImg from "@/assets/g2-hero-dance-party.webp";
 import g2M2HeroAsset from "@/assets/g2-m2-garden-maze.webp";
 import ischoolLogo from "@/assets/ischool-logo.webp";
 import fitmeAppImg from "@/assets/g2-capstone-dance-party.webp";
@@ -562,7 +562,7 @@ function Grade2PageInner() {
                 <EditableImage
                   id={isM2 ? "g2m2-hero-image" : "g2-hero-image"}
                   defaultSrc={isM2 ? g2M2HeroAsset : heroImg}
-                  alt={isM2 ? "Grade 2 Game Makers hero" : "Grade 2 Code & Think hero"}
+                  alt={isM2 ? "Grade 2 Game Makers hero" : "AI Dance Party: a tiger dancer made with Mix & Move with AI"}
                   width={1280}
                   height={960}
                   className="w-full h-auto object-contain rounded-2xl drop-shadow-2xl"
