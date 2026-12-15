@@ -29,8 +29,8 @@ export const GRADES: Grade[] = [
     en: "Code & Craft",
     ar: "البرمجة والإبداع",
     modules: [
-      { hash: "module-1", en: "Module 1 : Blocks Builders", ar: "الوحدة 1 : بنّاؤو الكتل" },
-      { hash: "module-2", en: "Module 2 : Space Mission", ar: "الوحدة 2 : مهمّة الفضاء" },
+      { hash: "module-1", en: "Module 1 : Code & Think", ar: "الوحدة 1 : برمج وفكّر" },
+      { hash: "module-2", en: "Module 2 : Game Makers", ar: "الوحدة 2 : صُنّاع الألعاب" },
     ],
   },
   {
@@ -48,7 +48,7 @@ export const GRADES: Grade[] = [
     ar: "صانع الذكاء الاصطناعي",
     modules: [
       { hash: "module-1", en: "Module 1 : Hello AI", ar: "الوحدة 1 : مرحباً بالذكاء الاصطناعي" },
-      { hash: "module-2", en: "Module 2 : Smart Talk", ar: "الوحدة 2 : الحديث الذكي" },
+      { hash: "module-2", en: "Module 2 : Create Using Gen AI", ar: "الوحدة 2 : الإبداع بالذكاء الاصطناعي التوليدي" },
     ],
   },
   {
@@ -74,8 +74,8 @@ export const GRADES: Grade[] = [
     en: "App Designer",
     ar: "مصمّم التطبيقات",
     modules: [
-      { hash: "module-1", en: "Module 1 : Sketch & Wire", ar: "الوحدة 1 : الرسم والوايرفريم" },
-      { hash: "module-2", en: "Module 2 : Prototype Lab", ar: "الوحدة 2 : مختبر النماذج" },
+      { hash: "module-1", en: "Module 1 : UI/UX Design", ar: "الوحدة 1 : تصميم واجهات وتجربة المستخدم" },
+      { hash: "module-2", en: "Module 2 : Web Design & UX Principles", ar: "الوحدة 2 : تصميم الويب ومبادئ تجربة المستخدم" },
     ],
   },
   {

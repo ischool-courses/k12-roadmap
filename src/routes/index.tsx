@@ -73,8 +73,8 @@ const PHASES = [
   {
     title: "Arcade & AI Builders",
     titleAr: "صنّاع الأركيد والذكاء الاصطناعي",
-    desc: "Turning screen time into creation time. Students master event-driven programming to build multi-screen mobile arcade apps, and dive into Artificial Intelligence by engineering interactive, voice-enabled Chatbots using Natural Language Processing.",
-    descAr: "نحوّل وقت الشاشة إلى وقت إبداع. يتقن الطلاب البرمجة القائمة على الأحداث لبناء تطبيقات أركيد بشاشات متعدّدة، ويغوصون في الذكاء الاصطناعي عبر هندسة روبوتات دردشة صوتية تفاعلية باستخدام معالجة اللغة الطبيعية.",
+    desc: "Turning screen time into creation time. Students master event-driven programming to build multi-screen mobile arcade apps, and dive into Artificial Intelligence by building projects that see, listen and speak, then create with generative AI.",
+    descAr: "نحوّل وقت الشاشة إلى وقت إبداع. يتقن الطلاب البرمجة القائمة على الأحداث لبناء تطبيقات أركيد بشاشات متعدّدة، ويغوصون في الذكاء الاصطناعي عبر بناء مشاريع ترى وتستمع وتتحدث، ثم يبدعون باستخدام الذكاء الاصطناعي التوليدي.",
     icon: Smartphone,
     grades: [3, 4],
   },

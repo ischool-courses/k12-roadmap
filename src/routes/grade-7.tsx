@@ -23,6 +23,8 @@ import pitchStageImg from "@/assets/g7-capstone-2-behance.png";
 import logoPictoblox from "@/assets/g7-tool-1.png";
 import logoCanva from "@/assets/g4-tool-2.webp";
 import behanceImg from "@/assets/g7-tool-behance.png";
+import logoPinterest from "@/assets/logo-pinterest.png";
+import aiAssistantsImg from "@/assets/g7-ai-assistants.png";
 import iconLesson from "@/assets/icons/lesson.svg";
 import iconCodeXml from "@/assets/icons/code-xml.svg";
 import iconBrick from "@/assets/icons/brick.svg";
@@ -56,13 +58,13 @@ export const Route = createFileRoute("/grade-7")({
       {
         name: "description",
         content:
-          "Grade 7 App Designer journey: master UI/UX principles and design interactive mobile app prototypes with Figma.",
+          "Grade 7 App Designer journey: design mobile app UI/UX with Figma and Design Thinking, then design responsive websites using UX laws and usability heuristics.",
       },
       { property: "og:title", content: "Grade 7 — App Designer" },
       {
         property: "og:description",
         content:
-          "Design beautiful, user-centered mobile apps with Figma — from wireframes to interactive prototypes.",
+          "From user research and wireframes to the Activea fitness app and a Talabat website redesign in Figma.",
       },
     ],
   }),
@@ -73,34 +75,34 @@ const TECH_SKILLS = [
   {
     id: "figma-proto",
     icon: <img src={iconG5Syntax} alt="" className="w-8 h-8" />,
-    title: "Figma Prototyping",
-    titleAr: "النماذج التفاعلية في فيغما",
-    body: "Build clickable, animated prototypes that simulate real mobile app experiences.",
-    bodyAr: "ابنِ نماذج تفاعلية متحرّكة تحاكي تجارب تطبيقات الموبايل الحقيقية.",
+    title: "Figma & FigJam",
+    titleAr: "{{Figma}} و{{FigJam}}",
+    body: "Use frames, shapes, text and colors in Figma, and plan ideas together in FigJam.",
+    bodyAr: "استخدم الإطارات والأشكال والنصوص والألوان في {{Figma}}، وخطّط للأفكار بشكل جماعي في {{FigJam}}.",
   },
   {
     id: "ui-ux-arch",
     icon: <img src={iconG5Game} alt="" className="w-8 h-8" />,
-    title: "UI/UX Architecture",
-    titleAr: "هندسة واجهة وتجربة المستخدم",
-    body: "Structure layouts, hierarchy, and user flows that feel intuitive from first tap.",
-    bodyAr: "نظّم التخطيطات والتسلسل الهرمي وتدفّق المستخدم لتجربة بديهية من أوّل لمسة.",
+    title: "Wireframes to High-Fidelity UI",
+    titleAr: "من الوايرفريم إلى الواجهات عالية الدقة",
+    body: "Turn rough sketches into polished screens with visual hierarchy, spacing and the 8-point grid.",
+    bodyAr: "حوّل الرسومات الأولية إلى شاشات مصقولة باستخدام التسلسل البصري والمسافات ونظام {{8-point grid}}.",
   },
   {
     id: "smart-animations",
     icon: <img src={iconG5Logic} alt="" className="w-8 h-8" />,
-    title: "Smart Animations",
-    titleAr: "الرسوم المتحرّكة الذكية",
-    body: "Use Figma smart animate to create fluid transitions between screens and states.",
-    bodyAr: "استخدم الرسوم الذكية في فيغما لإنشاء انتقالات سلسة بين الشاشات والحالات.",
+    title: "Prototyping & Smart Animate",
+    titleAr: "النماذج التفاعلية و{{Smart Animate}}",
+    body: "Link screens into clickable flows and add smooth transitions with Smart Animate.",
+    bodyAr: "اربط الشاشات في تدفقات قابلة للنقر، وأضف انتقالات سلسة باستخدام {{Smart Animate}}.",
   },
   {
     id: "responsive",
     icon: <img src={iconG5Debug} alt="" className="w-8 h-8" />,
-    title: "Responsive Layouts",
-    titleAr: "تخطيطات متجاوبة",
-    body: "Design with auto-layout and constraints so screens adapt to any device.",
-    bodyAr: "صمّم باستخدام التخطيط التلقائي والقيود لتتكيّف الشاشات مع أي جهاز.",
+    title: "UI Design Basics",
+    titleAr: "أساسيات تصميم الواجهات",
+    body: "Apply the 60–30–10 color rule, contrast, typography, icons and UI kits to real app screens.",
+    bodyAr: "طبّق قاعدة الألوان {{60–30–10}} والتباين والخطوط والأيقونات ومجموعات {{UI Kits}} على شاشات تطبيقات حقيقية.",
   },
 ];
 
@@ -108,68 +110,68 @@ const SOFT_SKILLS_LIST = [
   {
     id: "empathy",
     icon: <img src={iconG5Creative} alt="" className="w-8 h-8" />,
-    title: "User-Centered Empathy",
-    titleAr: "التعاطف المتمحور حول المستخدم",
-    body: "Step into the user's shoes to design experiences that solve real problems.",
-    bodyAr: "ضع نفسك مكان المستخدم لتصمّم تجارب تحلّ مشكلات حقيقية.",
+    title: "Design Thinking & Empathy",
+    titleAr: "التفكير التصميمي والتعاطف",
+    body: "Understand users through surveys, personas and journey maps before you design.",
+    bodyAr: "افهم المستخدمين من خلال الاستبيانات والشخصيات الافتراضية وخرائط الرحلة قبل أن تبدأ التصميم.",
   },
   {
     id: "storytelling",
     icon: <img src={iconG5Resilience} alt="" className="w-8 h-8" />,
-    title: "Visual Storytelling",
-    titleAr: "السرد البصري",
-    body: "Communicate ideas and product journeys through visuals, color, and typography.",
-    bodyAr: "أوصل الأفكار ورحلات المنتج عبر الصور والألوان والخطوط.",
+    title: "Creative Problem Solving",
+    titleAr: "حلّ المشكلات بإبداع",
+    body: "Generate ideas with How Might We, brainstorming, card sorting and Crazy 4s.",
+    bodyAr: "ولّد الأفكار باستخدام {{How Might We}} والعصف الذهني وفرز البطاقات و{{Crazy 4s}}.",
   },
   {
     id: "critique",
     icon: <img src={iconG5Portfolio} alt="" className="w-8 h-8" />,
-    title: "Constructive Critique",
-    titleAr: "النقد البنّاء",
-    body: "Give and receive design feedback that pushes work forward with respect and clarity.",
-    bodyAr: "قدّم وتقبّل ملاحظات التصميم بطريقة تدفع العمل قدماً باحترام ووضوح.",
+    title: "Usability Testing & Feedback",
+    titleAr: "اختبار قابلية الاستخدام والملاحظات",
+    body: "Test prototypes with real users, gather feedback and improve the design.",
+    bodyAr: "اختبر النماذج مع مستخدمين حقيقيين، واجمع الملاحظات، وحسّن التصميم.",
   },
   {
     id: "presentation",
     icon: <img src={iconG5Pitch} alt="" className="w-8 h-8" />,
-    title: "Portfolio Presentation",
-    titleAr: "عرض الأعمال",
-    body: "Curate and present your design work like a professional product designer.",
-    bodyAr: "نسّق واعرض أعمال التصميم الخاصّة بك كمصمّم منتجات محترف.",
+    title: "Case Study Storytelling",
+    titleAr: "عرض دراسة الحالة",
+    body: "Present your design process as a professional case study and share it on Behance.",
+    bodyAr: "اعرض مراحل التصميم كدراسة حالة احترافية وشاركها على {{Behance}}.",
   },
 ];
 
 const MODULES = [
   {
     id: "g7m1",
-    badge: "Module 01 · UI/UX Foundations & Wireframing",
-    badgeAr: "الوحدة 01 · أساسيات UI/UX والوايرفريم",
-    title: "UI/UX Foundations & Wireframing",
-    titleAr: "أساسيات UI/UX والوايرفريم",
-    body: "Discover the psychology behind good design. Master the Figma workspace and learn to map out user flows by building low-fidelity wireframes.",
-    bodyAr: "اكتشف علم النفس وراء التصميم الجيّد. أتقن مساحة العمل في {{Figma}} وتعلّم رسم تدفّقات المستخدم ببناء وايرفريم منخفض الدقّة.",
-    skill: "UI/UX Foundations",
+    badge: "Module 01 · UI/UX & Design Thinking",
+    badgeAr: "الوحدة 01 · {{UI/UX}} والتفكير التصميمي",
+    title: "UI/UX & Design Thinking",
+    titleAr: "{{UI/UX}} والتفكير التصميمي",
+    body: "Learn the difference between UI and UX, explore Figma, and use Design Thinking to research users, build personas and journey maps, generate ideas, and sketch your first wireframes.",
+    bodyAr: "تعرّف على الفرق بين {{UI}} و{{UX}}، واستكشف {{Figma}}، واستخدم التفكير التصميمي لدراسة المستخدمين وبناء الشخصيات الافتراضية وخرائط الرحلة وتوليد الأفكار ورسم أول وايرفريم لك.",
+    skill: "Design Thinking",
     lessons: [],
   },
   {
     id: "g7m2",
-    badge: "Module 02 · Visual Design & Prototyping",
-    badgeAr: "الوحدة 02 · التصميم البصري والنماذج التفاعلية",
-    title: "Visual Design & Prototyping",
-    titleAr: "التصميم البصري والنماذج التفاعلية",
-    body: "Add life to your blueprints! Apply color rules, drop shadows, and high-quality plugins to build stunning screens, then connect them with animated prototypes.",
-    bodyAr: "امنح مخطّطاتك الحياة! طبّق قواعد الألوان والظلال وملحقات عالية الجودة لبناء شاشات مذهلة، ثم اربطها بنماذج تفاعلية متحرّكة.",
+    badge: "Module 02 · High-Fidelity UI & Prototyping",
+    badgeAr: "الوحدة 02 · الواجهات عالية الدقة والنماذج التفاعلية",
+    title: "High-Fidelity UI & Prototyping",
+    titleAr: "الواجهات عالية الدقة والنماذج التفاعلية",
+    body: "Turn wireframes into polished screens with visual hierarchy and the 8-point grid, build clickable prototypes with Smart Animate, apply color and typography rules, and speed up with plugins and UI kits.",
+    bodyAr: "حوّل الوايرفريم إلى شاشات مصقولة باستخدام التسلسل البصري ونظام {{8-point grid}}، وابنِ نماذج تفاعلية باستخدام {{Smart Animate}}، وطبّق قواعد الألوان والخطوط، واختصر الوقت بالإضافات ومجموعات {{UI Kits}}.",
     skill: "Visual Design",
     lessons: [],
   },
   {
     id: "g7m3",
-    badge: "Module 03 · Advanced Screens & Portfolio Pitch",
-    badgeAr: "الوحدة 03 · الشاشات المتقدّمة وعرض الأعمال",
-    title: "Advanced Screens & Portfolio Pitch",
-    titleAr: "الشاشات المتقدّمة وعرض الأعمال",
-    body: "Design complex user interfaces like onboarding and login pathways. Conclude the semester by publishing your interactive app to a professional Behance portfolio.",
-    bodyAr: "صمّم واجهات مستخدم معقّدة مثل مسارات الإعداد وتسجيل الدخول. اختتم الفصل بنشر تطبيقك التفاعلي على ملفّ أعمال احترافي على {{Behance}}.",
+    badge: "Module 03 · The Activea App & Case Study",
+    badgeAr: "الوحدة 03 · تطبيق {{Activea}} ودراسة الحالة",
+    title: "The Activea App & Case Study",
+    titleAr: "تطبيق {{Activea}} ودراسة الحالة",
+    body: "Design the Activea fitness app: splash and onboarding, sign-in and sign-up with OTP and popups, and the main screens, then turn it into a case study for your Behance portfolio.",
+    bodyAr: "صمّم تطبيق اللياقة {{Activea}}: شاشة البداية والتعريف بالتطبيق، وتسجيل الدخول وإنشاء الحساب مع رمز التحقق والنوافذ المنبثقة، والشاشات الرئيسية، ثم حوّله إلى دراسة حالة في ملف أعمالك على {{Behance}}.",
     skill: "Portfolio Launch",
     lessons: [],
   },
@@ -248,7 +250,7 @@ function Grade7PageInner() {
         <section data-pdf-section="hero" className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 md:pt-[72px] pb-16 sm:pb-20 md:pb-28">
           <div className="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-16 items-center">
             <div className="text-center lg:text-start pt-3 lg:pt-0">
-              <span className="block module-chip rounded-full px-4 py-1 text-sm font-medium w-fit mb-4 mx-auto lg:mx-0">Module 1 : Sketch & Wire</span>
+              <span className="block module-chip rounded-full px-4 py-1 text-sm font-medium w-fit mb-4 mx-auto lg:mx-0">{lang === "ar" ? "الوحدة 1 : تصميم واجهات وتجربة المستخدم" : "Module 1 : UI/UX Design"}</span>
               <h1 className="text-[33px] sm:text-[45px] md:text-[57px] lg:text-[69px] font-semibold leading-[1.3] tracking-tight mb-6">
                 <EditableText id="g7-hero-title-1" as="span" defaultValue={"Design Mobile App UI/UX"} valueAr={"صمّم واجهات تطبيقات الموبايل"} className="block text-foreground text-[28px] sm:text-5xl lg:text-6xl whitespace-nowrap" />
                 <EditableText id="g7-hero-title-2" as="span" defaultValue="Using Figma" valueAr="باستخدام {{Figma}}" className="block text-primary text-[22px] sm:text-[45px] my-[4px] sm:my-[15px]" />
@@ -256,8 +258,8 @@ function Grade7PageInner() {
               <EditableText
                 id="g7-hero-body"
                 as="p"
-                defaultValue="Explore the psychology of digital products. Students learn key UI/UX principles, master Figma to create interactive prototypes, and build beautiful, user-centered mobile applications from scratch."
-                valueAr="استكشف علم النفس وراء المنتجات الرقمية. يتعلّم الطلاب مبادئ {{UI/UX}} الأساسية، ويتقنون {{Figma}} لإنشاء نماذج تفاعلية، ويبنون تطبيقات موبايل جميلة متمحورة حول المستخدم من الصفر."
+                defaultValue="Students learn the fundamentals of UI/UX design using Figma and FigJam. They apply the Design Thinking process to understand users, generate ideas and move from wireframes to high-fidelity designs, then build interactive prototypes, test usability, and present their work as a case study for their portfolio."
+                valueAr="يتعلم الطلاب أساسيات تصميم واجهات وتجربة المستخدم باستخدام {{Figma}} و{{FigJam}}. يطبّقون مراحل التفكير التصميمي لفهم المستخدمين وتوليد الأفكار والانتقال من الوايرفريم إلى التصاميم عالية الدقة، ثم يبنون نماذج تفاعلية ويختبرون قابلية استخدامها، ويعرضون أعمالهم كدراسة حالة في ملف أعمالهم."
                 className="text-base sm:text-lg text-slate-600 dark:text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8 sm:mb-10"
               />
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-5">
@@ -308,8 +310,8 @@ function Grade7PageInner() {
                   <EditableText
                     id="g7-hero-badge-title"
                     as="div"
-                    defaultValue="FurEver Pet Care App"
-                    valueAr="تطبيق FurEver Pet Care"
+                    defaultValue="Activea Fitness App"
+                    valueAr="تطبيق اللياقة Activea"
                     className="font-semibold text-lg leading-tight"
                   />
                 </div>
@@ -329,8 +331,8 @@ function Grade7PageInner() {
               <EditableText
                 id="g7-outcomes-body"
                 as="p"
-                defaultValue="Real, transferable skills that bridge user empathy and interactive product design."
-                valueAr="مهارات حقيقية وقابلة للنقل تجسر التعاطف مع المستخدم وتصميم المنتجات التفاعلية."
+                defaultValue="Real design skills, from understanding users to building and testing interactive apps."
+                valueAr="مهارات تصميم حقيقية، من فهم المستخدمين إلى بناء التطبيقات التفاعلية واختبارها."
                 className="text-lg text-muted-foreground max-w-2xl mx-auto"
               />
             </div>
@@ -340,34 +342,34 @@ function Grade7PageInner() {
                 {
                   icon: iconCodeXml,
                   id: "g7-outcome-1",
-                  title: "Master UI/UX Principles",
-                  titleAr: "أتقن مبادئ UI/UX",
-                  body: "Explore the psychology of user flow, layout architecture, and color contrast.",
-                  bodyAr: "استكشف علم النفس وراء تدفّق المستخدم وهندسة التخطيط وتباين الألوان.",
+                  title: "Think Like a UX Designer",
+                  titleAr: "فكّر كمصمم تجربة مستخدم",
+                  body: "Use Design Thinking to research users, define the problem, and build personas and journey maps.",
+                  bodyAr: "استخدم التفكير التصميمي لدراسة المستخدمين وتحديد المشكلة وبناء الشخصيات الافتراضية وخرائط الرحلة.",
                 },
                 {
                   icon: iconBrick,
                   id: "g7-outcome-2",
-                  title: "Wireframe to Prototype",
-                  titleAr: "من الوايرفريم إلى النموذج التفاعلي",
-                  body: "Utilize Figma to transition from basic low-fidelity wireframes to fully interactive, high-fidelity mockups.",
-                  bodyAr: "استخدم {{Figma}} للانتقال من وايرفريم منخفض الدقّة إلى نماذج تفاعلية عالية الدقّة بالكامل.",
+                  title: "Wireframe to High-Fidelity",
+                  titleAr: "من الوايرفريم إلى التصميم عالي الدقة",
+                  body: "Move from sketches and wireframes to polished screens using visual hierarchy, color and typography.",
+                  bodyAr: "انتقل من الرسومات والوايرفريم إلى شاشات مصقولة باستخدام التسلسل البصري والألوان والخطوط.",
                 },
                 {
                   icon: iconDatabase,
                   id: "g7-outcome-3",
-                  title: "Design with Empathy",
-                  titleAr: "صمّم بتعاطف",
-                  body: "Incorporate user-centered thinking to build accessible and seamless digital experiences.",
-                  bodyAr: "ادمج التفكير المتمحور حول المستخدم لبناء تجارب رقمية سهلة الوصول وسلسة.",
+                  title: "Prototype & Test",
+                  titleAr: "ابنِ النماذج واختبرها",
+                  body: "Build interactive Figma prototypes with Smart Animate and run usability tests to improve them.",
+                  bodyAr: "ابنِ نماذج تفاعلية في {{Figma}} باستخدام {{Smart Animate}}، وأجرِ اختبارات قابلية الاستخدام لتحسينها.",
                 },
                 {
                   icon: iconController,
                   id: "g7-outcome-4",
-                  title: "Build an E-Portfolio",
-                  titleAr: "ابنِ ملفّ أعمال رقمي",
-                  body: "Publish interactive app prototypes to a professional Behance profile.",
-                  bodyAr: "انشر نماذج تطبيقاتك التفاعلية على ملفّ {{Behance}} احترافي.",
+                  title: "Build a Case Study",
+                  titleAr: "ابنِ دراسة حالة",
+                  body: "Design a complete app and present it as a professional case study in your portfolio.",
+                  bodyAr: "صمّم تطبيقًا متكاملًا واعرضه كدراسة حالة احترافية في ملف أعمالك.",
                 },
               ].map(({ icon, id, title, titleAr, body, bodyAr }) => (
                 <div
@@ -426,10 +428,10 @@ function Grade7PageInner() {
                   image: logoPictoblox,
                   alt: "Figma logo",
                   tint: "bg-primary-soft",
-                  title: "Figma",
-                  titleAr: "{{Figma}}",
-                  body: "The industry standard for digital product design. Students use it to draw wireframes, apply visual styling, and build highly interactive, clickable prototypes.",
-                  bodyAr: "المعيار الصناعي لتصميم المنتجات الرقمية. يستخدمه الطلاب لرسم الوايرفريم وتطبيق التنسيق البصري وبناء نماذج تفاعلية قابلة للنقر.",
+                  title: "Figma & FigJam",
+                  titleAr: "{{Figma}} و{{FigJam}}",
+                  body: "The industry standard for product design. Students use Figma to go from wireframes to high-fidelity screens and clickable prototypes, and FigJam to plan personas, journey maps and ideas.",
+                  bodyAr: "المعيار الصناعي لتصميم المنتجات. يستخدم الطلاب {{Figma}} للانتقال من الوايرفريم إلى الشاشات عالية الدقة والنماذج التفاعلية، و{{FigJam}} للتخطيط للشخصيات الافتراضية وخرائط الرحلة والأفكار.",
                 },
                 {
                   id: "behance",
@@ -438,18 +440,18 @@ function Grade7PageInner() {
                   tint: "bg-[#F0F4FF]",
                   title: "Behance",
                   titleAr: "{{Behance}}",
-                  body: "The world's largest creative network. Students will curate, publish, and showcase their custom UI/UX design portfolios to a professional audience.",
-                  bodyAr: "أكبر شبكة إبداعية في العالم. سيقوم الطلاب بتنسيق ونشر وعرض ملفّات أعمال تصميم {{UI/UX}} الخاصّة بهم أمام جمهور احترافي.",
+                  body: "The world's largest creative network. Students publish the Activea app as a case study that tells the story of their design process.",
+                  bodyAr: "أكبر شبكة إبداعية في العالم. ينشر الطلاب تطبيق {{Activea}} كدراسة حالة تروي مراحل عملية التصميم.",
                 },
                 {
                   id: "canva",
-                  image: logoCanva,
-                  alt: "Canva logo",
+                  image: logoPinterest,
+                  alt: "Pinterest logo",
                   tint: "bg-[#FCF9E5]",
-                  title: "Canva",
-                  titleAr: "{{Canva}}",
-                  body: "A creative design tool used to structure highly visual, professional presentations to pitch their mobile apps to peers and parents.",
-                  bodyAr: "أداة تصميم إبداعية تُستخدم لبناء عروض تقديمية احترافية بصرية لتقديم تطبيقاتهم للأقران والأهل.",
+                  title: "Pinterest",
+                  titleAr: "{{Pinterest}}",
+                  body: "A visual discovery platform students use to collect inspiration and build mood boards before they start designing.",
+                  bodyAr: "منصة اكتشاف بصري يستخدمها الطلاب لجمع الإلهام وبناء لوحات الأفكار قبل أن يبدأوا التصميم.",
                 },
               ].map((t) => (
                 <div
@@ -495,13 +497,13 @@ function Grade7PageInner() {
             <div className="text-center mb-12 sm:mb-16 md:mb-20">
               <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.25] mb-5">
                 <EditableText id="g7-path-title-1" as="span" defaultValue="Three modules." valueAr="ثلاث وحدات." className="block" />
-                <EditableText id="g7-path-title-2" as="span" defaultValue="A published portfolio at the end." valueAr="ملفّ أعمال منشور في النهاية." className="block" />
+                <EditableText id="g7-path-title-2" as="span" defaultValue="A fitness app case study at the end." valueAr="دراسة حالة لتطبيق لياقة في النهاية." className="block" />
               </h2>
               <EditableText
                 id="g7-path-body"
                 as="p"
-                defaultValue="From your first wireframe to an interactive mobile app published on Behance."
-                valueAr="من أوّل وايرفريم إلى تطبيق موبايل تفاعلي منشور على {{Behance}}."
+                defaultValue="From your first user interview to the Activea app, published as a Behance case study."
+                valueAr="من أول مقابلة مع المستخدم إلى تطبيق {{Activea}}، منشورًا كدراسة حالة على {{Behance}}."
                 className="text-lg text-muted-foreground max-w-2xl mx-auto"
               />
             </div>
@@ -602,13 +604,13 @@ function Grade7PageInner() {
             <div className="text-center mb-12 sm:mb-16">
               <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.3] mb-5">
                 <EditableText id="g7-capstone-title-1" as="span" defaultValue="The Graduation Project" valueAr="مشروع التخرّج" className="block" />
-                <EditableText id="g7-capstone-title-2" as="span" defaultValue="FurEver Pet Care App." valueAr="تطبيق FurEver Pet Care." className="block text-primary" />
+                <EditableText id="g7-capstone-title-2" as="span" defaultValue="Activea Fitness App." valueAr="تطبيق اللياقة Activea." className="block text-primary" />
               </h2>
               <EditableText
                 id="g7-capstone-body"
                 as="p"
-                defaultValue="By the end of this course, every student designs and proudly presents a fully interactive mobile app prototype, published to their own Behance portfolio."
-                valueAr="بنهاية الكورس، يصمّم كلّ طالب نموذج تطبيق موبايل تفاعلي بالكامل ويعرضه بفخر، منشوراً على ملفّ أعماله الخاصّ على {{Behance}}."
+                defaultValue="By the end of this module, every student designs the Activea fitness app in Figma and presents it as a case study in their Behance portfolio."
+                valueAr="بنهاية هذه الوحدة، يصمم كل طالب تطبيق اللياقة {{Activea}} في {{Figma}} ويعرضه كدراسة حالة في ملف أعماله على {{Behance}}."
                 className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed"
               />
             </div>
@@ -617,41 +619,41 @@ function Grade7PageInner() {
               const items = [
                 {
                   id: "p1",
-                  title: "FurEver Pet Care App",
-                  titleAr: "تطبيق FurEver Pet Care",
-                  intro: "Bring your ideas to life! Students design a fully interactive mobile app prototype featuring animated onboarding, adoption profiles, a clinic locator, and a pet food shop.",
-                  introAr: "حوّل أفكارك إلى واقع! يصمّم الطلاب نموذج تطبيق موبايل تفاعلي بالكامل يتضمّن إعداداً متحرّكاً وملفّات تبنّي ومحدّد عيادات ومتجر طعام للحيوانات.",
+                  title: "Activea Fitness App",
+                  titleAr: "تطبيق اللياقة {{Activea}}",
+                  intro: "Students design Activea, a fitness mobile app, in Figma. They build the splash, onboarding, sign-in, sign-up and main app screens, and organize everything as a case study.",
+                  introAr: "يصمم الطلاب تطبيق اللياقة {{Activea}} في {{Figma}}. يبنون شاشة البداية وشاشات التعريف بالتطبيق وتسجيل الدخول وإنشاء الحساب والشاشات الرئيسية، وينظّمون كل ذلك كدراسة حالة.",
                   bullets: [
-                    "Animated Onboarding: Welcome users with smooth, smart-animated intro screens.",
-                    "Adoption Profiles: Design detailed pet profile cards with photos and stories.",
-                    "Clinic Locator & Shop: Build connected screens for finding clinics and shopping pet food.",
+                    "Splash & Onboarding: Welcome users with a branded splash screen and clear intro screens.",
+                    "Sign In & Sign Up: Design login, sign-up and OTP screens with helpful popups.",
+                    "Main Screens: Build list, details, dashboard, form and empty-state screens.",
                   ],
                   bulletsAr: [
-                    "إعداد متحرّك: رحّب بالمستخدمين بشاشات افتتاحية سلسة برسوم ذكية.",
-                    "ملفّات التبنّي: صمّم بطاقات ملفّات تعريف الحيوانات بالصور والقصص.",
-                    "محدّد العيادات والمتجر: ابنِ شاشات مترابطة للعثور على العيادات وتسوّق طعام الحيوانات.",
+                    "شاشة البداية والتعريف: رحّب بالمستخدمين بشاشة بداية تحمل هوية التطبيق وشاشات تعريف واضحة.",
+                    "تسجيل الدخول وإنشاء الحساب: صمّم شاشات الدخول والتسجيل ورمز التحقق مع نوافذ منبثقة مفيدة.",
+                    "الشاشات الرئيسية: ابنِ شاشات القوائم والتفاصيل ولوحة المعلومات والنماذج والحالات الفارغة.",
                   ],
                   image: fitmeAppImg,
                   exportImage: fitmeAppStaticImg,
-                  alt: "FurEver Pet Care App preview",
+                  alt: "Activea Fitness App preview",
                 },
                 {
                   id: "p2",
-                  title: "Behance Portfolio Launch",
-                  titleAr: "إطلاق ملفّ Behance",
-                  intro: "Step into the design industry. Students publish their Figma prototypes to a professional Behance portfolio and present their UX journey to an audience.",
-                  introAr: "اخطُ نحو صناعة التصميم. ينشر الطلاب نماذج {{Figma}} الخاصّة بهم على ملفّ {{Behance}} احترافي ويعرضون رحلة {{UX}} أمام جمهور.",
+                  title: "Behance Case Study",
+                  titleAr: "دراسة الحالة على {{Behance}}",
+                  intro: "Students turn their Activea project into a case study that explains the problem, their research and design decisions, then publish it on Behance.",
+                  introAr: "يحوّل الطلاب مشروع {{Activea}} إلى دراسة حالة تشرح المشكلة والبحث وقرارات التصميم، ثم ينشرونها على {{Behance}}.",
                   bullets: [
-                    "Behance Publishing: Upload and curate your prototypes on a professional portfolio.",
-                    "UX Storytelling: Walk an audience through your design decisions and user journey.",
+                    "Tell the Story: Show the problem, your research and how the design evolved.",
+                    "Publish & Present: Share the case study on Behance and present it with confidence.",
                   ],
                   bulletsAr: [
-                    "النشر على {{Behance}}: ارفع ونسّق نماذجك على ملفّ أعمال احترافي.",
-                    "سرد {{UX}}: اشرح للجمهور قراراتك التصميمية ورحلة المستخدم.",
+                    "احكِ القصة: اعرض المشكلة والبحث وكيف تطوّر التصميم.",
+                    "انشر واعرض: شارك دراسة الحالة على {{Behance}} واعرضها بثقة.",
                   ],
                   image: pitchStageImg,
                   exportImage: undefined as string | undefined,
-                  alt: "Student presenting their Behance portfolio on stage",
+                  alt: "Student presenting their Behance case study on stage",
                 },
               ];
               return (
@@ -746,19 +748,19 @@ function Grade7PageInner() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 md:pt-[72px] pb-16 sm:pb-20 md:pb-28">
               <div className="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-16 items-center">
                 <div className="text-center lg:text-start pt-3 lg:pt-0">
-                  <span className="block module-chip rounded-full px-4 py-1 text-sm font-medium w-fit mb-4 mx-auto lg:mx-0">{lang === "ar" ? "الوحدة 2 : مختبر النموذج" : "Module 2 : Prototype Lab"}</span>
+                  <span className="block module-chip rounded-full px-4 py-1 text-sm font-medium w-fit mb-4 mx-auto lg:mx-0">{lang === "ar" ? "الوحدة 2 : تصميم الويب ومبادئ تجربة المستخدم" : "Module 2 : Web Design & UX Principles"}</span>
                   <h1 className="text-[33px] sm:text-[45px] md:text-[57px] lg:text-[69px] font-semibold leading-[1.3] tracking-tight mb-6">
-                    <span className="block text-foreground text-[28px] sm:text-5xl lg:text-6xl">{lang === "ar" ? "صمّم تطبيق الويب الخاص بك" : "Design your Web App"}</span>
-                    <span className="block text-primary text-[22px] sm:text-[45px] my-[4px] sm:my-[15px]">{lang === "ar" ? "بواجهة UI/UX عبر Figma" : "UI/UX Using Figma"}</span>
+                    <span className="block text-foreground text-[28px] sm:text-5xl lg:text-6xl">{lang === "ar" ? "صمّم مواقع ويب متجاوبة" : "Design Responsive Websites"}</span>
+                    <span className="block text-primary text-[22px] sm:text-[45px] my-[4px] sm:my-[15px]">{lang === "ar" ? "باستخدام Figma" : "Using Figma"}</span>
                   </h1>
                   <p className="text-base sm:text-lg text-slate-600 dark:text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8 sm:mb-10">
                     {lang === "ar"
-                      ? "تحوّل إلى مصمّم ويب! سيتعلّم الطلاب كيف يختلف تصميم الويب عن الجوال ليصنعوا تجارب ويب متجاوبة وجذّابة. سيتقنون عملية تصميم UX ذات الخمس مراحل، ومكتبات المكوّنات، والتحفيز باللعب لبناء واجهات ويب احترافية في Figma."
-                      : "Become a web designer! Students will learn how web design differs from mobile design to create engaging, responsive web experiences. They will master the 5-stage UX design process, component libraries, and gamification to build professional web interfaces in Figma."}
+                      ? "يتعلم الطلاب تصميم مواقع ويب متجاوبة وسهلة الاستخدام في Figma باستخدام Auto Layout والمكوّنات والمتغيّرات وأنظمة التصميم. يصممون صفحات هبوط ويطبّقون قوانين تجربة المستخدم والبحث والفلاتر والتفاعلات الدقيقة والتحفيز باللعب، ويقيّمون المواقع باستخدام مبادئ نيلسن العشرة لقابلية الاستخدام."
+                      : "Students learn to design responsive, user-friendly websites in Figma using Auto Layout, Components, Variants and Design Systems. They create landing pages, apply UX laws, search and filters, microinteractions and gamification, and evaluate websites with Nielsen's 10 usability heuristics."}
                   </p>
                   <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-sm text-muted-foreground">
                     <img src={iconLesson} alt="" className="w-4 h-4 shrink-0" />
-                    <span>{lang === "ar" ? "3 أقسام · 12 درسًا · تصميم UI/UX للويب" : "3 sections · 12 lessons · Web UI/UX Design"}</span>
+                    <span>{lang === "ar" ? "3 أقسام · 12 درسًا · تصميم الويب و UX" : "3 sections · 12 lessons · Web Design & UX"}</span>
                   </div>
                 </div>
                 <div className="relative flex items-start justify-center">
@@ -766,7 +768,7 @@ function Grade7PageInner() {
                     <img src={g7Module2Hero} alt="Module 2 hero" className="w-full h-full object-cover rounded-3xl drop-shadow-2xl" />
                     <div className="absolute -bottom-4 -right-2 md:-right-4 bg-accent text-accent-foreground rounded-2xl px-5 py-3 shadow-pop -rotate-3">
                       <div className="font-mono-eyebrow opacity-90 !text-accent-foreground">{lang === "ar" ? "المشروع النهائي" : "Final Project"}</div>
-                      <div className="font-semibold text-lg leading-tight">{lang === "ar" ? "نموذج واجهة تطبيق ويب" : "Web App UI Prototype"}</div>
+                      <div className="font-semibold text-lg leading-tight">{lang === "ar" ? "إعادة تصميم موقع طلبات" : "Talabat Website Redesign"}</div>
                     </div>
                   </div>
                 </div>
@@ -792,18 +794,18 @@ function Grade7PageInner() {
                     tint: "bg-primary-soft",
                     title: "Figma",
                     titleAr: "Figma",
-                    body: "Used to design responsive web layouts, build reusable component libraries, and craft smooth, animated prototypes that simulate the final web experience.",
-                    bodyAr: "يُستخدم لتصميم تخطيطات ويب متجاوبة، وبناء مكتبات مكوّنات قابلة لإعادة الاستخدام، وصياغة نماذج تفاعلية سلسة تحاكي تجربة الويب النهائية.",
+                    body: "Used to design responsive web pages with layout grids, Auto Layout, components, variants and design systems, then bring them to life with interactive prototypes.",
+                    bodyAr: "يُستخدم لتصميم صفحات ويب متجاوبة باستخدام شبكات التخطيط و{{Auto Layout}} والمكوّنات والمتغيّرات وأنظمة التصميم، ثم تحويلها إلى نماذج تفاعلية نابضة بالحياة.",
                   },
                   {
                     id: "behance",
-                    image: behanceImg,
-                    alt: "Behance illustration",
+                    image: aiAssistantsImg,
+                    alt: "ChatGPT and Claude logos",
                     tint: "bg-[#F0F4FF]",
-                    title: "Behance",
-                    titleAr: "Behance",
-                    body: "Where students publish their finished Web App UI as a professional case study, documenting their UX process for a global creative audience.",
-                    bodyAr: "حيث ينشر الطلاب نموذج واجهة تطبيق الويب النهائي كدراسة حالة احترافية توثّق عملية UX أمام جمهور إبداعي عالمي.",
+                    title: "AI Design Assistants",
+                    titleAr: "مساعدو التصميم بالذكاء الاصطناعي",
+                    body: "ChatGPT, Claude, Google Stitch and Lovable help students generate layouts, design-system ideas, landing pages and UX reviews, which they then refine in Figma.",
+                    bodyAr: "يساعد {{ChatGPT}} و{{Claude}} و{{Google Stitch}} و{{Lovable}} الطلاب على توليد التخطيطات وأفكار أنظمة التصميم وصفحات الهبوط ومراجعات تجربة المستخدم، ثم يحسّنونها في {{Figma}}.",
                   },
                   {
                     id: "canva",
@@ -812,8 +814,8 @@ function Grade7PageInner() {
                     tint: "bg-[#FCF9E5]",
                     title: "Canva",
                     titleAr: "Canva",
-                    body: "Used to build polished pitch decks that walk peers and parents through their UX decisions, responsive strategy, and micro-interactions.",
-                    bodyAr: "لبناء عروض تقديمية أنيقة تشرح للأصدقاء والأهل قرارات UX واستراتيجية التصميم المتجاوب والتفاعلات الدقيقة.",
+                    body: "Used to build the final presentation and portfolio that walk peers and parents through their UX decisions and website redesign.",
+                    bodyAr: "لبناء العرض التقديمي النهائي وملف الأعمال اللذين يشرحان للأصدقاء والأهل قرارات تجربة المستخدم وإعادة تصميم الموقع.",
                   },
                 ].map((t) => (
                   <div
@@ -852,10 +854,10 @@ function Grade7PageInner() {
               </div>
               <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
                 {[
-                  { icon: iconCodeXml, title: "Master Web UI Components", titleAr: "إتقان مكوّنات واجهة الويب", body: "Design responsive web pages using Figma components, variants, and masking techniques.", bodyAr: "تصميم صفحات ويب متجاوبة باستخدام مكوّنات Figma والمتغيّرات وتقنيات الأقنعة." },
-                  { icon: iconBrick, title: "Apply the UX Design Process", titleAr: "تطبيق عملية تصميم UX", body: "Follow the 5-stage UX process to research, storyboard, and prototype user-centric designs.", bodyAr: "اتّباع عملية UX ذات الخمس مراحل للبحث ورسم القصص وبناء نماذج تركّز على المستخدم." },
-                  { icon: iconDatabase, title: "Engineer Micro-Interactions", titleAr: "هندسة التفاعلات الدقيقة", body: "Use Figma's prototyping tools to build emotional, gamified, and highly interactive touch/click interfaces.", bodyAr: "استخدام أدوات النماذج في Figma لبناء واجهات لمس ونقر تفاعلية بطابع عاطفي ولعبي." },
-                  { icon: iconController, title: "Build a Responsive Web App", titleAr: "بناء تطبيق ويب متجاوب", body: "Design a complete Web App UI that seamlessly transitions between desktop and mobile environments.", bodyAr: "تصميم واجهة تطبيق ويب كاملة تنتقل بسلاسة بين بيئتَي سطح المكتب والجوال." },
+                  { icon: iconCodeXml, title: "Design for the Web", titleAr: "صمّم للويب", body: "Move from mobile to desktop with layout grids, Auto Layout, components and variants.", bodyAr: "انتقل من الموبايل إلى الكمبيوتر باستخدام شبكات التخطيط و{{Auto Layout}} والمكوّنات والمتغيّرات." },
+                  { icon: iconBrick, title: "Build Responsive Systems", titleAr: "ابنِ أنظمة متجاوبة", body: "Create responsive pages and design systems, using AI assistants to speed up the work.", bodyAr: "أنشئ صفحات متجاوبة وأنظمة تصميم، مستعينًا بمساعدي الذكاء الاصطناعي لتسريع العمل." },
+                  { icon: iconDatabase, title: "Apply UX Laws", titleAr: "طبّق قوانين تجربة المستخدم", body: "Use UX laws, search and filters, microinteractions and gamification to improve the experience.", bodyAr: "استخدم قوانين تجربة المستخدم والبحث والفلاتر والتفاعلات الدقيقة والتحفيز باللعب لتحسين التجربة." },
+                  { icon: iconController, title: "Evaluate & Redesign", titleAr: "قيّم وأعد التصميم", body: "Use Nielsen's 10 usability heuristics to find problems in a real website and redesign it.", bodyAr: "استخدم مبادئ نيلسن العشرة لقابلية الاستخدام لاكتشاف المشكلات في موقع حقيقي وإعادة تصميمه." },
                 ].map((o, i) => (
                   <div key={i} className="group rounded-3xl border border-border/60 bg-card p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]">
                     <div className="mb-5 flex items-center justify-center w-12 h-12 rounded-full bg-primary-soft">
@@ -876,13 +878,13 @@ function Grade7PageInner() {
                 <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.25] mb-5">
                   <span className="block">{lang === "ar" ? "خارطة طريقك خطوة بخطوة." : "Your Step-by-Step Roadmap."}</span>
                 </h2>
-                <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{lang === "ar" ? "من أساسيات صفحات الويب إلى نموذج ويب تفاعلي متجاوب بالكامل." : "From web page fundamentals to a fully interactive, responsive web prototype."}</p>
+                <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{lang === "ar" ? "من أول صفحة ويب إلى موقع متجاوب وتفاعلي معاد تصميمه بالكامل." : "From your first web page to a fully redesigned, interactive website."}</p>
               </div>
               <VerticalRoadmap
                 modules={[
-                  { id: "g7m2-s1", badge: "Section 1 · The UX Process & Storytelling", badgeAr: "القسم 1 · عملية UX والسرد البصري", title: "The UX Process & Storytelling", titleAr: "عملية UX والسرد البصري", body: "Dive into the 5-stage UX design process! Understand the difference between web and mobile, and learn how to use visual storytelling to captivate users.", bodyAr: "اغمس في عملية تصميم UX ذات الخمس مراحل! افهم الفرق بين تصميم الويب والجوال، وتعلّم كيفية استخدام السرد البصري لأسر انتباه المستخدمين.", skill: "UX Process", lessons: [] },
-                  { id: "g7m2-s2", badge: "Section 2 · Smart Design & Emotion", badgeAr: "القسم 2 · التصميم الذكي والعاطفة", title: "Smart Design & Emotion", titleAr: "التصميم الذكي والعاطفة", body: "Bring your designs to life. Master Figma's Hero sections, masking, and smart components, while exploring how micro-interactions trigger user emotions.", bodyAr: "أضِف الحياة إلى تصاميمك. أتقن أقسام Hero والأقنعة والمكوّنات الذكية في Figma، واستكشف كيف تُثير التفاعلات الدقيقة مشاعر المستخدم.", skill: "Smart Design", lessons: [] },
-                  { id: "g7m2-s3", badge: "Section 3 · Gamification & Responsive Web", badgeAr: "القسم 3 · التحفيز باللعب والويب المتجاوب", title: "Gamification & Responsive Web", titleAr: "التحفيز باللعب والويب المتجاوب", body: "Make it fun and functional! Learn how progress bars and badges keep users engaged, and master responsive design so your web app looks perfect on any screen.", bodyAr: "اجعله ممتعًا وعمليًا! تعلّم كيف تحافظ أشرطة التقدّم والشارات على تفاعل المستخدم، وأتقن التصميم المتجاوب ليبدو تطبيقك مثاليًا على أي شاشة.", skill: "Responsive Web", lessons: [] },
+                  { id: "g7m2-s1", badge: "Section 1 · From Mobile to Web", badgeAr: "القسم 1 · من الموبايل إلى الويب", title: "From Mobile to Web", titleAr: "من الموبايل إلى الويب", body: "Learn how web design differs from mobile, set up layout grids, and build web pages faster with Auto Layout, AI tools like Google Stitch, components and variants.", bodyAr: "تعرّف على اختلاف تصميم الويب عن الموبايل، وأعدّ شبكات التخطيط، وابنِ صفحات الويب بسرعة أكبر باستخدام {{Auto Layout}} وأدوات ذكاء اصطناعي مثل {{Google Stitch}} والمكوّنات والمتغيّرات.", skill: "Web Layouts", lessons: [] },
+                  { id: "g7m2-s2", badge: "Section 2 · Responsive Design & Landing Pages", badgeAr: "القسم 2 · التصميم المتجاوب وصفحات الهبوط", title: "Responsive Design & Landing Pages", titleAr: "التصميم المتجاوب وصفحات الهبوط", body: "Make designs adapt to every screen, build a design system with AI assistants like ChatGPT and Claude, and design a storytelling landing page with Lovable and mockups.", bodyAr: "اجعل التصاميم تتكيّف مع كل الشاشات، وابنِ نظام تصميم بمساعدة {{ChatGPT}} و{{Claude}}، وصمّم صفحة هبوط تروي قصة باستخدام {{Lovable}} والنماذج العرضية.", skill: "Design Systems", lessons: [] },
+                  { id: "g7m2-s3", badge: "Section 3 · UX Laws, Heuristics & Prototypes", badgeAr: "القسم 3 · قوانين تجربة المستخدم ومبادئ قابلية الاستخدام والنماذج", title: "UX Laws, Heuristics & Prototypes", titleAr: "قوانين تجربة المستخدم ومبادئ قابلية الاستخدام والنماذج", body: "Apply UX laws, filters, microinteractions and gamification, become a UX detective who finds and fixes problems with Nielsen's 10 heuristics, and bring your website to life.", bodyAr: "طبّق قوانين تجربة المستخدم والفلاتر والتفاعلات الدقيقة والتحفيز باللعب، وكن محققًا في تجربة المستخدم يكتشف المشكلات ويصلحها بمبادئ نيلسن العشرة، ثم اجعل موقعك نابضًا بالحياة.", skill: "UX Evaluation", lessons: [] },
                 ]}
                 images={[g7m2Section1, g7m2Section2, g7m2Section3]}
                 hideSubtitle
@@ -904,10 +906,10 @@ function Grade7PageInner() {
                     <span className="h-px flex-1 bg-border" />
                   </div>
                   {[
-                    { icon: iconG5Syntax, t: "Figma Prototyping", tAr: "بناء النماذج في Figma", b: "Master Figma's interactive prototyping tools to build clickable web app flows.", bAr: "إتقان أدوات النماذج التفاعلية في Figma لبناء تدفّقات تطبيقات ويب قابلة للنقر." },
-                    { icon: iconG5Game, t: "Responsive Design", tAr: "التصميم المتجاوب", b: "Build layouts that adapt seamlessly across desktop, tablet, and mobile screens.", bAr: "بناء تخطيطات تتكيّف بسلاسة عبر شاشات سطح المكتب والجهاز اللوحي والجوال." },
-                    { icon: iconG5Logic, t: "Micro-Interactions", tAr: "التفاعلات الدقيقة", b: "Add emotional, gamified animations and transitions that bring your UI to life.", bAr: "إضافة رسوم متحرّكة وانتقالات عاطفية وتحفيزية تُحيي الواجهة." },
-                    { icon: iconG5Debug, t: "Component Systems", tAr: "أنظمة المكوّنات", b: "Design with reusable smart components and variants for scalable design systems.", bAr: "التصميم بمكوّنات ذكية قابلة لإعادة الاستخدام ومتغيّرات لأنظمة تصميم قابلة للتوسّع." },
+                    { icon: iconG5Syntax, t: "Auto Layout & Components", tAr: "{{Auto Layout}} والمكوّنات", b: "Build flexible layouts with Auto Layout, reusable components and variants.", bAr: "ابنِ تخطيطات مرنة باستخدام {{Auto Layout}} والمكوّنات والمتغيّرات القابلة لإعادة الاستخدام." },
+                    { icon: iconG5Game, t: "Responsive Design", tAr: "التصميم المتجاوب", b: "Design layouts that adapt across desktop, tablet and mobile screens.", bAr: "صمّم تخطيطات تتكيّف مع شاشات الكمبيوتر والأجهزة اللوحية والموبايل." },
+                    { icon: iconG5Logic, t: "Microinteractions & Animation", tAr: "التفاعلات الدقيقة والحركة", b: "Add hover states, microinteractions and AI-generated animations to your prototype.", bAr: "أضف حالات التمرير والتفاعلات الدقيقة والحركات المولّدة بالذكاء الاصطناعي إلى نموذجك." },
+                    { icon: iconG5Debug, t: "Design Systems with AI", tAr: "أنظمة التصميم بالذكاء الاصطناعي", b: "Create a consistent design system with the help of AI assistants.", bAr: "أنشئ نظام تصميم متناسقًا بمساعدة أدوات الذكاء الاصطناعي." },
                   ].map((s, i) => (
                     <div key={i} className="bg-primary-soft rounded-3xl p-6 sm:p-7 h-full">
                       <div className="mb-4"><img src={s.icon} alt="" className="w-8 h-8" /></div>
@@ -922,10 +924,10 @@ function Grade7PageInner() {
                     <span className="h-px flex-1 bg-border" />
                   </div>
                   {[
-                    { icon: iconG5Creative, t: "Visual Storytelling", tAr: "السرد البصري", b: "Communicate ideas and product journeys through compelling visual narrative.", bAr: "إيصال الأفكار ورحلات المنتج عبر سرد بصري مؤثّر." },
-                    { icon: iconG5Resilience, t: "Empathy in Design", tAr: "التعاطف في التصميم", b: "Understand and design for real user needs through the 5-stage UX process.", bAr: "فهم احتياجات المستخدمين الحقيقية والتصميم لها عبر عملية UX ذات الخمس مراحل." },
-                    { icon: iconG5Portfolio, t: "User-Centric Thinking", tAr: "التفكير المتمحور حول المستخدم", b: "Put the user at the heart of every design decision and interaction.", bAr: "وضع المستخدم في قلب كل قرار تصميم وتفاعل." },
-                    { icon: iconG5Pitch, t: "Gamification Strategy", tAr: "استراتيجية التحفيز باللعب", b: "Use game mechanics like progress bars and badges to drive engagement.", bAr: "استخدام آليات الألعاب كأشرطة التقدّم والشارات لتعزيز التفاعل." },
+                    { icon: iconG5Creative, t: "Visual Storytelling", tAr: "السرد البصري", b: "Use storytelling to design landing pages that guide visitors to act.", bAr: "استخدم السرد القصصي لتصميم صفحات هبوط ترشد الزوار إلى اتخاذ إجراء." },
+                    { icon: iconG5Resilience, t: "UX Evaluation", tAr: "تقييم تجربة المستخدم", b: "Spot usability problems with Nielsen's 10 heuristics and suggest fixes.", bAr: "اكتشف مشكلات قابلية الاستخدام بمبادئ نيلسن العشرة واقترح حلولًا لها." },
+                    { icon: iconG5Portfolio, t: "User-Centric Thinking", tAr: "التفكير المتمحور حول المستخدم", b: "Apply UX laws so every design decision makes the user's task easier.", bAr: "طبّق قوانين تجربة المستخدم ليجعل كل قرار تصميمي مهمة المستخدم أسهل." },
+                    { icon: iconG5Pitch, t: "Gamification Strategy", tAr: "استراتيجية التحفيز باللعب", b: "Use progress bars, badges and rewards to keep users engaged.", bAr: "استخدم أشرطة التقدّم والشارات والمكافآت لإبقاء المستخدمين متفاعلين." },
                   ].map((s, i) => (
                     <div key={i} className="bg-accent-soft rounded-3xl p-6 sm:p-7 h-full">
                       <div className="mb-4"><img src={s.icon} alt="" className="w-8 h-8" /></div>
@@ -946,12 +948,12 @@ function Grade7PageInner() {
                 <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.3] mb-5">
                   <span className="block">{lang === "ar" ? "المشروع الختامي." : "The Final Project."}</span>
                 </h2>
-                <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">{lang === "ar" ? "استعراض مهارات UI/UX المتقدّمة عبر نموذج ويب تفاعلي كامل." : "Showcasing advanced UI/UX skills with a complete interactive web prototype."}</p>
+                <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">{lang === "ar" ? "تقييم موقع حقيقي بمبادئ قابلية الاستخدام وإعادة تصميمه كنموذج تفاعلي." : "Evaluate a real website with usability heuristics and redesign it as an interactive prototype."}</p>
               </div>
               <div className="space-y-12 sm:space-y-16">
                 {[
-                  { id: "m2p1", title: "Web App UI Prototype", titleAr: "نموذج واجهة تطبيق ويب", intro: "Students engineer a fully interactive, responsive Web App UI in Figma. They will apply the 5-stage UX process, integrate smart components, and build smooth micro-interactions to create a professional user experience.", introAr: "يبني الطلاب نموذج واجهة تطبيق ويب تفاعليًا ومتجاوبًا بالكامل في Figma، مطبّقين عملية UX ذات الخمس مراحل ومدمجين المكوّنات الذكية والتفاعلات الدقيقة لتجربة مستخدم احترافية.", image: webAppUiGif, alt: "Web App UI prototype" },
-                  { id: "m2p2", title: "Pitch & Present", titleAr: "التقديم والعرض", intro: "Students document their design journey, explaining their UX decisions, emotional design triggers, and responsive layout strategies to a live audience.", introAr: "يوثّق الطلاب رحلة التصميم ويشرحون قرارات UX ومحفّزات التصميم العاطفي واستراتيجيات التخطيط المتجاوب أمام جمهور مباشر.", image: g7m2Pitch, alt: "Student presenting a web app design" },
+                  { id: "m2p1", title: "Talabat Website Redesign", titleAr: "إعادة تصميم موقع طلبات", intro: "Students evaluate the Talabat website using Nielsen's 10 usability heuristics, find its usability problems, and redesign it in Figma as an interactive prototype with hover states, microinteractions and animation.", introAr: "يقيّم الطلاب موقع طلبات باستخدام مبادئ نيلسن العشرة لقابلية الاستخدام، ويكتشفون مشكلاته، ثم يعيدون تصميمه في {{Figma}} كنموذج تفاعلي يتضمن حالات التمرير والتفاعلات الدقيقة والحركة.", image: webAppUiGif, alt: "Talabat website redesign prototype" },
+                  { id: "m2p2", title: "Pitch & Present", titleAr: "التقديم والعرض", intro: "Students present their redesign with Canva, explaining the problems they found, the heuristics behind each fix, and how the new design improves the experience.", introAr: "يعرض الطلاب إعادة التصميم باستخدام {{Canva}}، ويشرحون المشكلات التي اكتشفوها والمبادئ التي استندوا إليها في كل حل، وكيف يحسّن التصميم الجديد التجربة.", image: g7m2Pitch, alt: "Student presenting a web app design" },
                 ].map((p, idx) => {
                   const imageFirst = idx % 2 === 1;
                   const TextBlock = (

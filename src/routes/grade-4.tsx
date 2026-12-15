@@ -62,13 +62,13 @@ export const Route = createFileRoute("/grade-4")({
       {
         name: "description",
         content:
-          "Grade 4 AI Explorer journey: explore AI with PictoBlox using computer vision, OCR, and speech recognition.",
+          "Grade 4 AI Explorer journey: explore AI with PictoBlox using speech recognition, computer vision and machine learning, then create with generative AI.",
       },
       { property: "og:title", content: "Grade 4 — AI Explorer" },
       {
         property: "og:description",
         content:
-          "Demystify AI with PictoBlox — build interactive projects with computer vision and speech recognition.",
+          "From the Chickee Scream voice game to the Frosty Splash AI app.",
       },
     ],
   }),
@@ -77,106 +77,106 @@ export const Route = createFileRoute("/grade-4")({
 
 const TECH_SKILLS = [
   {
-    id: "ai",
+    id: "applied-ai",
     icon: <img src={iconG5Syntax} alt="" className="w-8 h-8" />,
-    title: "Applied Artificial Intelligence",
-    titleAr: "الذكاء الاصطناعي التطبيقي",
-    body: "Use AI extensions to build projects that see, read, and listen in the real world.",
-    bodyAr: "استخدم إضافات الذكاء الاصطناعي لبناء مشاريع ترى وتقرأ وتستمع في العالم الحقيقي.",
+    title: "Speech & Voice AI",
+    titleAr: "الذكاء الاصطناعي الصوتي",
+    body: "Use speech recognition, text-to-speech and loudness detection to build projects that listen and talk.",
+    bodyAr: "استخدم التعرّف على الكلام وتحويل النص إلى كلام واكتشاف شدة الصوت لبناء مشاريع تستمع وتتحدث.",
   },
   {
-    id: "logic",
+    id: "core-logic",
     icon: <img src={iconG5Game} alt="" className="w-8 h-8" />,
     title: "Core Programming Logic",
     titleAr: "منطق البرمجة الأساسي",
-    body: "Master algorithms, loops, conditionals, and variables to power interactive programs.",
-    bodyAr: "أتقن الخوارزميات والحلقات والشروط والمتغيّرات لتشغيل برامج تفاعلية.",
+    body: "Use variables, coordinates, conditionals, loops, lists and logical operators to power AI projects.",
+    bodyAr: "استخدم المتغيّرات والإحداثيات والشروط والحلقات والقوائم والمعاملات المنطقية لتشغيل مشاريع الذكاء الاصطناعي.",
   },
   {
-    id: "vision",
+    id: "vision-ocr",
     icon: <img src={iconG5Logic} alt="" className="w-8 h-8" />,
-    title: "Computer Vision & OCR",
-    titleAr: "الرؤية الحاسوبية والتعرّف الضوئي",
-    body: "Train the camera to detect objects and read text using computer vision and OCR.",
-    bodyAr: "درّب الكاميرا للكشف عن الأشياء وقراءة النصوص باستخدام الرؤية الحاسوبية والتعرّف الضوئي.",
+    title: "Computer Vision",
+    titleAr: "الرؤية الحاسوبية",
+    body: "Detect objects, faces and hands, and read handwritten text through the camera.",
+    bodyAr: "اكتشف الأشياء والوجوه والأيدي، واقرأ النصوص المكتوبة بخط اليد عبر الكاميرا.",
   },
   {
     id: "speech",
     icon: <img src={iconG5Debug} alt="" className="w-8 h-8" />,
-    title: "Speech Recognition",
-    titleAr: "التعرّف على الكلام",
-    body: "Give programs the power to listen and respond to spoken commands.",
-    bodyAr: "امنح البرامج القدرة على الاستماع والاستجابة للأوامر المنطوقة.",
+    title: "Machine Learning",
+    titleAr: "تعلّم الآلة",
+    body: "Train models with data in Teachable Machine and PictoBlox, then test how they make predictions.",
+    bodyAr: "درّب النماذج بالبيانات في {{Teachable Machine}} و{{PictoBlox}}، ثم اختبر كيف تتنبأ.",
   },
 ];
 
 const SOFT_SKILLS_LIST = [
   {
-    id: "problem",
+    id: "algorithmic",
     icon: <img src={iconG5Creative} alt="" className="w-8 h-8" />,
     title: "Algorithmic Problem Solving",
-    titleAr: "حلّ المشكلات الخوارزمي",
+    titleAr: "حلّ المشكلات خوارزميًا",
     body: "Break challenges into clear, ordered steps that a computer can carry out.",
-    bodyAr: "قسّم التحدّيات إلى خطوات واضحة ومرتّبة يستطيع الحاسوب تنفيذها.",
+    bodyAr: "قسّم التحديات إلى خطوات واضحة ومرتبة يستطيع الحاسوب تنفيذها.",
   },
   {
     id: "hci",
     icon: <img src={iconG5Resilience} alt="" className="w-8 h-8" />,
-    title: "Human-Computer Interaction",
-    titleAr: "التفاعل بين الإنسان والحاسوب",
-    body: "Design projects that connect naturally with people through voice, sight, and motion.",
-    bodyAr: "صمّم مشاريع تتواصل بشكل طبيعي مع الناس عبر الصوت والرؤية والحركة.",
+    title: "Responsible AI Use",
+    titleAr: "الاستخدام المسؤول للذكاء الاصطناعي",
+    body: "Treat AI as a helpful tool, not a replacement for thinking, and follow safety tips when using it.",
+    bodyAr: "تعامل مع الذكاء الاصطناعي كأداة مساعدة لا بديلًا عن التفكير، واتبع نصائح الأمان عند استخدامه.",
   },
   {
     id: "adapt",
     icon: <img src={iconG5Portfolio} alt="" className="w-8 h-8" />,
     title: "Adaptability & Debugging",
     titleAr: "المرونة وتصحيح الأخطاء",
-    body: "Stay resilient when programs misbehave and learn to fix issues with patience and logic.",
-    bodyAr: "ابقَ مرناً عند تعطّل البرامج وتعلّم إصلاح المشكلات بصبر ومنطق.",
+    body: "Follow a simple debugging process to find and fix bugs with patience and logic.",
+    bodyAr: "اتبع خطوات بسيطة لتصحيح الأخطاء واكتشافها وإصلاحها بصبر ومنطق.",
   },
   {
-    id: "presentation",
+    id: "present",
     icon: <img src={iconG5Pitch} alt="" className="w-8 h-8" />,
     title: "Digital Presentation",
     titleAr: "العرض الرقمي",
-    body: "Design slides and confidently share your AI projects with an audience.",
-    bodyAr: "صمّم الشرائح وشارك مشاريع الذكاء الاصطناعي بثقة أمام الجمهور.",
+    body: "Present your projects with Canva and organize your work on Padlet.",
+    bodyAr: "اعرض مشاريعك باستخدام {{Canva}} ونظّم أعمالك على {{Padlet}}.",
   },
 ];
 
 const MODULES = [
   {
     id: "g4m1",
-    badge: "Module 01 · Machine Learning & Data Foundations",
-    badgeAr: "الوحدة 01 · تعلّم الآلة وأساسيات البيانات",
-    title: "Machine Learning & Data Foundations",
-    titleAr: "تعلّم الآلة وأساسيات البيانات",
-    body: "Discover how AI behaves like us. Learn the Machine Learning process by training on different data types (Images, Text, Audio) and build your first Image Classifier and Hand-Pose projects.",
-    bodyAr: "اكتشف كيف يتصرّف الذكاء الاصطناعي مثلنا. تعلّم عملية {{Machine Learning}} من خلال التدريب على أنواع بيانات مختلفة (صور، نصوص، صوت) وابنِ أوّل مشاريعك في تصنيف الصور وتتبّع وضعية اليد.",
-    skill: "Machine Learning",
+    badge: "Module 01 · AI That Listens & Sees",
+    badgeAr: "الوحدة 01 · ذكاء اصطناعي يستمع ويرى",
+    title: "AI That Listens & Sees",
+    titleAr: "ذكاء اصطناعي يستمع ويرى",
+    body: "Meet AI through speech recognition and text-to-speech, discover how machines learn from data, and build your first object-detection project using loops.",
+    bodyAr: "تعرّف على الذكاء الاصطناعي من خلال التعرّف على الكلام وتحويل النص إلى كلام، واكتشف كيف تتعلم الآلات من البيانات، وابنِ أول مشروع لاكتشاف الأشياء باستخدام الحلقات.",
+    skill: "AI Foundations",
     lessons: [],
   },
   {
     id: "g4m2",
-    badge: "Module 02 · The AI Senses (Sight & Sound)",
-    badgeAr: "الوحدة 02 · حواس الذكاء الاصطناعي (البصر والصوت)",
-    title: "The AI Senses (Sight & Sound)",
-    titleAr: "حواس الذكاء الاصطناعي (البصر والصوت)",
-    body: "Give your code senses! Explore Object Detection to build voice assistants and interactive games that use randomness and computer vision to react to the world.",
-    bodyAr: "امنح شيفرتك حواسّاً! استكشف اكتشاف الأشياء والتعرّف على الكلام لبناء مساعدات صوتية وألعاب تفاعلية تستخدم العشوائية والرؤية الحاسوبية للتفاعل مع العالم.",
-    skill: "Computer Vision & Speech",
+    badge: "Module 02 · Computer Vision & Machine Learning",
+    badgeAr: "الوحدة 02 · الرؤية الحاسوبية وتعلّم الآلة",
+    title: "Computer Vision & Machine Learning",
+    titleAr: "الرؤية الحاسوبية وتعلّم الآلة",
+    body: "Detect faces and build a face filter, read handwritten text, track hands, and train your own image classifier for a smart recycling game.",
+    bodyAr: "اكتشف الوجوه وصمّم فلترًا للوجه، واقرأ النصوص المكتوبة بخط اليد، وتتبّع حركة اليد، ودرّب مصنّف الصور الخاص بك للعبة إعادة تدوير ذكية.",
+    skill: "Computer Vision",
     lessons: [],
   },
   {
     id: "g4m3",
-    badge: "Module 03 · Advanced Vision & Conversational AI",
-    badgeAr: "الوحدة 03 · الرؤية المتقدّمة والذكاء الاصطناعي الحواري",
-    title: "Advanced Vision & Conversational AI",
-    titleAr: "الرؤية المتقدّمة والذكاء الاصطناعي الحواري",
-    body: "Master the future of tech. Explore Face Recognition and OCR (Text Recognition) before diving into Prompt Engineering to understand and build logic for real Chatbots like ChatGPT.",
-    bodyAr: "أتقن مستقبل التقنية. استكشف التعرّف على الوجوه والتعرّف الضوئي على النصوص ({{OCR}}) قبل الغوص في هندسة الأوامر ({{Prompt Engineering}}) لفهم وبناء منطق محادثات حقيقية مثل {{ChatGPT}}.",
-    skill: "Conversational AI",
+    badge: "Module 03 · Responsible AI & The Final Game",
+    badgeAr: "الوحدة 03 · الذكاء الاصطناعي المسؤول واللعبة النهائية",
+    title: "Responsible AI & The Final Game",
+    titleAr: "الذكاء الاصطناعي المسؤول واللعبة النهائية",
+    body: "Learn to use AI wisely, build the Chickee Scream game with voice and loudness controls, debug it like a programmer, and present it on stage.",
+    bodyAr: "تعلّم استخدام الذكاء الاصطناعي بحكمة، وابنِ لعبة صرخة الكتكوت بالتحكم الصوتي وشدة الصوت، وصحّح أخطاءها كالمبرمجين، ثم اعرضها على المسرح.",
+    skill: "Project Ownership",
     lessons: [],
   },
 ];
@@ -255,7 +255,7 @@ function Grade4PageInner() {
           <div className="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-16 items-center">
             <div className="text-center lg:text-start pt-3 lg:pt-0">
               
-              <span className="inline-flex items-center module-chip rounded-full px-4 py-1 text-sm font-medium w-fit mb-4">Module 1 : Hello AI</span>
+              <span className="inline-flex items-center module-chip rounded-full px-4 py-1 text-sm font-medium w-fit mb-4">{lang === "ar" ? "الوحدة 1 : مرحباً بالذكاء الاصطناعي" : "Module 1 : Hello AI"}</span>
               <h1 className="text-[33px] sm:text-[45px] md:text-[57px] lg:text-[69px] font-semibold leading-[1.3] tracking-tight mb-6">
                 <EditableText id="g4-hero-title-1" as="span" defaultValue={"Explore AI"} valueAr={"استكشف الذكاء الاصطناعي"} className="block text-foreground text-[28px] sm:text-5xl lg:text-6xl whitespace-nowrap" />
                 <EditableText id="g4-hero-title-2" as="span" defaultValue="with PictoBlox" valueAr="مع {{PictoBlox}}" className="block text-primary text-[22px] sm:text-[45px] my-[4px] sm:my-[15px]" />
@@ -263,8 +263,8 @@ function Grade4PageInner() {
               <EditableText
                 id="g4-hero-body"
                 as="p"
-                defaultValue="Demystify the future! Students bridge the gap between core programming concepts and Artificial Intelligence. They will build smart, interactive projects that can see, read, and listen using computer vision and speech recognition."
-                valueAr="افكّ شيفرة المستقبل! يجسر الطلاب الفجوة بين مفاهيم البرمجة الأساسية والذكاء الاصطناعي، ويبنون مشاريع ذكية تفاعلية تستطيع الرؤية والقراءة والاستماع باستخدام الرؤية الحاسوبية والتعرّف على الكلام."
+                defaultValue="Students discover how AI learns from data and how it is used in everyday technology. They explore speech recognition, text-to-speech, computer vision, and object, face and hand detection, and train machine-learning models in PictoBlox while building programming, debugging and responsible AI skills."
+                valueAr="يكتشف الطلاب كيف يتعلم الذكاء الاصطناعي من البيانات وكيف يُستخدم في التقنيات اليومية. يستكشفون التعرّف على الكلام وتحويل النص إلى كلام والرؤية الحاسوبية واكتشاف الأشياء والوجوه والأيدي، ويدرّبون نماذج تعلّم الآلة في {{PictoBlox}}، مع تنمية مهارات البرمجة وتصحيح الأخطاء والاستخدام المسؤول للذكاء الاصطناعي."
                 className="text-base sm:text-lg text-slate-600 dark:text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8 sm:mb-10"
               />
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-5">
@@ -299,7 +299,7 @@ function Grade4PageInner() {
                 <EditableImage
                   id="g4-hero-image"
                   defaultSrc={heroImg}
-                  alt="Grade 2 Code & Craft hero"
+                  alt="Grade 4 Hello AI hero"
                   width={1280}
                   height={960}
                   className="w-full h-auto object-contain rounded-2xl drop-shadow-2xl"
@@ -347,34 +347,34 @@ function Grade4PageInner() {
                 {
                   icon: iconCodeXml,
                   id: "g4-outcome-1",
-                  title: "Understand Core Logic",
-                  titleAr: "افهم المنطق الأساسي",
-                  body: "Master foundational programming concepts including algorithms, loops, conditionals, and variables.",
-                  bodyAr: "أتقن مفاهيم البرمجة الأساسية بما فيها الخوارزميات والحلقات والشروط والمتغيّرات.",
+                  title: "Discover How AI Learns",
+                  titleAr: "اكتشف كيف يتعلم الذكاء الاصطناعي",
+                  body: "Understand algorithms, data and machine learning, and how AI is used in everyday technology.",
+                  bodyAr: "افهم الخوارزميات والبيانات وتعلّم الآلة، وكيف يُستخدم الذكاء الاصطناعي في التقنيات اليومية.",
                 },
                 {
                   icon: iconBrick,
                   id: "g4-outcome-2",
-                  title: "Explore AI Branches",
-                  titleAr: "استكشف فروع الذكاء الاصطناعي",
-                  body: "Demystify key fields of Artificial Intelligence, including computer vision, OCR, and speech recognition.",
-                  bodyAr: "افكّ غموض المجالات الرئيسية للذكاء الاصطناعي، بما فيها الرؤية الحاسوبية والتعرّف الضوئي والتعرّف على الكلام.",
+                  title: "Build AI That Sees",
+                  titleAr: "ابنِ ذكاءً اصطناعيًا يرى",
+                  body: "Program projects that detect objects, faces and hands and read text through the camera.",
+                  bodyAr: "برمج مشاريع تكتشف الأشياء والوجوه والأيدي وتقرأ النصوص عبر الكاميرا.",
                 },
                 {
                   icon: iconDatabase,
                   id: "g4-outcome-3",
-                  title: "Build Smart Projects",
-                  titleAr: "ابنِ مشاريع ذكية",
-                  body: "Create interactive, AI-based applications using the PictoBlox environment.",
-                  bodyAr: "أنشئ تطبيقات تفاعلية مبنيّة على الذكاء الاصطناعي باستخدام بيئة {{PictoBlox}}.",
+                  title: "Build AI That Listens",
+                  titleAr: "ابنِ ذكاءً اصطناعيًا يستمع",
+                  body: "Use speech recognition and text-to-speech to create voice-controlled projects.",
+                  bodyAr: "استخدم التعرّف على الكلام وتحويل النص إلى كلام لإنشاء مشاريع يتحكم بها الصوت.",
                 },
                 {
                   icon: iconController,
                   id: "g4-outcome-4",
-                  title: "Design with Data",
-                  titleAr: "صمّم بالبيانات",
-                  body: "Utilize different data types, arithmetic operators, and coordinate systems to build functional tools.",
-                  bodyAr: "استخدم أنواع البيانات المختلفة والعوامل الحسابية وأنظمة الإحداثيات لبناء أدوات وظيفية.",
+                  title: "Use AI Wisely",
+                  titleAr: "استخدم الذكاء الاصطناعي بحكمة",
+                  body: "Learn AI's limits and safety tips, and debug your projects like a programmer.",
+                  bodyAr: "تعرّف على حدود الذكاء الاصطناعي ونصائح الأمان، وصحّح أخطاء مشاريعك كالمبرمجين.",
                 },
               ].map(({ icon, id, title, titleAr, body, bodyAr }) => (
                 <div
@@ -435,8 +435,8 @@ function Grade4PageInner() {
                   tint: "bg-primary-soft",
                   title: "PictoBlox",
                   titleAr: "{{PictoBlox}}",
-                  body: "An advanced block-coding platform packed with real-world AI extensions, allowing students to easily program computer vision, speech recognition, and machine learning models.",
-                  bodyAr: "منصّة برمجة بالكتل متقدّمة مليئة بإضافات الذكاء الاصطناعي الواقعية، تتيح للطلاب برمجة الرؤية الحاسوبية والتعرّف على الكلام ونماذج التعلّم الآلي بسهولة.",
+                  body: "A block-coding platform packed with AI extensions, where students program speech recognition, text-to-speech, object, face and hand detection, text recognition and their own machine-learning models.",
+                  bodyAr: "منصة برمجة بالكتل مليئة بإضافات الذكاء الاصطناعي، يبرمج فيها الطلاب التعرّف على الكلام وتحويل النص إلى كلام واكتشاف الأشياء والوجوه والأيدي والتعرّف على النصوص ونماذج تعلّم الآلة الخاصة بهم.",
                 },
                 {
                   id: "canva",
@@ -445,8 +445,8 @@ function Grade4PageInner() {
                   tint: "bg-[#FCF9E5]",
                   title: "Canva",
                   titleAr: "{{Canva}}",
-                  body: "A creative design tool used to introduce students to visual communication, digital art, and professional presentation building.",
-                  bodyAr: "أداة تصميم إبداعية تُستخدم لتعريف الطلاب بالتواصل البصري والفنّ الرقمي وبناء العروض التقديمية الاحترافية.",
+                  body: "A creative design tool students use, together with Padlet, to present their coding projects and showcase what they created during the semester.",
+                  bodyAr: "أداة تصميم إبداعية يستخدمها الطلاب، مع {{Padlet}}، لعرض مشاريعهم البرمجية وما أنجزوه خلال الفصل الدراسي.",
                 },
               ].map((t) => (
                 <div
@@ -505,28 +505,28 @@ function Grade4PageInner() {
                   tint: "bg-primary-soft",
                   title: "Machine Learning & Image Classifier",
                   titleAr: "تعلّم الآلة وتصنيف الصور",
-                  body: "A powerful module where students learn the full AI cycle. They collect data, train their own custom models, and test them to create apps that can recognize specific images and objects.",
-                  bodyAr: "وحدة قويّة يتعلّم فيها الطلاب دورة الذكاء الاصطناعي الكاملة. يجمعون البيانات ويدرّبون نماذجهم المخصّصة ويختبرونها لإنشاء تطبيقات تستطيع التعرّف على صور وأشياء محدّدة.",
+                  body: "Students collect data, train their own models with Teachable Machine and PictoBlox, and test them, from a mood detector to a smart waste-sorting game.",
+                  bodyAr: "يجمع الطلاب البيانات، ويدرّبون نماذجهم الخاصة باستخدام {{Teachable Machine}} و{{PictoBlox}}، ويختبرونها، بدءًا من كاشف المزاج وحتى لعبة فرز النفايات الذكية.",
                 },
                 {
                   id: "vision-ocr",
                   image: aiVisionImg,
-                  alt: "Computer Vision & OCR illustration",
+                  alt: "Computer Vision & Text Recognition illustration",
                   tint: "bg-[#F0F4FF]",
-                  title: "Computer Vision & OCR (Text Recognition)",
-                  titleAr: "الرؤية الحاسوبية والتعرّف الضوئي على النصوص",
-                  body: "This extension gives the computer 'eyes'. Students program projects that can detect real-world objects in the camera feed and use Optical Character Recognition to read printed and handwritten text.",
-                  bodyAr: "تمنح هذه الإضافة الحاسوب 'عيوناً'. يبرمج الطلاب مشاريع تستطيع اكتشاف الأشياء في تغذية الكاميرا واستخدام التعرّف الضوئي على الحروف لقراءة النصوص المطبوعة والمكتوبة بخط اليد.",
+                  title: "Computer Vision & Text Recognition",
+                  titleAr: "الرؤية الحاسوبية والتعرّف على النصوص",
+                  body: "Object, face and hand detection plus text recognition let projects see the camera feed, follow a face with a filter, track hands and read handwritten words.",
+                  bodyAr: "يتيح اكتشاف الأشياء والوجوه والأيدي والتعرّف على النصوص للمشاريع أن ترى صورة الكاميرا، وتتبع الوجه بفلتر، وتتتبّع حركة اليد، وتقرأ الكلمات المكتوبة بخط اليد.",
                 },
                 {
                   id: "speech-nlp",
                   image: aiSpeechImg,
-                  alt: "Speech Recognition & NLP illustration",
+                  alt: "Speech Recognition & Text-to-Speech illustration",
                   tint: "bg-[#FFF4F0]",
-                  title: "Speech Recognition & NLP",
-                  titleAr: "التعرّف على الكلام ومعالجة اللغات الطبيعية",
-                  body: "Turning voice into action! Students use these tools to build voice-controlled assistants and chatbots that can listen to human speech, understand intent, and respond in real-time.",
-                  bodyAr: "تحويل الصوت إلى فعل! يستخدم الطلاب هذه الأدوات لبناء مساعدات صوتية وروبوتات محادثة تستطيع الاستماع إلى الكلام البشري وفهم القصد والاستجابة في الوقت الفعلي.",
+                  title: "Speech Recognition & Text-to-Speech",
+                  titleAr: "التعرّف على الكلام وتحويل النص إلى كلام",
+                  body: "Voice commands, AI voices and loudness detection let students build projects that listen, talk and react to sound, like the Chickee Scream game.",
+                  bodyAr: "تتيح الأوامر الصوتية والأصوات المولّدة واكتشاف شدة الصوت للطلاب بناء مشاريع تستمع وتتحدث وتتفاعل مع الأصوات، مثل لعبة صرخة الكتكوت.",
                 },
               ].map((t) => (
                 <div
@@ -577,8 +577,8 @@ function Grade4PageInner() {
               <EditableText
                 id="g4-path-body"
                 as="p"
-                defaultValue="From your first algorithm to interactive AI applications that see and listen."
-                valueAr="من أوّل خوارزمية إلى تطبيقات ذكاء اصطناعي تفاعلية ترى وتستمع."
+                defaultValue="From your first voice command to an AI game you control with sound."
+                valueAr="من أول أمر صوتي إلى لعبة ذكاء اصطناعي تتحكم بها بصوتك."
                 className="text-lg text-muted-foreground max-w-2xl mx-auto"
               />
             </div>
@@ -684,8 +684,8 @@ function Grade4PageInner() {
               <EditableText
                 id="g4-capstone-body"
                 as="p"
-                defaultValue="By the end of this course, every student combines code and AI to build and proudly present a fully interactive, voice-controlled game."
-                valueAr="بنهاية الكورس، يدمج كلّ طالب البرمجة والذكاء الاصطناعي لبناء وعرض لعبة تفاعلية بالكامل يتحكّم بها الصوت بفخر."
+                defaultValue="By the end of this module, every student combines code and AI to build, debug and present the Chickee Scream game, controlled by their voice."
+                valueAr="بنهاية هذه الوحدة، يدمج كل طالب البرمجة والذكاء الاصطناعي لبناء لعبة صرخة الكتكوت وتصحيح أخطائها وعرضها، ويتحكم فيها بصوته."
                 className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed"
               />
             </div>
@@ -696,17 +696,17 @@ function Grade4PageInner() {
                   id: "p1",
                   title: "Chickee Scream Game",
                   titleAr: "لعبة صرخة الكتكوت",
-                  intro: "Bring it all together! Combine programming logic with AI skills to build a highly interactive game controlled entirely by sound, using loudness sensors and speech recognition.",
-                  introAr: "اجمع كلّ شيء معاً! ادمج منطق البرمجة مع مهارات الذكاء الاصطناعي لبناء لعبة تفاعلية للغاية يتحكّم بها الصوت بالكامل باستخدام مستشعرات الصوت والتعرّف على الكلام.",
+                  intro: "Students build the Chickee Scream game step by step: the game world, ground platforms, hazards and sensors, then voice and microphone controls for movement, jumping, special abilities, winning and losing.",
+                  introAr: "يبني الطلاب لعبة صرخة الكتكوت خطوة بخطوة: عالم اللعبة والأرضيات والعوائق والمستشعرات، ثم التحكم بالصوت والميكروفون في الحركة والقفز والقدرات الخاصة وشروط الفوز والخسارة.",
                   bullets: [
-                    "Loudness Sensors: Detect sound volume to drive game mechanics.",
-                    "Speech Recognition: Use voice commands to control gameplay.",
-                    "Interactive Logic: Combine AI inputs with code to create reactive games.",
+                    "Speech Recognition: Use voice commands to control the chick.",
+                    "Loudness Detection: Turn microphone volume into movement and jumps.",
+                    "Game Logic: Use Touching Color blocks, sensors and hazards to decide who wins or loses.",
                   ],
                   bulletsAr: [
-                    "مستشعرات الصوت: اكتشف مستوى الصوت لتشغيل ميكانيكا اللعبة.",
-                    "التعرّف على الكلام: استخدم الأوامر الصوتية للتحكّم باللعب.",
-                    "منطق تفاعلي: ادمج مدخلات الذكاء الاصطناعي مع الشيفرة لإنشاء ألعاب تفاعلية.",
+                    "التعرّف على الكلام: استخدم الأوامر الصوتية للتحكم في الكتكوت.",
+                    "اكتشاف شدة الصوت: حوّل مستوى صوت الميكروفون إلى حركة وقفز.",
+                    "منطق اللعبة: استخدم لبنات {{Touching Color}} والمستشعرات والعوائق لتحديد الفوز أو الخسارة.",
                   ],
                   image: fitmeAppImg,
                   exportImage: fitmeAppStaticImg,
@@ -714,17 +714,17 @@ function Grade4PageInner() {
                 },
                 {
                   id: "p2",
-                  title: "Pitch & Present",
-                  titleAr: "العرض والتقديم",
-                  intro: "Step into the spotlight. Students use Canva to design visual slides and proudly present their voice-controlled game to their parents and peers.",
-                  introAr: "اخطُ نحو الأضواء. يستخدم الطلاب {{Canva}} لتصميم شرائح بصرية ويقدّمون بفخر لعبتهم التي يتحكّم بها الصوت أمام الأهل والأقران.",
+                  title: "Coding Stars on Stage!",
+                  titleAr: "نجوم البرمجة على المسرح!",
+                  intro: "Students debug and export their projects, present them creatively with Canva, and organize their semester's work on Padlet.",
+                  introAr: "يصحّح الطلاب أخطاء مشاريعهم ويصدّرونها، ثم يعرضونها بطريقة إبداعية باستخدام {{Canva}}، وينظّمون أعمال الفصل الدراسي على {{Padlet}}.",
                   bullets: [
-                    "Visual Slides: Design Canva slides that showcase your AI project.",
-                    "Coding Reflection: Highlight favorite AI moments and breakthroughs.",
+                    "Canva Slides: Show your AI game and explain how it works.",
+                    "Padlet Portfolio: Organize and share everything you created this semester.",
                   ],
                   bulletsAr: [
-                    "شرائح بصرية: صمّم شرائح {{Canva}} تعرض مشروع الذكاء الاصطناعي.",
-                    "تأمّل برمجي: أبرز لحظات الذكاء الاصطناعي المفضّلة ولحظات الاختراق.",
+                    "شرائح {{Canva}}: اعرض لعبتك واشرح كيف تعمل.",
+                    "ملف {{Padlet}}: نظّم كل ما أنجزته هذا الفصل وشاركه.",
                   ],
                   image: pitchStageImg,
                   exportImage: undefined as string | undefined,
@@ -989,73 +989,73 @@ function Grade4PageInner() {
 function Module2Section() {
   const { lang } = useLang();
   const isAr = lang === "ar";
-  const tag = "Module 2 : Smart Talk";
-  const tagAr = "الوحدة 2 : الحديث الذكي";
+  const tag = "Module 2 : Create Using Gen AI";
+  const tagAr = "الوحدة 2 : الإبداع بالذكاء الاصطناعي التوليدي";
   const t = (en: string, ar: string) => (isAr ? ar : en);
 
   const tools = [
     {
       id: "pictoblox-ai",
-      title: "PictoBlox AI",
-      titleAr: "PictoBlox AI",
-      body: "Using advanced block-based extensions to train machine learning models, synchronize animations, and build intelligent conversational interfaces.",
-      bodyAr: "استخدام إضافات المكعّبات المتقدّمة لتدريب نماذج التعلّم الآلي، ومزامنة الحركات، وبناء واجهات محادثة ذكية.",
+      title: "PictoBlox + ChatGPT",
+      titleAr: "{{PictoBlox}} + {{ChatGPT}}",
+      body: "Block coding with the ChatGPT and NLP extensions, used to build an AI assistant with personalities, custom My Blocks, a text-classifier quiz and a sentiment analyzer.",
+      bodyAr: "برمجة بالكتل مع إضافتَي {{ChatGPT}} ومعالجة اللغة الطبيعية، لبناء مساعد ذكي بشخصيات مختلفة ولبنات مخصصة ({{My Blocks}}) واختبار يصنّف الإجابات ومحلّل للمشاعر.",
       tint: "bg-primary-soft",
       icon: logoPictoblox,
       isImage: true,
     },
     {
       id: "nlp-chatgpt",
-      title: "NLP & ChatGPT",
-      titleAr: "NLP و ChatGPT",
-      body: "Discovering how computers understand human language. Students integrate real Large Language Models to allow their chatbots to answer questions dynamically.",
-      bodyAr: "اكتشاف كيف يفهم الحاسوب لغة البشر. يدمج الطلاب نماذج لغوية كبيرة حقيقية ليُجيب روبوت المحادثة عن الأسئلة ديناميكيًا.",
+      title: "ChatGPT & Prompting",
+      titleAr: "{{ChatGPT}} وكتابة الأوامر",
+      body: "Students practise prompt engineering: giving context, defining the output and refining prompts, then use AI to generate images, app designs and games and check them for mistakes.",
+      bodyAr: "يتدرّب الطلاب على هندسة الأوامر: تقديم السياق وتحديد المخرجات المطلوبة وتحسين الأوامر، ثم يستخدمون الذكاء الاصطناعي لتوليد الصور وتصاميم التطبيقات والألعاب ومراجعتها لاكتشاف الأخطاء.",
       tint: "bg-[#F0F4FF]",
       icon: chatgptLogo,
       isImage: true,
     },
     {
       id: "vision-audio",
-      title: "Computer Vision & Audio",
-      titleAr: "الرؤية الحاسوبية والصوت",
-      body: "Utilizing the device camera for human body detection and programming Text-to-Speech and real-time translation features.",
-      bodyAr: "استخدام كاميرا الجهاز لاكتشاف حركة الجسم البشري وبرمجة ميزات تحويل النص إلى كلام والترجمة الفورية.",
+      title: "Canva AI & CapCut",
+      titleAr: "{{Canva AI}} و{{CapCut}}",
+      body: "Creative AI tools for the Frosty Splash brand: a logo and social post, a promotional video, an AI voice-over and an AI-careers presentation.",
+      bodyAr: "أدوات إبداعية بالذكاء الاصطناعي لعلامة {{Frosty Splash}}: شعار ومنشور للتواصل الاجتماعي، وفيديو ترويجي، وتعليق صوتي بالذكاء الاصطناعي، وعرض تقديمي عن وظائف الذكاء الاصطناعي.",
       tint: "bg-[#FFF4F0]",
-      icon: g1CameraImg,
+      icon: logoCanva,
       isImage: true,
     },
   ];
 
   const outcomes = [
-    { id: "o1", icon: iconCodeXml, title: "Master Advanced Logic", titleAr: "إتقان المنطق المتقدّم", body: "Organize data using Lists and streamline code by creating and calling custom Functions with parameters.", bodyAr: "تنظيم البيانات بالقوائم واختصار الشيفرة عبر بناء واستدعاء دوال مخصّصة بمعاملات." },
-    { id: "o2", icon: iconBrick, title: "Understand Machine Learning", titleAr: "فهم التعلّم الآلي", body: "Train, test, and implement AI models, exploring the real-world applications of Natural Language Processing.", bodyAr: "تدريب واختبار وتطبيق نماذج الذكاء الاصطناعي واستكشاف تطبيقات معالجة اللغة الطبيعية في الواقع." },
-    { id: "o3", icon: iconDatabase, title: "Build Interactive AI", titleAr: "بناء ذكاء تفاعلي", body: "Program the computer to detect body movements, translate languages, and speak using Text-to-Speech tools.", bodyAr: "برمجة الحاسوب لاكتشاف حركات الجسم وترجمة اللغات والتحدّث عبر أدوات تحويل النص إلى كلام." },
-    { id: "o4", icon: iconController, title: "Engineer a Smart Chatbot", titleAr: "هندسة روبوت محادثة ذكي", body: "Combine APIs, animation, and logic to build a functional ChatGPT-powered virtual assistant.", bodyAr: "دمج واجهات البرمجة والحركة والمنطق لبناء مساعد افتراضي كامل يعمل بـ ChatGPT." },
+    { id: "o1", icon: iconCodeXml, title: "Understand Generative AI", titleAr: "افهم الذكاء الاصطناعي التوليدي", body: "Explain how Gen AI differs from traditional AI and how chatbots and image, video and voice generators learn from data.", bodyAr: "اشرح كيف يختلف الذكاء الاصطناعي التوليدي عن التقليدي، وكيف تتعلم روبوتات المحادثة ومولّدات الصور والفيديو والأصوات من البيانات." },
+    { id: "o2", icon: iconBrick, title: "Prompt Like a Pro", titleAr: "اكتب الأوامر كالمحترفين", body: "Write clear, specific prompts with context and a defined output, then refine them for better results.", bodyAr: "اكتب أوامر واضحة ومحددة تتضمن السياق والمخرجات المطلوبة، ثم حسّنها للحصول على نتائج أفضل." },
+    { id: "o3", icon: iconDatabase, title: "Understand Language & Emotions", titleAr: "افهم اللغة والمشاعر", body: "Use NLP and sentiment analysis in PictoBlox to build a smart quiz and a restaurant review analyzer.", bodyAr: "استخدم معالجة اللغة الطبيعية وتحليل المشاعر في {{PictoBlox}} لبناء اختبار ذكي ومحلّل لتقييمات المطاعم." },
+    { id: "o4", icon: iconController, title: "Build & Brand with AI", titleAr: "ابنِ علامتك التجارية بالذكاء الاصطناعي", body: "Create a brand identity, promo video, voice-over, app and game for Frosty Splash, using AI responsibly.", bodyAr: "أنشئ هوية علامة تجارية وفيديو ترويجيًا وتعليقًا صوتيًا وتطبيقًا ولعبة لـ{{Frosty Splash}}، مع استخدام الذكاء الاصطناعي بمسؤولية." },
   ];
 
   const techSkills = [
-    { id: "t1", title: "NLP & Machine Learning", titleAr: "معالجة اللغة والتعلّم الآلي", body: "Teach programs to understand human language and learn from data.", bodyAr: "تعليم البرامج فهم لغة البشر والتعلّم من البيانات.", icon: iconG5Syntax },
-    { id: "t2", title: "ChatGPT Integration", titleAr: "تكامل ChatGPT", body: "Connect projects to real Large Language Models via APIs.", bodyAr: "ربط المشاريع بنماذج لغوية كبيرة حقيقية عبر واجهات البرمجة.", icon: iconG5Game },
-    { id: "t3", title: "Lists & Custom Functions", titleAr: "القوائم والدوال المخصّصة", body: "Organize data structures and modularize code with parameters.", bodyAr: "تنظيم هياكل البيانات وتقسيم الشيفرة إلى وحدات مع معاملات.", icon: iconG5Logic },
-    { id: "t4", title: "Text-to-Speech & Vision", titleAr: "تحويل النص إلى كلام والرؤية", body: "Program speech output and use the camera for body detection.", bodyAr: "برمجة إخراج الكلام واستخدام الكاميرا لاكتشاف الجسم.", icon: iconG5Debug },
+    { id: "t1", title: "Prompt Engineering", titleAr: "هندسة الأوامر", body: "Give AI context, a clear task and a defined output, then refine prompts step by step.", bodyAr: "قدّم للذكاء الاصطناعي السياق والمهمة الواضحة والمخرجات المطلوبة، ثم حسّن الأوامر خطوة بخطوة.", icon: iconG5Syntax },
+    { id: "t2", title: "NLP & Sentiment Analysis", titleAr: "معالجة اللغة وتحليل المشاعر", body: "Train a text classifier and detect positive, negative or neutral feelings in text.", bodyAr: "درّب مصنّفًا للنصوص، واكتشف المشاعر الإيجابية أو السلبية أو المحايدة في الجمل.", icon: iconG5Game },
+    { id: "t3", title: "AI Image, Video & Voice", titleAr: "الصور والفيديو والأصوات بالذكاء الاصطناعي", body: "Generate pictures, promotional videos and natural-sounding voice-overs from prompts.", bodyAr: "ولّد الصور والفيديوهات الترويجية والتعليقات الصوتية الطبيعية من الأوامر النصية.", icon: iconG5Logic },
+    { id: "t4", title: "AI App & Game Design", titleAr: "تصميم التطبيقات والألعاب بالذكاء الاصطناعي", body: "Use AI to create a first app version and a playable game, then review and improve them.", bodyAr: "استخدم الذكاء الاصطناعي لإنشاء النسخة الأولى من تطبيق ولعبة قابلة للعب، ثم راجعها وحسّنها.", icon: iconG5Debug },
   ];
 
   const softSkills = [
-    { id: "s1", title: "Conversational Design", titleAr: "تصميم المحادثات", body: "Craft natural, friendly dialogue flows for chatbots and assistants.", bodyAr: "صياغة تدفّقات حوار طبيعية وودودة للروبوتات والمساعدين.", icon: iconG5Creative },
-    { id: "s2", title: "Algorithmic Thinking", titleAr: "التفكير الخوارزمي", body: "Break complex problems into clear, step-by-step procedures.", bodyAr: "تفكيك المشكلات المعقّدة إلى خطوات واضحة متسلسلة.", icon: iconG5Resilience },
-    { id: "s3", title: "Data Organization", titleAr: "تنظيم البيانات", body: "Structure information so programs can efficiently use it.", bodyAr: "هيكلة المعلومات لتستخدمها البرامج بكفاءة.", icon: iconG5Portfolio },
-    { id: "s4", title: "AI Ethics", titleAr: "أخلاقيات الذكاء الاصطناعي", body: "Reflect on the responsible and respectful use of AI technology.", bodyAr: "التأمّل في الاستخدام المسؤول والمحترم لتقنيات الذكاء الاصطناعي.", icon: iconG5Pitch },
+    { id: "s1", title: "Creative Branding", titleAr: "بناء العلامة التجارية بإبداع", body: "Turn an idea into a brand with a logo, style guide, posts and a clear message.", bodyAr: "حوّل فكرة إلى علامة تجارية بشعار ودليل للهوية ومنشورات ورسالة واضحة.", icon: iconG5Creative },
+    { id: "s2", title: "Critical Review of AI", titleAr: "المراجعة النقدية للذكاء الاصطناعي", body: "Spot AI hallucinations and mistakes, and check AI-generated content before using it.", bodyAr: "اكتشف هلوسات الذكاء الاصطناعي وأخطاءه، وراجع المحتوى المولَّد قبل استخدامه.", icon: iconG5Resilience },
+    { id: "s3", title: "Teamwork in Software Projects", titleAr: "العمل الجماعي في مشاريع البرمجيات", body: "Understand the software development life cycle and the roles that build an app together.", bodyAr: "افهم دورة حياة تطوير البرمجيات والأدوار التي يتعاون أصحابها لبناء التطبيق.", icon: iconG5Portfolio },
+    { id: "s4", title: "AI Ethics", titleAr: "أخلاقيات الذكاء الاصطناعي", body: "Use AI honestly and responsibly so your creations stay original, fair and respectful.", bodyAr: "استخدم الذكاء الاصطناعي بأمانة ومسؤولية لتبقى إبداعاتك أصيلة وعادلة ومحترمة.", icon: iconG5Pitch },
   ];
 
   const MODULES_M2 = [
-    { id: "g4m2-s1", badge: "Section 01 · Advanced Logic & NLP", badgeAr: "القسم 01 · المنطق المتقدّم ومعالجة اللغة", title: "Advanced Logic & NLP", titleAr: "المنطق المتقدّم ومعالجة اللغة الطبيعية", body: "Level up your code! Master Lists to store data and Functions to simplify scripts, then dive into the magic of Natural Language Processing (NLP).", bodyAr: "ارتقِ بشيفرتك! أتقن القوائم لتخزين البيانات والدوال لتبسيط السكربتات، ثم اغمس في سحر معالجة اللغة الطبيعية.", skill: "Advanced Logic & NLP", lessons: [] },
-    { id: "g4m2-s2", badge: "Section 02 · Machine Learning & Animation", badgeAr: "القسم 02 · التعلّم الآلي والحركة", title: "Machine Learning & Animation", titleAr: "التعلّم الآلي والحركة", body: "Train your own AI! Understand how Machine Learning works by training and testing models, then animate and clone sprites to bring your digital characters to life.", bodyAr: "درِّب ذكاءك الاصطناعي! افهم كيف يعمل التعلّم الآلي عبر تدريب النماذج واختبارها، ثم حرِّك واستنسخ الشخصيات لإحياء أبطالك الرقميين.", skill: "Machine Learning & Animation", lessons: [] },
-    { id: "g4m2-s3", badge: "Section 03 · ChatGPT & Vision Magic", badgeAr: "القسم 03 · ChatGPT وسحر الرؤية", title: "ChatGPT & Vision Magic", titleAr: "ChatGPT وسحر الرؤية", body: "Make it smart! Program your camera to detect human movement, add Text-to-Speech translation, and connect your project to ChatGPT to answer real questions.", bodyAr: "اجعله ذكيًا! برمج الكاميرا لاكتشاف حركة الإنسان، أضِف الترجمة بتحويل النص إلى كلام، واربط مشروعك بـ ChatGPT ليجيب عن أسئلة حقيقية.", skill: "ChatGPT & Vision Magic", lessons: [] },
+    { id: "g4m2-s1", badge: "Section 01 · Gen AI, Chatbots & Prompts", badgeAr: "القسم 01 · الذكاء التوليدي وروبوتات المحادثة والأوامر", title: "Gen AI, Chatbots & Prompts", titleAr: "الذكاء التوليدي وروبوتات المحادثة والأوامر", body: "Meet generative AI, build an AI assistant with personalities in PictoBlox, upgrade Dexter's chatbot with custom functions, and learn to talk to AI like a pro.", bodyAr: "تعرّف على الذكاء الاصطناعي التوليدي، وابنِ مساعدًا ذكيًا بشخصيات مختلفة في {{PictoBlox}}، وطوّر روبوت المحادثة {{Dexter}} بدوال مخصصة، وتعلّم التحدث مع الذكاء الاصطناعي كالمحترفين.", skill: "Advanced Logic & NLP", lessons: [] },
+    { id: "g4m2-s2", badge: "Section 02 · Language, Images & Video", badgeAr: "القسم 02 · اللغة والصور والفيديو", title: "Language, Images & Video", titleAr: "اللغة والصور والفيديو", body: "Train a text classifier with NLP, analyze the feelings in reviews, generate images and a brand identity for Frosty Splash, then create its promotional video.", bodyAr: "درّب مصنّفًا للنصوص بمعالجة اللغة الطبيعية، وحلّل المشاعر في التقييمات، وولّد الصور والهوية البصرية لعلامة {{Frosty Splash}}، ثم أنشئ الفيديو الترويجي لها.", skill: "Machine Learning & Animation", lessons: [] },
+    { id: "g4m2-s3", badge: "Section 03 · Voices, Apps & AI Careers", badgeAr: "القسم 03 · الأصوات والتطبيقات ووظائف الذكاء الاصطناعي", title: "Voices, Apps & AI Careers", titleAr: "الأصوات والتطبيقات ووظائف الذكاء الاصطناعي", body: "Add an AI voice-over, design the Frosty Splash app and maze game with AI, follow the software development life cycle, and present a new AI career.", bodyAr: "أضف تعليقًا صوتيًا بالذكاء الاصطناعي، وصمّم تطبيق {{Frosty Splash}} ولعبة المتاهة بمساعدة الذكاء الاصطناعي، واتبع دورة حياة تطوير البرمجيات، واعرض إحدى وظائف عصر الذكاء الاصطناعي.", skill: "ChatGPT & Vision Magic", lessons: [] },
   ];
 
   const capstones = [
-    { id: "c1", title: "GPT Assistant Chatbot", titleAr: "روبوت محادثة GPT Assistant", body: "Students engineer a fully functional conversational AI! Using PictoBlox, they build a 'ChatQuest' interface where users can ask questions and receive intelligent, real-time answers powered by ChatGPT.", bodyAr: "يُصمّم الطلاب ذكاءً اصطناعيًا حواريًا متكاملًا! باستخدام PictoBlox يبنون واجهة ChatQuest تتيح للمستخدمين طرح الأسئلة وتلقّي إجابات ذكية فورية مدعومة بـ ChatGPT.", image: chatquestImg, alt: "GPT Assistant ChatQuest interface", fit: "contain" as const },
-    { id: "c2", title: "Pitch & Present", titleAr: "التقديم والعرض", body: "Step into the spotlight. Students prepare a professional presentation to demonstrate their GPT Assistant, explaining the underlying machine learning logic to their parents.", bodyAr: "قِف تحت الأضواء. يجهّز الطلاب عرضًا احترافيًا لاستعراض مساعد GPT الخاص بهم وشرح منطق التعلّم الآلي خلفه أمام أهاليهم.", image: pitchM2Img, alt: "Student presenting their AI chatbot project on stage to an audience of parents", fit: "cover" as const },
+    { id: "c1", title: "Frosty Splash AI App", titleAr: "تطبيق {{Frosty Splash}} الذكي", body: "Students design an AI-powered application for the Frosty Splash brand. Using generative AI tools and effective prompts, they create its logo, promotional video, voice-over, app screens and a simple maze game, reviewing every result responsibly.", bodyAr: "يصمم الطلاب تطبيقًا مدعومًا بالذكاء الاصطناعي لعلامة {{Frosty Splash}}. وباستخدام أدوات الذكاء الاصطناعي التوليدي والأوامر الفعّالة، ينشئون الشعار والفيديو الترويجي والتعليق الصوتي وشاشات التطبيق ولعبة متاهة بسيطة، مع مراجعة كل نتيجة بمسؤولية.", image: chatquestImg, alt: "GPT Assistant ChatQuest interface", fit: "contain" as const },
+    { id: "c2", title: "Present & Explore AI Careers", titleAr: "العرض واستكشاف وظائف الذكاء الاصطناعي", body: "Students present their app and explain its purpose and features, then create a 4–5 slide presentation about an AI career with Canva AI and share it on their Padlet profile.", bodyAr: "يعرض الطلاب تطبيقهم ويشرحون هدفه ومميزاته، ثم ينشئون عرضًا من 4 إلى 5 شرائح عن إحدى وظائف الذكاء الاصطناعي باستخدام {{Canva AI}} ويشاركونه على صفحتهم في {{Padlet}}.", image: pitchM2Img, alt: "Student presenting their AI chatbot project on stage to an audience of parents", fit: "cover" as const },
   ];
 
 
@@ -1075,18 +1075,18 @@ function Module2Section() {
               {isAr ? tagAr : tag}
             </span>
             <h1 className="text-[33px] sm:text-[45px] md:text-[57px] lg:text-[64px] font-semibold leading-[1.2] tracking-tight mb-6">
-              <span className="block text-foreground">{t("Build your Chatbot", "ابنِ روبوت المحادثة")}</span>
-              <span className="block text-primary">{t("Using Pictoblox", "باستخدام PictoBlox")}</span>
+              <span className="block text-foreground">{t("Create with", "أبدع باستخدام")}</span>
+              <span className="block text-primary">{t("Generative AI", "الذكاء الاصطناعي التوليدي")}</span>
             </h1>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
               {t(
-                "Dive deep into the world of Artificial Intelligence! Students will explore Natural Language Processing (NLP), Machine Learning, and ChatGPT integration. They will master advanced coding concepts like lists and functions to build a fully interactive, voice-enabled AI Chatbot.",
-                "غُص في عالم الذكاء الاصطناعي! سيستكشف الطلاب معالجة اللغة الطبيعية والتعلّم الآلي وتكامل ChatGPT، ويتقنون مفاهيم برمجية متقدّمة كالقوائم والدوال لبناء روبوت محادثة تفاعلي بالكامل يعمل بالصوت.",
+                "Students explore generative AI and use AI tools to create chatbots, images, videos, voices, apps and games. They learn how AI understands language and emotions, practise prompt engineering, build a simple brand identity responsibly, and explore new careers in the AI era.",
+                "يستكشف الطلاب الذكاء الاصطناعي التوليدي ويستخدمون أدواته لإنشاء روبوتات المحادثة والصور والفيديوهات والأصوات والتطبيقات والألعاب. يتعرّفون على كيفية فهم الذكاء الاصطناعي للغة والمشاعر، ويتدرّبون على هندسة الأوامر، ويبنون هوية بسيطة لعلامة تجارية بمسؤولية، ويستكشفون الوظائف الجديدة في عصر الذكاء الاصطناعي.",
               )}
             </p>
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-sm text-muted-foreground">
               <img src={iconLesson} alt="" className="w-4 h-4 shrink-0" />
-              <span>{t("3 sections · 12 lessons · Conversational AI", "3 أقسام · 12 درسًا · الذكاء الاصطناعي الحواري")}</span>
+              <span>{t("3 sections · 12 lessons · Generative AI", "3 أقسام · 12 درسًا · الذكاء الاصطناعي التوليدي")}</span>
             </div>
           </div>
 
@@ -1094,12 +1094,12 @@ function Module2Section() {
             <div className="relative inline-block w-full max-w-xs sm:max-w-sm mx-auto">
               <img
                 src={chatquestImg}
-                alt="ChatQuest GPT Assistant interface"
+                alt="A generative AI project built in PictoBlox"
                 className="w-full h-auto object-contain rounded-2xl drop-shadow-2xl"
               />
               <div className="absolute -bottom-4 -right-2 md:-right-4 bg-accent text-accent-foreground rounded-2xl px-5 py-3 shadow-pop -rotate-3">
                 <div className="font-mono-eyebrow opacity-90 !text-accent-foreground">{t("Final Project", "المشروع النهائي")}</div>
-                <div className="font-semibold text-lg leading-tight">{t("GPT Assistant", "مساعد GPT")}</div>
+                <div className="font-semibold text-lg leading-tight">{t("Frosty Splash AI App", "تطبيق Frosty Splash الذكي")}</div>
               </div>
             </div>
           </div>
@@ -1112,13 +1112,13 @@ function Module2Section() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 md:py-24">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.25] mb-5 text-foreground">
-              <span className="block">{t("The Conversational AI", "المنظومة التقنية")}</span>
-              <span className="block text-primary">{t("Tech Stack.", "للذكاء الحواري.")}</span>
+              <span className="block">{t("The Generative AI", "المنظومة التقنية")}</span>
+              <span className="block text-primary">{t("Tech Stack.", "للذكاء الاصطناعي التوليدي.")}</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               {t(
-                "From visual block coding in PictoBlox to ChatGPT's language model and real-time computer vision — the same building blocks behind today's smartest assistants.",
-                "من البرمجة بالمكعّبات في PictoBlox إلى نموذج ChatGPT اللغوي والرؤية الحاسوبية الفورية — الأسس ذاتها التي تعمل بها أذكى المساعدين اليوم.",
+                "From block coding in PictoBlox to ChatGPT, Canva AI and CapCut: the generative AI tools students use to create, design and present.",
+                "من البرمجة بالكتل في PictoBlox إلى ChatGPT وCanva AI وCapCut: أدوات الذكاء الاصطناعي التوليدي التي يستخدمها الطلاب للإبداع والتصميم والعرض.",
               )}
             </p>
           </div>
@@ -1148,12 +1148,12 @@ function Module2Section() {
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.3] mb-5 text-foreground">
               <span className="block">{t("From Curious Coder", "من مبرمج فضولي")}</span>
-              <span className="block text-primary">{t("to AI Conversation Designer.", "إلى مصمّم محادثات ذكية.")}</span>
+              <span className="block text-primary">{t("to Generative AI Creator.", "إلى مبدع بالذكاء الاصطناعي التوليدي.")}</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               {t(
-                "Four real-world capabilities, Natural Language Processing, Machine Learning logic, prompt engineering, and intelligent automation, that turn ideas into talking, thinking projects.",
-                "أربع قدرات واقعية — معالجة اللغة الطبيعية، منطق التعلّم الآلي، هندسة الأوامر، والأتمتة الذكية — تحوّل الأفكار إلى مشاريع تتحدّث وتفكّر.",
+                "Four real-world capabilities, from prompt engineering and language understanding to AI-made images, videos, voices and apps.",
+                "أربع قدرات واقعية، من هندسة الأوامر وفهم اللغة إلى الصور والفيديوهات والأصوات والتطبيقات المصنوعة بالذكاء الاصطناعي.",
               )}
             </p>
           </div>
@@ -1176,12 +1176,12 @@ function Module2Section() {
           <div className="text-center mb-12 sm:mb-16 md:mb-20">
             <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.25] mb-5">
               <span className="block">{t("Three Sections.", "ثلاثة أقسام.")}</span>
-              <span className="block">{t("One Smart Chatbot.", "روبوت محادثة ذكي واحد.")}</span>
+              <span className="block">{t("One AI-powered app.", "تطبيق واحد مدعوم بالذكاء الاصطناعي.")}</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               {t(
-                "A guided journey from advanced logic and Natural Language Processing into Machine Learning, ending with a fully functional ChatGPT-powered virtual assistant.",
-                "رحلة موجّهة من المنطق المتقدّم ومعالجة اللغة الطبيعية إلى التعلّم الآلي، تنتهي بمساعد افتراضي كامل يعمل بـ ChatGPT.",
+                "A guided journey from your first AI assistant and smart prompts to a branded AI app, ending with a look at new careers in the AI era.",
+                "رحلة موجّهة من أول مساعد ذكي وأوامر ذكية إلى تطبيق ذكي لعلامة تجارية، تنتهي بنظرة على الوظائف الجديدة في عصر الذكاء الاصطناعي.",
               )}
             </p>
           </div>
@@ -1195,13 +1195,13 @@ function Module2Section() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 md:py-28">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.25] mb-5 text-foreground">
-              <span className="block">{t("More than just chatbots.", "أكثر من مجرّد روبوتات محادثة.")}</span>
+              <span className="block">{t("More than just prompts.", "أكثر من مجرّد أوامر.")}</span>
               <span className="block text-primary">{t("A toolkit for the AI era.", "حقيبة أدوات لعصر الذكاء الاصطناعي.")}</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               {t(
-                "Every graduate leaves fluent in Natural Language Processing, Machine Learning workflows, and ChatGPT integration, plus the conversational design and ethical thinking to build AI people actually want to talk to.",
-                "كل خرّيج يتقن معالجة اللغة الطبيعية وأساليب التعلّم الآلي وتكامل ChatGPT، إلى جانب تصميم المحادثات والتفكير الأخلاقي لبناء ذكاء يريد الناس التحدّث معه.",
+                "Every Grade 4 student leaves able to prompt, create and review with generative AI, plus the creativity and ethics to use it well.",
+                "كل طالب في الصف الرابع يغادر قادرًا على كتابة الأوامر والإبداع والمراجعة بالذكاء الاصطناعي التوليدي، مع الإبداع والأخلاقيات اللازمة لاستخدامه جيدًا.",
               )}
             </p>
           </div>
@@ -1242,12 +1242,12 @@ function Module2Section() {
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.3] mb-5 text-foreground">
               <span className="block">{t("The Graduation Project", "مشروع التخرّج")}</span>
-              <span className="block text-primary">{t("GPT Assistant.", "مساعد GPT.")}</span>
+              <span className="block text-primary">{t("Frosty Splash AI App.", "تطبيق Frosty Splash الذكي.")}</span>
             </h2>
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               {t(
-                "By the end of this module, every student engineers their own ChatGPT-powered virtual assistant in PictoBlox, then steps onto the stage to explain the Machine Learning logic behind it.",
-                "بنهاية هذه الوحدة، يبني كل طالب مساعده الافتراضي المدعوم بـ ChatGPT داخل PictoBlox، ثم يعتلي المسرح ليشرح منطق التعلّم الآلي وراءه.",
+                "By the end of this module, every student designs an AI-powered app for the Frosty Splash brand with generative AI tools and effective prompts, then presents its purpose and features.",
+                "بنهاية هذه الوحدة، يصمم كل طالب تطبيقًا مدعومًا بالذكاء الاصطناعي لعلامة Frosty Splash باستخدام أدوات الذكاء الاصطناعي التوليدي والأوامر الفعّالة، ثم يعرض هدفه ومميزاته.",
               )}
             </p>
           </div>

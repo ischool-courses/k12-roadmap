@@ -29,8 +29,8 @@ const GRADE_MODULES: Record<number, { hash: string; en: string; ar: string }[]> 
     { hash: "module-2", en: "Module 2 : AI Lab", ar: "الوحدة 2 : مختبر الذكاء الاصطناعي" },
   ],
   2: [
-    { hash: "module-1", en: "Module 1 : Blocks Builders", ar: "الوحدة 1 : بنّاؤو الكتل" },
-    { hash: "module-2", en: "Module 2 : Space Mission", ar: "الوحدة 2 : مهمّة الفضاء" },
+    { hash: "module-1", en: "Module 1 : Code & Think", ar: "الوحدة 1 : برمج وفكّر" },
+    { hash: "module-2", en: "Module 2 : Game Makers", ar: "الوحدة 2 : صُنّاع الألعاب" },
   ],
   5: [
     { hash: "module-1", en: "Module 1 : Python Starters", ar: "الوحدة 1 : منطلقو بايثون" },
@@ -41,8 +41,8 @@ const GRADE_MODULES: Record<number, { hash: string; en: string; ar: string }[]> 
     { hash: "module-2", en: "Module 2 : Pixel Heroes", ar: "الوحدة 2 : أبطال البكسل" },
   ],
   7: [
-    { hash: "module-1", en: "Module 1 : Sketch & Wire", ar: "الوحدة 1 : الرسم والوايرفريم" },
-    { hash: "module-2", en: "Module 2 : Prototype Lab", ar: "الوحدة 2 : مختبر النماذج" },
+    { hash: "module-1", en: "Module 1 : UI/UX Design", ar: "الوحدة 1 : تصميم واجهات وتجربة المستخدم" },
+    { hash: "module-2", en: "Module 2 : Web Design & UX Principles", ar: "الوحدة 2 : تصميم الويب ومبادئ تجربة المستخدم" },
   ],
   11: [
     { hash: "module-1", en: "Module 1 : Reality Studio", ar: "الوحدة 1 : استوديو الواقع" },

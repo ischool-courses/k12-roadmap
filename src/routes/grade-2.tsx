@@ -27,6 +27,7 @@ import g2M2SpaceMissionAsset from "@/assets/g2-m2-space-mission.webp";
 import logoPython from "@/assets/g2-tool-2.webp";
 import iconLesson from "@/assets/icons/lesson.svg";
 import logoMblock from "@/assets/g2-tool-1.webp";
+import logoMakecode from "@/assets/logo-makecode.png";
 import iconCodeXml from "@/assets/icons/code-xml.svg";
 import iconBrick from "@/assets/icons/brick.svg";
 import iconDatabase from "@/assets/icons/database.svg";
@@ -62,13 +63,13 @@ export const Route = createFileRoute("/grade-2")({
       {
         name: "description",
         content:
-          "Grade 2 Code & Craft journey: code agents in Minecraft Education Edition while mastering algorithms, loops, and conditionals.",
+          "Grade 2 Code & Craft journey: algorithms, loops, decisions and a first look at AI with Minecraft and Code.org, then build your own video games in MakeCode Arcade.",
       },
       { property: "og:title", content: "Grade 2 — Code & Craft" },
       {
         property: "og:description",
         content:
-          "Turn screen time into skill time with game-based learning in the Minecraft universe.",
+          "From Minecraft puzzles and an AI dance party to playable MakeCode Arcade games.",
       },
     ],
   }),
@@ -79,34 +80,34 @@ const TECH_SKILLS = [
   {
     id: "algo",
     icon: <img src={iconG5Syntax} alt="" className="w-8 h-8" />,
-    title: "Algorithmic Logic",
-    titleAr: "المنطق الخوارزمي",
-    body: "Write clear, structured algorithms to solve puzzles and command digital agents.",
-    bodyAr: "اكتب خوارزميات واضحة ومنظّمة لحلّ الألغاز وقيادة الوكلاء الرقميين.",
+    title: "Algorithms & Sequencing",
+    titleAr: "الخوارزميات وتسلسل الأوامر",
+    body: "Write step-by-step algorithms and put commands in the right order to complete tasks.",
+    bodyAr: "اكتب خوارزميات خطوة بخطوة ورتّب الأوامر بالترتيب الصحيح لإنجاز المهام.",
   },
   {
     id: "control",
     icon: <img src={iconG5Game} alt="" className="w-8 h-8" />,
-    title: "Control Structures",
-    titleAr: "هياكل التحكّم",
-    body: "Use events, loops, and conditionals to control how programs flow and react.",
-    bodyAr: "استخدم الأحداث والحلقات والشروط للتحكّم بكيفية تدفّق البرامج وتفاعلها.",
+    title: "Events & Loops",
+    titleAr: "الأحداث والحلقات التكرارية",
+    body: "Use events, Repeat and Repeat Until loops to make characters react and move.",
+    bodyAr: "استخدم الأحداث وحلقات {{Repeat}} و{{Repeat Until}} لتجعل الشخصيات تتفاعل وتتحرك.",
   },
   {
     id: "debug",
     icon: <img src={iconG5Logic} alt="" className="w-8 h-8" />,
-    title: "Code Debugging",
-    titleAr: "تصحيح الشيفرة",
-    body: "Hunt down bugs in broken programs and fix them with patience and logic.",
-    bodyAr: "اصطد الأخطاء في البرامج المعطّلة وأصلحها بصبر ومنطق.",
+    title: "IF–ELSE Decisions",
+    titleAr: "القرارات باستخدام {{IF–ELSE}}",
+    body: "Use conditions so programs choose between two different actions.",
+    bodyAr: "استخدم الشروط لتختار البرامج بين فعلين مختلفين.",
   },
   {
     id: "game",
     icon: <img src={iconG5Debug} alt="" className="w-8 h-8" />,
-    title: "Game-Based Coding",
-    titleAr: "البرمجة عبر الألعاب",
-    body: "Build coded structures, solve missions, and shape worlds inside Minecraft.",
-    bodyAr: "ابنِ هياكل مبرمجة، وحلّ المهامّ، وشكّل العوالم داخل {{Minecraft}}.",
+    title: "AI & Prompts",
+    titleAr: "الذكاء الاصطناعي والأوامر النصية",
+    body: "Train an AI model with examples and write clear prompts to create with AI.",
+    bodyAr: "درّب نموذج ذكاء اصطناعي بالأمثلة، واكتب أوامر واضحة لتبدع باستخدام الذكاء الاصطناعي.",
   },
 ];
 
@@ -114,68 +115,68 @@ const SOFT_SKILLS_LIST = [
   {
     id: "spatial",
     icon: <img src={iconG5Creative} alt="" className="w-8 h-8" />,
-    title: "Spatial Problem Solving",
-    titleAr: "حلّ المشكلات المكانية",
-    body: "Think in 3D space to plan moves, build structures, and navigate worlds.",
-    bodyAr: "فكّر في الفضاء الثلاثي لتخطيط الحركات وبناء الهياكل وتصفّح العوالم.",
+    title: "Pattern Spotting",
+    titleAr: "اكتشاف الأنماط",
+    body: "Notice what repeats, find what is missing, and predict what comes next.",
+    bodyAr: "لاحظ ما يتكرر، واكتشف الجزء الناقص، وتوقّع ما سيأتي بعد ذلك.",
   },
   {
     id: "reasoning",
     icon: <img src={iconG5Resilience} alt="" className="w-8 h-8" />,
     title: "Logical Reasoning",
     titleAr: "التفكير المنطقي",
-    body: "Break problems into clear steps and follow logic from start to finish.",
+    body: "Break problems into clear steps and follow the logic from start to finish.",
     bodyAr: "قسّم المشكلات إلى خطوات واضحة واتبع المنطق من البداية إلى النهاية.",
   },
   {
     id: "resilience",
     icon: <img src={iconG5Portfolio} alt="" className="w-8 h-8" />,
-    title: "Resilience",
-    titleAr: "المرونة",
-    body: "Keep trying when code breaks and turn every bug into a learning win.",
-    bodyAr: "استمرّ في المحاولة عند تعطّل الشيفرة، وحوّل كلّ خطأ إلى مكسب تعلّم.",
+    title: "Creativity with AI",
+    titleAr: "الإبداع مع الذكاء الاصطناعي",
+    body: "Turn your own ideas into dancers, music and moves with AI tools.",
+    bodyAr: "حوّل أفكارك إلى راقصين وموسيقى وحركات باستخدام أدوات الذكاء الاصطناعي.",
   },
   {
     id: "presentation",
     icon: <img src={iconG5Pitch} alt="" className="w-8 h-8" />,
-    title: "Digital Presentation",
-    titleAr: "العرض الرقمي",
-    body: "Design slides and confidently share your coded worlds with an audience.",
-    bodyAr: "صمّم الشرائح وشارك عوالمك المبرمجة بثقة أمام الجمهور.",
+    title: "Confident Presentation",
+    titleAr: "العرض بثقة",
+    body: "Design Canva slides and present what you learned to an audience.",
+    bodyAr: "صمّم شرائح {{Canva}} وقدّم ما تعلمته أمام الجمهور بثقة.",
   },
 ];
 
 const MODULES = [
   {
     id: "g2m1",
-    badge: "Module 01 · Foundations & Algorithms",
-    badgeAr: "الوحدة 01 · الأساسيات والخوارزميات",
-    title: "Foundations & Algorithms",
-    titleAr: "الأساسيات والخوارزميات",
-    body: "Discover what makes a computer tick. Students explore the basics of computer science and learn how to write algorithms to control their Minecraft Agent.",
-    bodyAr: "اكتشف ما الذي يشغّل الحاسوب. يستكشف الطلاب أساسيات علم الحاسوب ويتعلّمون كتابة خوارزميات للتحكّم بوكيل {{Minecraft}}.",
+    badge: "Module 01 · Algorithms & Patterns",
+    badgeAr: "الوحدة 01 · الخوارزميات والأنماط",
+    title: "Algorithms & Patterns",
+    titleAr: "الخوارزميات والأنماط",
+    body: "Learn what an algorithm is and why the order of instructions matters. Discover how events make worlds interactive, then spot and build repeating patterns in Minecraft Designer.",
+    bodyAr: "تعرّف على مفهوم الخوارزمية وأهمية ترتيب التعليمات. اكتشف كيف تجعل الأحداث العوالم الرقمية تفاعلية، ثم اكتشف الأنماط المتكررة وأنشئها في {{Minecraft Designer}}.",
     skill: "Algorithmic Thinking",
     lessons: [],
   },
   {
     id: "g2m2",
-    badge: "Module 02 · Events, Loops & Debugging",
-    badgeAr: "الوحدة 02 · الأحداث والحلقات وتصحيح الأخطاء",
-    title: "Events, Loops & Debugging",
-    titleAr: "الأحداث والحلقات وتصحيح الأخطاء",
-    body: "Level up your logic! Automate repetitive tasks using loops, trigger actions with events, and learn how to fix broken code.",
-    bodyAr: "ارتقِ بمنطقك! أتمتة المهامّ المتكرّرة بالحلقات، وشغّل الإجراءات بالأحداث، وتعلّم إصلاح الشيفرة المعطّلة.",
+    badge: "Module 02 · Loops & Decisions",
+    badgeAr: "الوحدة 02 · الحلقات والقرارات",
+    title: "Loops & Decisions",
+    titleAr: "الحلقات والقرارات",
+    body: "Make programs shorter with Repeat loops, keep going with Repeat Until, then use IF and IF–ELSE conditions so characters choose between different actions.",
+    bodyAr: "اجعل برامجك أقصر بحلقات {{Repeat}}، واستمر حتى تحقق الهدف بـ{{Repeat Until}}، ثم استخدم شروط {{IF}} و{{IF–ELSE}} لتختار الشخصيات بين أفعال مختلفة.",
     skill: "Control Flow",
     lessons: [],
   },
   {
     id: "g2m3",
-    badge: "Module 03 · Smart Logic & The Final Build",
-    badgeAr: "الوحدة 03 · المنطق الذكي والبناء النهائي",
-    title: "Smart Logic & The Final Build",
-    titleAr: "المنطق الذكي والبناء النهائي",
-    body: "Make your code smart. Use conditionals and operators to make decisions, then combine everything to build an entire coded town.",
-    bodyAr: "اجعل شيفرتك ذكية. استخدم الشروط والمعاملات لاتّخاذ القرارات، ثم اجمع كلّ شيء لبناء بلدة مبرمجة كاملة.",
+    badge: "Module 03 · Meet AI & The Final Show",
+    badgeAr: "الوحدة 03 · تعرّف على الذكاء الاصطناعي والعرض النهائي",
+    title: "Meet AI & The Final Show",
+    titleAr: "تعرّف على الذكاء الاصطناعي والعرض النهائي",
+    body: "Discover how AI learns from training examples, write clear prompts to design an AI dance party, then present your work with Canva.",
+    bodyAr: "اكتشف كيف يتعلم الذكاء الاصطناعي من أمثلة التدريب، واكتب أوامر واضحة لتصميم حفلة رقص بالذكاء الاصطناعي، ثم اعرض عملك باستخدام {{Canva}}.",
     skill: "Project Ownership",
     lessons: [],
   },
@@ -185,34 +186,34 @@ const TECH_SKILLS_M2 = [
   {
     id: "cond-loops",
     icon: <img src={iconG5Syntax} alt="" className="w-8 h-8" />,
-    title: "Conditional & Nested Loops",
-    titleAr: "الحلقات الشرطية والمتداخلة",
-    body: "Build loops that adapt to conditions and stack inside one another to solve complex challenges.",
-    bodyAr: "ابنِ حلقات تتكيّف مع الشروط وتتداخل لحلّ تحدّيات معقّدة.",
+    title: "Sprites & Variables",
+    titleAr: "الكائنات والمتغيّرات",
+    body: "Create sprites, store them in variables, and change their position and size.",
+    bodyAr: "أنشئ الكائنات البرمجية، وخزّنها في متغيّرات، وغيّر مواقعها وأحجامها.",
   },
   {
     id: "variables",
     icon: <img src={iconG5Game} alt="" className="w-8 h-8" />,
-    title: "Variables & Data Types",
-    titleAr: "المتغيّرات وأنواع البيانات",
-    body: "Use variables to store and update information using the right data types, like a real coder.",
-    bodyAr: "استخدم المتغيّرات لتخزين المعلومات وتحديثها بأنواع البيانات المناسبة كمبرمج حقيقي.",
+    title: "Scores, Timers & Overlaps",
+    titleAr: "النقاط والمؤقتات والتلامس",
+    body: "Track scores and lives, run countdown timers, and react when sprites overlap.",
+    bodyAr: "تتبّع النقاط ونقاط الحياة، وشغّل المؤقت التنازلي، واجعل اللعبة تتفاعل عند تلامس الكائنات.",
   },
   {
     id: "operators",
     icon: <img src={iconG5Logic} alt="" className="w-8 h-8" />,
-    title: "Logical Operators",
-    titleAr: "المعاملات المنطقية",
-    body: "Combine conditions with AND, OR, and NOT to make programs that think and decide.",
-    bodyAr: "اجمع الشروط باستخدام AND و OR و NOT لإنشاء برامج تفكّر وتقرّر.",
+    title: "Game Loops & Randomness",
+    titleAr: "حلقات اللعبة والعشوائية",
+    body: "Use forever loops, random positions, projectiles and respawning to keep games moving.",
+    bodyAr: "استخدم حلقات التكرار المستمر والمواقع العشوائية والمقذوفات وإعادة الظهور لتبقى اللعبة في حركة.",
   },
   {
     id: "tracing",
     icon: <img src={iconG5Debug} alt="" className="w-8 h-8" />,
-    title: "Code Tracing & Debugging",
-    titleAr: "تتبّع وتصحيح الشيفرة",
-    body: "Read through code step-by-step to find and fix bugs in complex scripts with confidence.",
-    bodyAr: "اقرأ الشيفرة خطوة بخطوة لاكتشاف الأخطاء وإصلاحها في السكربتات المعقّدة بثقة.",
+    title: "Tilemaps & Camera",
+    titleAr: "خرائط المربعات والكاميرا",
+    body: "Build maze worlds with tilemaps, walls and paths, and keep the player in view.",
+    bodyAr: "ابنِ عوالم المتاهات بخرائط المربعات والجدران والمسارات، وأبقِ اللاعب ظاهرًا أثناء الحركة.",
   },
 ];
 
@@ -220,69 +221,69 @@ const SOFT_SKILLS_M2 = [
   {
     id: "algo-think",
     icon: <img src={iconG5Creative} alt="" className="w-8 h-8" />,
-    title: "Algorithmic Thinking",
-    titleAr: "التفكير الخوارزمي",
-    body: "Break missions into clear, ordered steps the agent can follow without getting stuck.",
-    bodyAr: "قسّم المهامّ إلى خطوات واضحة ومرتّبة يستطيع الوكيل اتباعها دون أن يعلق.",
+    title: "Game Design Thinking",
+    titleAr: "التفكير في تصميم الألعاب",
+    body: "Plan a game's goal, rules and rewards so it is fun to play.",
+    bodyAr: "خطّط لهدف اللعبة وقواعدها ومكافآتها لتكون ممتعة في اللعب.",
   },
   {
     id: "problem",
     icon: <img src={iconG5Resilience} alt="" className="w-8 h-8" />,
     title: "Problem Solving",
     titleAr: "حلّ المشكلات",
-    body: "Tackle tricky Minecraft missions by analyzing the goal and choosing the smartest path.",
-    bodyAr: "واجه مهامّ {{Minecraft}} الصعبة بتحليل الهدف واختيار أذكى مسار.",
+    body: "Test your game, find what is not working, and fix it step by step.",
+    bodyAr: "اختبر لعبتك، واكتشف ما لا يعمل، وأصلحه خطوة بخطوة.",
   },
   {
     id: "creative-logic",
     icon: <img src={iconG5PortfolioBlue} alt="" className="w-8 h-8" />,
-    title: "Creative Logic",
-    titleAr: "المنطق الإبداعي",
-    body: "Invent new ways to combine loops, variables, and operators into your own clever solutions.",
-    bodyAr: "ابتكر طرقاً جديدة لدمج الحلقات والمتغيّرات والمعاملات في حلولك الذكية.",
+    title: "Creativity & Teamwork",
+    titleAr: "الإبداع والعمل الجماعي",
+    body: "Design your own sprites and worlds, and build two-player games with a partner.",
+    bodyAr: "صمّم كائناتك وعوالمك الخاصة، وابنِ ألعابًا للاعبَين مع زميلك.",
   },
   {
     id: "presentation",
     icon: <img src={iconG5PitchBlue} alt="" className="w-8 h-8" />,
     title: "Confident Presentation",
-    titleAr: "العرض الواثق",
-    body: "Stand up, share your Minecraft project on Canva slides, and present like a pro.",
-    bodyAr: "قف وشارك مشروعك في {{Minecraft}} عبر شرائح {{Canva}} وقدّمه باحتراف.",
+    titleAr: "العرض بثقة",
+    body: "Present your finished game to an audience with Canva slides.",
+    bodyAr: "اعرض لعبتك المكتملة أمام الجمهور بشرائح {{Canva}}.",
   },
 ];
 
 const MODULES_M2 = [
   {
     id: "g2m2-s1",
-    badge: "Section 01 · Advanced Loops & Logic",
-    badgeAr: "القسم 01 · الحلقات المتقدّمة والمنطق",
-    title: "Advanced Loops & Logic",
-    titleAr: "الحلقات المتقدّمة والمنطق",
-    body: "Take control! Build conditional loops and master arithmetic and logical operators to make your agent think and navigate tricky nested loop challenges.",
-    bodyAr: "تحكّم! ابنِ حلقات شرطية وأتقن المعاملات الحسابية والمنطقية لجعل وكيلك يفكّر ويتنقّل في تحدّيات الحلقات المتداخلة الصعبة.",
-    skill: "Advanced Loops",
+    badge: "Section 01 · Sprites, Scores & Motion",
+    badgeAr: "القسم 01 · الكائنات والنقاط والحركة",
+    title: "Sprites, Scores & Motion",
+    titleAr: "الكائنات والنقاط والحركة",
+    body: "Make a pixel card, meet sprites and variables, build a balloon game with scores and timers, then use forever loops and scrolling backgrounds for non-stop movement.",
+    bodyAr: "صمّم بطاقة بكسل، وتعرّف على الكائنات والمتغيّرات، وابنِ لعبة بالون بالنقاط والمؤقت، ثم استخدم حلقات التكرار المستمر والخلفيات المتحركة لحركة لا تتوقف.",
+    skill: "Sprites & Variables",
     lessons: [],
   },
   {
     id: "g2m2-s2",
-    badge: "Section 02 · Variables & Functions",
-    badgeAr: "القسم 02 · المتغيّرات والدوال",
-    title: "Variables & Functions",
-    titleAr: "المتغيّرات والدوال",
-    body: "Code like a pro! Use variables to store data, explore different data types, and group your code into powerful, reusable functions.",
-    bodyAr: "ابرمج كالمحترفين! استخدم المتغيّرات لتخزين البيانات، واستكشف أنواع البيانات المختلفة، واجمع شيفرتك في دوال قوية قابلة لإعادة الاستخدام.",
-    skill: "Reusable Functions",
+    badge: "Section 02 · Randomness, Animation & Action",
+    badgeAr: "القسم 02 · العشوائية والرسوم المتحركة والإثارة",
+    title: "Randomness, Animation & Action",
+    titleAr: "العشوائية والرسوم المتحركة والإثارة",
+    body: "Add random positions, animation frames and sound effects, launch projectiles in a space shooter, and respawn obstacles to keep the game going.",
+    bodyAr: "أضف المواقع العشوائية وإطارات الرسوم المتحركة والمؤثرات الصوتية، وأطلق المقذوفات في لعبة فضاء، وأعد ظهور العوائق لتستمر اللعبة.",
+    skill: "Game Mechanics",
     lessons: [],
   },
   {
     id: "g2m2-s3",
-    badge: "Section 03 · Debugging & AI",
-    badgeAr: "القسم 03 · التصحيح والذكاء الاصطناعي",
-    title: "Debugging & AI",
-    titleAr: "التصحيح والذكاء الاصطناعي",
-    body: "Squash those bugs! Discover the history of software bugs, learn to trace code step-by-step, and explore the basics of Artificial Intelligence in Minecraft.",
-    bodyAr: "اقضِ على الأخطاء! اكتشف تاريخ أخطاء البرمجيات، وتعلّم تتبّع الشيفرة خطوة بخطوة، واستكشف أساسيات الذكاء الاصطناعي في {{Minecraft}}.",
-    skill: "Debug & AI Basics",
+    badge: "Section 03 · Multiplayer & Maze Worlds",
+    badgeAr: "القسم 03 · اللعب الجماعي وعوالم المتاهات",
+    title: "Multiplayer & Maze Worlds",
+    titleAr: "اللعب الجماعي وعوالم المتاهات",
+    body: "Build two-player games and a sword fight with life points, then use tilemaps and camera following to create a maze that players explore to reach the exit.",
+    bodyAr: "ابنِ ألعابًا للاعبَين ومبارزة بالسيوف بنقاط الحياة، ثم استخدم خرائط المربعات وتتبّع الكاميرا لإنشاء متاهة يستكشفها اللاعبون حتى يصلوا إلى المخرج.",
+    skill: "Tilemaps & Levels",
     lessons: [],
   },
 ];
@@ -290,8 +291,8 @@ const MODULES_M2 = [
 
 type ModuleMeta = { num: 1 | 2; short: string; full: string; fullAr: string };
 const MODULE_NAV_ITEMS: ModuleMeta[] = [
-  { num: 1, short: "M1", full: "Module 1 : Blocks Builders", fullAr: "الوحدة 1 : بنّاؤو الكتل" },
-  { num: 2, short: "M2", full: "Module 2 : Space Mission", fullAr: "الوحدة 2 : مهمّة الفضاء" },
+  { num: 1, short: "M1", full: "Module 1 : Code & Think", fullAr: "الوحدة 1 : برمج وفكّر" },
+  { num: 2, short: "M2", full: "Module 2 : Game Makers", fullAr: "الوحدة 2 : صُنّاع الألعاب" },
 ];
 
 function ModuleNavToggle({
@@ -501,26 +502,26 @@ function Grade2PageInner() {
           <div className="grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-16 items-center">
             <div className="text-center lg:text-start pt-3 lg:pt-0">
               <div className="flex justify-center lg:justify-start">
-                <ModuleTag number={moduleNum as 1 | 2} name={isM2 ? "Space Mission" : "Blocks Builders"} nameAr={isM2 ? "مهمّة الفضاء" : "بنّاؤو الكتل"} lang={lang} />
+                <ModuleTag number={moduleNum as 1 | 2} name={isM2 ? "Game Makers" : "Code & Think"} nameAr={isM2 ? "صُنّاع الألعاب" : "برمج وفكّر"} lang={lang} />
               </div>
               <h1 className="text-[33px] sm:text-[45px] md:text-[57px] lg:text-[69px] font-semibold leading-[1.3] tracking-tight mb-6">
                 {isM2 ? (
                   <>
-                    <EditableText id="g2m2-hero-title-1" as="span" defaultValue="Solve Minecraft Missions" valueAr="حلّ مهامّ {{Minecraft}}" className="block whitespace-nowrap text-foreground text-[28px] sm:text-5xl lg:text-6xl" />
-                    <EditableText id="g2m2-hero-title-2" as="span" defaultValue="using Code." valueAr="بالشيفرة." className="block whitespace-nowrap text-primary text-[22px] sm:text-[45px] my-[4px] sm:my-[15px]" />
+                    <EditableText id="g2m2-hero-title-1" as="span" defaultValue="Build Your Own" valueAr="ابنِ ألعابك" className="block whitespace-nowrap text-foreground text-[28px] sm:text-5xl lg:text-6xl" />
+                    <EditableText id="g2m2-hero-title-2" as="span" defaultValue="Video Games." valueAr="الخاصة." className="block whitespace-nowrap text-primary text-[22px] sm:text-[45px] my-[4px] sm:my-[15px]" />
                   </>
                 ) : (
                   <>
-                    <EditableText id="g2-hero-title-1" as="span" defaultValue={"Code to Craft"} valueAr={"برمج لتبني"} className="block text-foreground text-[28px] sm:text-5xl lg:text-6xl whitespace-nowrap" />
-                    <EditableText id="g2-hero-title-2" as="span" defaultValue="in Minecraft" valueAr="في {{Minecraft}}" className="block text-primary text-[22px] sm:text-[45px] my-[4px] sm:my-[15px]" />
+                    <EditableText id="g2-hero-title-1" as="span" defaultValue={"Code & Think"} valueAr={"برمج وفكّر"} className="block text-foreground text-[28px] sm:text-5xl lg:text-6xl whitespace-nowrap" />
+                    <EditableText id="g2-hero-title-2" as="span" defaultValue="with Minecraft & AI" valueAr="مع {{Minecraft}} والذكاء الاصطناعي" className="block text-primary text-[22px] sm:text-[45px] my-[4px] sm:my-[15px]" />
                   </>
                 )}
               </h1>
               <EditableText
                 id={isM2 ? "g2m2-hero-body" : "g2-hero-body"}
                 as="p"
-                defaultValue={isM2 ? "Create smart programs that think and decide! Students build loops, use variables, and apply logical operators to guide their Minecraft agent through tricky adventures and fun coding challenges." : "Turn screen time into skill time! Students explore the foundations of Computer Science and use algorithms, loops, and conditionals to program agents and solve exciting coding challenges inside the Minecraft universe."}
-                valueAr={isM2 ? "أنشئ برامج ذكية تفكّر وتقرّر! يبني الطلاب الحلقات ويستخدمون المتغيّرات ويطبّقون المعاملات المنطقية لقيادة وكيلهم في {{Minecraft}} عبر مغامرات صعبة وتحدّيات برمجية ممتعة." : "حوّل وقت الشاشة إلى وقت مهارة! يستكشف الطلاب أساسيات علم الحاسوب ويستخدمون الخوارزميات والحلقات والشروط لبرمجة الوكلاء وحلّ تحدّيات برمجية مثيرة داخل عالم {{Minecraft}}."}
+                defaultValue={isM2 ? "Students design and build their own video games in MakeCode Arcade. They create sprites and backgrounds, use variables, scores and timers, and add loops, randomness, animation, sound effects, projectiles and multiplayer controls. Finally, they use tilemaps to build maze worlds that players can explore." : "Students learn how computers follow step-by-step instructions through fun Minecraft and Code.org puzzles. They explore algorithms, sequencing, events, patterns, loops and IF–ELSE decisions to guide characters through digital worlds, then meet artificial intelligence and use prompts to create with AI."}
+                valueAr={isM2 ? "يصمم الطلاب ألعاب الفيديو الخاصة بهم ويبنونها في {{MakeCode Arcade}}. ينشئون الكائنات والخلفيات، ويستخدمون المتغيّرات والنقاط والمؤقتات، ويضيفون الحلقات والعشوائية والرسوم المتحركة والمؤثرات الصوتية والمقذوفات وأدوات التحكم للاعبَين. وفي النهاية، يستخدمون خرائط المربعات لبناء عوالم متاهات يستكشفها اللاعبون." : "يتعلم الطلاب كيف تتبع الحواسيب التعليمات خطوة بخطوة من خلال ألغاز ممتعة في {{Minecraft}} و{{Code.org}}. يستكشفون الخوارزميات والتسلسل والأحداث والأنماط والحلقات وقرارات {{IF–ELSE}} لتوجيه الشخصيات في العوالم الرقمية، ثم يتعرّفون على الذكاء الاصطناعي ويستخدمون الأوامر النصية للإبداع به."}
                 className="text-base sm:text-lg text-slate-600 dark:text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8 sm:mb-10"
               />
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-5">
@@ -544,12 +545,12 @@ function Grade2PageInner() {
                 <img src={iconLesson} alt="" className="w-4 h-4 shrink-0" />
                 <span className="flex flex-nowrap items-center gap-0">
                   {isM2 ? (
-                    <EditableText id="g2m2-hero-stat" as="span" defaultValue="3 sections · 12 lessons · Minecraft Education" valueAr="3 أقسام · 12 درساً · {{Minecraft Education}}" />
+                    <EditableText id="g2m2-hero-stat" as="span" defaultValue="3 sections · 12 lessons · MakeCode Arcade" valueAr="3 أقسام · 12 درساً · {{MakeCode Arcade}}" />
                   ) : (
                     <>
                       <EditableText id="g2-hero-stat-1" as="span" defaultValue="3 modules · 12 lessons" valueAr="3 وحدات · 12 درساً" />
                       <span aria-hidden>&nbsp;·&nbsp;</span>
-                      <EditableText id="g2-hero-stat-2" as="span" defaultValue="Game-Based Learning" valueAr="تعلّم عبر الألعاب" />
+                      <EditableText id="g2-hero-stat-2" as="span" defaultValue="Minecraft, Code.org & AI" valueAr="{{Minecraft}} و{{Code.org}} والذكاء الاصطناعي" />
                     </>
                   )}
                 </span>
@@ -561,7 +562,7 @@ function Grade2PageInner() {
                 <EditableImage
                   id={isM2 ? "g2m2-hero-image" : "g2-hero-image"}
                   defaultSrc={isM2 ? g2M2HeroAsset : heroImg}
-                  alt={isM2 ? "Grade 2 Space Mission hero" : "Grade 2 Code & Craft hero"}
+                  alt={isM2 ? "Grade 2 Game Makers hero" : "Grade 2 Code & Think hero"}
                   width={1280}
                   height={960}
                   className="w-full h-auto object-contain rounded-2xl drop-shadow-2xl"
@@ -577,8 +578,8 @@ function Grade2PageInner() {
                   <EditableText
                     id={isM2 ? "g2m2-hero-badge-title" : "g2-hero-badge-title"}
                     as="div"
-                    defaultValue={isM2 ? "Earth’s Moon & Mars" : "Minecraft Code Town"}
-                    valueAr={isM2 ? "قمر الأرض والمرّيخ" : "بلدة {{Minecraft}} المبرمجة"}
+                    defaultValue={isM2 ? "Garden Maze Game" : "AI Dance Party"}
+                    valueAr={isM2 ? "لعبة متاهة الحديقة" : "حفلة الرقص بالذكاء الاصطناعي"}
                     className="font-semibold text-lg leading-tight"
                   />
                 </div>
@@ -607,77 +608,77 @@ function Grade2PageInner() {
             <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
               {(isM2 ? [
                 {
-                  icon: iconG5Logic,
+                  icon: iconController,
                   id: "g2m2-outcome-1",
-                  title: "Code Smart Mechanics",
-                  titleAr: "برمج آليّات ذكية",
-                  body: "Create programs that make decisions using logical operators and conditional loops (While & Repeat Until).",
-                  bodyAr: "أنشئ برامج تتّخذ القرارات باستخدام المعاملات المنطقية والحلقات الشرطية ({{While}} و {{Repeat Until}}).",
+                  title: "Create Sprites & Scenes",
+                  titleAr: "أنشئ الكائنات والمشاهد",
+                  body: "Design sprites and backgrounds, store them in variables, and control their position and size.",
+                  bodyAr: "صمّم الكائنات والخلفيات، وخزّنها في متغيّرات، وتحكّم في مواقعها وأحجامها.",
                 },
                 {
                   icon: iconDatabase,
                   id: "g2m2-outcome-2",
-                  title: "Manage Data",
-                  titleAr: "أدِر البيانات",
-                  body: "Understand variables and different data types to keep track of information like a real coder.",
-                  bodyAr: "افهم المتغيّرات وأنواع البيانات المختلفة لتتبّع المعلومات كمبرمج حقيقي.",
+                  title: "Keep Score & Time",
+                  titleAr: "احسب النقاط والوقت",
+                  body: "Use variables, scores, life points and countdown timers to make games interactive.",
+                  bodyAr: "استخدم المتغيّرات والنقاط ونقاط الحياة والمؤقت التنازلي لتجعل الألعاب تفاعلية.",
                 },
                 {
-                  icon: iconBug,
+                  icon: iconG5Logic,
                   id: "g2m2-outcome-3",
-                  title: "Debug & Trace",
-                  titleAr: "صحّح وتتبّع",
-                  body: "Learn the history of 'bugs' and master code tracing to identify and fix errors in complex scripts.",
-                  bodyAr: "تعلّم تاريخ 'الأخطاء البرمجية' وأتقن تتبّع الشيفرة لتحديد الأخطاء وإصلاحها في السكربتات المعقّدة.",
+                  title: "Add Game Mechanics",
+                  titleAr: "أضف آليات اللعب",
+                  body: "Add forever loops, randomness, animation, sound effects, projectiles, respawning and two-player controls.",
+                  bodyAr: "أضف حلقات التكرار المستمر والعشوائية والرسوم المتحركة والمؤثرات الصوتية والمقذوفات وإعادة الظهور وأدوات التحكم للاعبَين.",
                 },
                 {
                   icon: iconG5Pitch,
                   id: "g2m2-outcome-4",
-                  title: "Present with Confidence",
-                  titleAr: "قدّم بثقة",
-                  body: "Explore the basics of AI in Minecraft, build a final project, and present it to an audience using Canva.",
-                  bodyAr: "استكشف أساسيات الذكاء الاصطناعي في {{Minecraft}}، وابنِ مشروعاً نهائيّاً، وقدّمه للجمهور باستخدام {{Canva}}.",
+                  title: "Build Maze Worlds",
+                  titleAr: "ابنِ عوالم المتاهات",
+                  body: "Use tilemaps, camera following and IF conditions to build a maze game, then present it with Canva.",
+                  bodyAr: "استخدم خرائط المربعات وتتبّع الكاميرا وشروط {{IF}} لبناء لعبة متاهة، ثم اعرضها باستخدام {{Canva}}.",
                 },
               ] : [
                 {
                   icon: iconCodeXml,
                   id: "g2-outcome-1",
-                  title: "Understand Computer Science",
-                  titleAr: "افهم علم الحاسوب",
-                  body: "Discover how computers work and explore the different fields of technology.",
-                  bodyAr: "اكتشف كيف تعمل الحواسيب واستكشف مختلف مجالات التكنولوجيا.",
+                  title: "Think in Algorithms",
+                  titleAr: "فكّر بالخوارزميات",
+                  body: "Write step-by-step algorithms and put commands in the right sequence to complete tasks.",
+                  bodyAr: "اكتب خوارزميات خطوة بخطوة ورتّب الأوامر بالتسلسل الصحيح لإنجاز المهام.",
                 },
                 {
                   icon: iconBrick,
                   id: "g2-outcome-2",
-                  title: "Master Algorithmic Thinking",
-                  titleAr: "أتقن التفكير الخوارزمي",
-                  body: "Learn to write clear algorithms and use sequencing to create structured programs.",
-                  bodyAr: "تعلّم كتابة خوارزميات واضحة واستخدام التسلسل لإنشاء برامج منظّمة.",
+                  title: "Spot Patterns & Loops",
+                  titleAr: "اكتشف الأنماط والحلقات",
+                  body: "Recognize repeating patterns and turn them into Repeat and Repeat Until loops.",
+                  bodyAr: "تعرّف على الأنماط المتكررة وحوّلها إلى حلقات {{Repeat}} و{{Repeat Until}}.",
                 },
                 {
                   icon: iconDatabase,
                   id: "g2-outcome-3",
-                  title: "Control Program Flow",
-                  titleAr: "تحكّم بتدفّق البرنامج",
-                  body: "Apply events, loops, and conditionals to automate tasks inside Minecraft.",
-                  bodyAr: "طبّق الأحداث والحلقات والشروط لأتمتة المهامّ داخل {{Minecraft}}.",
+                  title: "React to Events",
+                  titleAr: "تفاعل مع الأحداث",
+                  body: "Use keyboard, mouse and button events to make digital worlds interactive.",
+                  bodyAr: "استخدم أحداث لوحة المفاتيح والفأرة والأزرار لتجعل العوالم الرقمية تفاعلية.",
                 },
                 {
                   icon: iconController,
                   id: "g2-outcome-4",
-                  title: "Solve Puzzles with Code",
-                  titleAr: "حلّ الألغاز بالشيفرة",
-                  body: "Program digital agents to navigate mazes, build structures, and complete space missions.",
-                  bodyAr: "برمج الوكلاء الرقميين للتنقّل في المتاهات وبناء الهياكل وإكمال المهامّ الفضائية.",
+                  title: "Make Decisions",
+                  titleAr: "اتخذ القرارات",
+                  body: "Use IF and IF–ELSE conditions so characters choose between different actions.",
+                  bodyAr: "استخدم شروط {{IF}} و{{IF–ELSE}} لتختار الشخصيات بين أفعال مختلفة.",
                 },
                 {
                   icon: iconBug,
                   id: "g2-outcome-5",
-                  title: "Hunt Down Bugs",
-                  titleAr: "اصطد الأخطاء",
-                  body: "Develop critical debugging techniques to identify and fix errors in broken code.",
-                  bodyAr: "طوّر تقنيات تصحيح نقدية لتحديد الأخطاء وإصلاحها في الشيفرة المعطّلة.",
+                  title: "Meet & Train AI",
+                  titleAr: "تعرّف على الذكاء الاصطناعي ودرّبه",
+                  body: "Discover how AI learns from training examples and use clear prompts to create with AI.",
+                  bodyAr: "اكتشف كيف يتعلم الذكاء الاصطناعي من أمثلة التدريب، واستخدم أوامر واضحة للإبداع به.",
                 },
               ]).map(({ icon, id, title, titleAr, body, bodyAr }) => (
                 <div
@@ -733,13 +734,13 @@ function Grade2PageInner() {
               {(isM2 ? [
                 {
                   id: "g2m2-minecraft",
-                  logo: logoMblock,
-                  alt: "Minecraft Education Edition logo",
+                  logo: logoMakecode,
+                  alt: "Microsoft MakeCode Arcade logo",
                   tint: "bg-primary-soft",
-                  title: "Minecraft Education",
-                  titleAr: "{{Minecraft Education}}",
-                  body: "A game-based learning platform where students write code to control an agent, build structures, and solve interactive 3D missions.",
-                  bodyAr: "منصّة تعلّم قائمة على الألعاب يكتب فيها الطلاب الشيفرة للتحكّم بوكيل وبناء الهياكل وحلّ مهامّ ثلاثية الأبعاد تفاعلية.",
+                  title: "MakeCode Arcade",
+                  titleAr: "{{MakeCode Arcade}}",
+                  body: "Microsoft's block-based game studio, where students create sprites, backgrounds and tilemaps, then code scores, timers, projectiles and multiplayer controls into playable retro games.",
+                  bodyAr: "استوديو الألعاب من {{Microsoft}} القائم على البرمجة بالكتل، حيث ينشئ الطلاب الكائنات والخلفيات وخرائط المربعات، ثم يبرمجون النقاط والمؤقتات والمقذوفات وأدوات التحكم للاعبَين في ألعاب حقيقية قابلة للعب.",
                 },
                 {
                   id: "g2m2-canva",
@@ -748,8 +749,8 @@ function Grade2PageInner() {
                   tint: "bg-[#FCF9E5]",
                   title: "Canva",
                   titleAr: "{{Canva}}",
-                  body: "A creative design tool used to introduce young students to visual communication, storytelling, and presentation building.",
-                  bodyAr: "أداة تصميم إبداعية تُستخدم لتعريف الطلاب الصغار بالتواصل البصري والسرد وبناء العروض التقديمية.",
+                  body: "A creative design tool students use to build slides and present their finished maze game to an audience.",
+                  bodyAr: "أداة تصميم إبداعية يستخدمها الطلاب لإعداد الشرائح وعرض لعبة المتاهة المكتملة أمام الجمهور.",
                 },
               ] : [
                 {
@@ -757,10 +758,10 @@ function Grade2PageInner() {
                   logo: logoMblock,
                   alt: "Minecraft Education Edition logo",
                   tint: "bg-primary-soft",
-                  title: "Minecraft Education Edition",
-                  titleAr: "{{Minecraft Education Edition}}",
-                  body: "A game-based learning platform where students use block coding to control agents, alter the game world, and solve complex spatial puzzles.",
-                  bodyAr: "منصّة تعلّم قائمة على الألعاب يستخدم فيها الطلاب البرمجة بالكتل للتحكّم بالوكلاء وتعديل عالم اللعبة وحلّ ألغاز مكانية معقّدة.",
+                  title: "Minecraft & Code.org",
+                  titleAr: "{{Minecraft}} و{{Code.org}}",
+                  body: "Game-based puzzles in Minecraft Designer and Code.org, where students order commands, use events, loops and IF–ELSE decisions, then build an AI dance party with Mix & Move with AI.",
+                  bodyAr: "ألغاز قائمة على الألعاب في {{Minecraft Designer}} و{{Code.org}}، يرتّب فيها الطلاب الأوامر ويستخدمون الأحداث والحلقات وقرارات {{IF–ELSE}}، ثم يبنون حفلة رقص بالذكاء الاصطناعي باستخدام {{Mix & Move with AI}}.",
                 },
                 {
                   id: "canva",
@@ -769,8 +770,8 @@ function Grade2PageInner() {
                   tint: "bg-[#FCF9E5]",
                   title: "Canva",
                   titleAr: "{{Canva}}",
-                  body: "A creative design tool used to introduce young students to visual communication and presentation building.",
-                  bodyAr: "أداة تصميم إبداعية تُستخدم لتعريف الطلاب الصغار بالتواصل البصري وبناء العروض التقديمية.",
+                  body: "A creative design tool students use to organize ideas with clear text and pictures and present what they learned during the semester.",
+                  bodyAr: "أداة تصميم إبداعية يستخدمها الطلاب لتنظيم أفكارهم بنصوص واضحة وصور مناسبة، وعرض ما تعلموه خلال الفصل الدراسي.",
                 },
               ]).map((t) => (
                 <div
@@ -814,14 +815,14 @@ function Grade2PageInner() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 md:py-28">
             <div className="text-center mb-12 sm:mb-16 md:mb-20">
               <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.25] mb-5">
-                <EditableText id="g2-path-title-1" as="span" defaultValue="Three modules." valueAr="ثلاث وحدات." className="block" />
-                <EditableText id="g2-path-title-2" as="span" defaultValue="A Coded Space Mission At The End." valueAr="مشروع مبرمج في النهاية." className="block" />
+                <EditableText id="g2-path-title-1" as="span" defaultValue={isM2 ? "Three sections." : "Three modules."} valueAr={isM2 ? "ثلاثة أقسام." : "ثلاث وحدات."} className="block" />
+                <EditableText id="g2-path-title-2" as="span" defaultValue={isM2 ? "A maze game at the end." : "An AI dance party at the end."} valueAr={isM2 ? "لعبة متاهة في النهاية." : "حفلة رقص بالذكاء الاصطناعي في النهاية."} className="block" />
               </h2>
               <EditableText
                 id="g2-path-body"
                 as="p"
-                defaultValue="From your first algorithm to a fully coded Minecraft project."
-                valueAr="من أوّل خوارزمية إلى مشروع {{Minecraft}} مبرمج بالكامل."
+                defaultValue={isM2 ? "From your first pixel card to a playable Garden Maze game." : "From your first algorithm to an AI-powered dance party."}
+                valueAr={isM2 ? "من أول بطاقة بكسل إلى لعبة متاهة الحديقة القابلة للعب." : "من أول خوارزمية إلى حفلة رقص مدعومة بالذكاء الاصطناعي."}
                 className="text-lg text-muted-foreground max-w-2xl mx-auto"
               />
             </div>
@@ -844,8 +845,8 @@ function Grade2PageInner() {
               <EditableText
                 id="g2-skills-body"
                 as="p"
-                defaultValue="Every graduate leaves with sharp logic, sturdy resilience, and the soft skills to share their coded worlds."
-                valueAr="كلّ خرّيج صفّ ثانٍ يغادر بمنطق حادّ ومرونة قوية ومهارات شخصية تؤهّله لمشاركة عوالمه المبرمجة."
+                defaultValue="Every Grade 2 student leaves with clear logic, creative confidence, and the skills to share what they build."
+                valueAr="كل طالب في الصف الثاني يغادر بمنطق واضح وثقة إبداعية ومهارات تمكّنه من مشاركة ما يبنيه."
                 className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto"
               />
             </div>
@@ -922,13 +923,13 @@ function Grade2PageInner() {
             <div className="text-center mb-12 sm:mb-16">
               <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.3] mb-5">
                 <EditableText id={isM2 ? "g2m2-capstone-title-1" : "g2-capstone-title-1"} as="span" defaultValue={isM2 ? "The Graduation Project" : "The Graduation Project"} valueAr={isM2 ? "مشروع التخرّج" : "مشروع التخرّج"} className="block" />
-                <EditableText id={isM2 ? "g2m2-capstone-title-2" : "g2-capstone-title-2"} as="span" defaultValue={isM2 ? "Earth’s Moon & Mars" : "Minecraft Code Town."} valueAr={isM2 ? "قمر الأرض والمرّيخ" : "بلدة {{Minecraft}} المبرمجة."} className="block text-primary" />
+                <EditableText id={isM2 ? "g2m2-capstone-title-2" : "g2-capstone-title-2"} as="span" defaultValue={isM2 ? "Garden Maze Game." : "AI Dance Party."} valueAr={isM2 ? "لعبة متاهة الحديقة." : "حفلة الرقص بالذكاء الاصطناعي."} className="block text-primary" />
               </h2>
               <EditableText
                 id={isM2 ? "g2m2-capstone-body" : "g2-capstone-body"}
                 as="p"
-                defaultValue={isM2 ? "By the end of this module, every student programs their Minecraft Agent through 'The Experiment' using advanced logic, then presents their project on Canva." : "By the end of this course, every student programs their Minecraft Agent to construct, automate, and proudly present an entire coded town."}
-                valueAr={isM2 ? "بنهاية هذه الوحدة، يبرمج كلّ طالب وكيله في {{Minecraft}} عبر مهمّة 'التجربة' باستخدام المنطق المتقدّم، ثم يقدّم مشروعه على {{Canva}}." : "بنهاية الكورس، يبرمج كلّ طالب وكيله في {{Minecraft}} لبناء وأتمتة وعرض بلدة مبرمجة كاملة بفخر."}
+                defaultValue={isM2 ? "By the end of this module, every student builds a Garden Maze game in MakeCode Arcade, tests it, and presents it with Canva slides." : "By the end of this module, every student designs an AI-powered dance party with Mix & Move with AI and presents it to an audience."}
+                valueAr={isM2 ? "بنهاية هذه الوحدة، يبني كل طالب لعبة متاهة الحديقة في {{MakeCode Arcade}}، ويختبرها، ثم يعرضها بشرائح {{Canva}}." : "بنهاية هذه الوحدة، يصمم كل طالب حفلة رقص مدعومة بالذكاء الاصطناعي باستخدام {{Mix & Move with AI}} ويعرضها أمام الجمهور."}
                 className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed"
               />
             </div>
@@ -937,80 +938,80 @@ function Grade2PageInner() {
               const items = isM2 ? [
                 {
                   id: "g2m2-p1",
-                  title: "Earth’s Moon & Mars Space Mission",
-                  titleAr: "مهمّة فضاء قمر الأرض والمرّيخ",
-                  intro: "Students apply all their advanced logic to program a space mission in Minecraft! Using variables, loops, and functions, they guide their agent through 'The Experiment' mission.",
-                  introAr: "يطبّق الطلاب كلّ منطقهم المتقدّم لبرمجة مهمّة فضائية في {{Minecraft}}! باستخدام المتغيّرات والحلقات والدوال، يقودون وكيلهم عبر مهمّة 'التجربة'.",
+                  title: "Garden Maze Game",
+                  titleAr: "لعبة متاهة الحديقة",
+                  intro: "Students build a Garden Maze game in which the player moves through paths, collects items, and reaches the exit.",
+                  introAr: "يبني الطلاب لعبة متاهة الحديقة، يتحرك فيها اللاعب عبر المسارات ويجمع العناصر حتى يصل إلى المخرج.",
                   bullets: [
-                    "Variables in Action: Track scores, lives, and game state in real time.",
-                    "Reusable Functions: Break the mission into clean, reusable code blocks.",
-                    "Conditional Loops: Keep the agent running until the mission succeeds.",
+                    "Tilemap Worlds: Build the maze with tilemaps, walls and paths, and keep the player in view with camera following.",
+                    "Collect & Score: Pick up items, update the score and play sound effects.",
+                    "Reach the Exit: Use IF conditions to finish the game when the player reaches the EXIT.",
                   ],
                   bulletsAr: [
-                    "المتغيّرات في العمل: تتبّع النقاط والأرواح وحالة اللعبة في الوقت الفعلي.",
-                    "دوال قابلة لإعادة الاستخدام: قسّم المهمّة إلى كتل شيفرة نظيفة قابلة لإعادة الاستخدام.",
-                    "الحلقات الشرطية: أبقِ الوكيل يعمل حتى تنجح المهمّة.",
+                    "عوالم خرائط المربعات: ابنِ المتاهة بخرائط المربعات والجدران والمسارات، وأبقِ اللاعب ظاهرًا بتتبّع الكاميرا.",
+                    "اجمع النقاط: التقط العناصر، وحدّث النقاط، وشغّل المؤثرات الصوتية.",
+                    "الوصول إلى المخرج: استخدم شروط {{IF}} لإنهاء اللعبة عندما يصل اللاعب إلى المخرج.",
                   ],
                   image: g2M2SpaceMissionAsset,
                   exportImage: marioPreviewStaticImg as string | undefined,
-                  alt: "Earth's Moon & Mars space mission preview",
+                  alt: "Garden Maze game preview",
                 },
                 {
                   id: "g2m2-p2",
-                  title: "Pitch & Present",
-                  titleAr: "العرض والتقديم",
-                  intro: "Step into the spotlight. Students use Canva to design visual slides, reflect on their Minecraft coding journey, and proudly present their project to parents.",
-                  introAr: "اخطُ نحو الأضواء. يستخدم الطلاب {{Canva}} لتصميم شرائح بصرية، ويستعيدون رحلتهم البرمجية في {{Minecraft}}، ويقدّمون مشروعهم بفخر أمام الأهل.",
+                  title: "Test & Present",
+                  titleAr: "الاختبار والعرض",
+                  intro: "Students test their game, fix what is not working, and present it with Canva slides.",
+                  introAr: "يختبر الطلاب لعبتهم، ويصلحون ما لا يعمل، ثم يعرضونها بشرائح {{Canva}}.",
                   bullets: [
-                    "Visual Slides: Design Canva slides that walk through the coding journey.",
-                    "Coding Reflection: Highlight favorite moments and breakthroughs.",
+                    "Playtest: Check every path, item and the exit before sharing.",
+                    "Canva Slides: Show how the game works and the coding behind it.",
                   ],
                   bulletsAr: [
-                    "شرائح بصرية: صمّم شرائح {{Canva}} تستعرض الرحلة البرمجية.",
-                    "تأمّل برمجي: أبرز اللحظات المفضّلة والإنجازات.",
+                    "تجربة اللعب: تحقّق من كل مسار وعنصر ومن المخرج قبل المشاركة.",
+                    "شرائح {{Canva}}: اعرض طريقة عمل اللعبة والبرمجة التي تقف خلفها.",
                   ],
                   image: g2M2PitchImg,
                   exportImage: undefined as string | undefined,
-                  alt: "Student presenting their Minecraft project on stage",
+                  alt: "Student presenting their game on stage",
                 },
               ] : [
                 {
                   id: "p1",
-                  title: "Minecraft Code Town",
-                  titleAr: "بلدة {{Minecraft}} المبرمجة",
-                  intro: "Bring it all together! Students apply algorithms, loops, and conditionals to program their Minecraft Agent to automatically construct a structured, multi-building town from scratch.",
-                  introAr: "اجمع كلّ شيء معاً! يطبّق الطلاب الخوارزميات والحلقات والشروط لبرمجة وكيل {{Minecraft}} لبناء بلدة منظّمة متعدّدة المباني من الصفر تلقائيّاً.",
+                  title: "Mix & Move AI Dance Party",
+                  titleAr: "حفلة الرقص بالذكاء الاصطناعي {{Mix & Move}}",
+                  intro: "Students design an AI-powered dance party using Mix & Move with AI. They write clear prompts to create dancers and music, and apply sequencing, loops and events to bring the scene to life.",
+                  introAr: "يصمم الطلاب حفلة رقص مدعومة بالذكاء الاصطناعي باستخدام {{Mix & Move with AI}}. يكتبون أوامر واضحة لإنشاء الراقصين والموسيقى، ويطبّقون التسلسل والحلقات والأحداث لإضفاء الحيوية على المشهد.",
                   bullets: [
-                    "Smart Algorithms: Plan and sequence every step the Agent takes.",
-                    "Automated Builds: Use loops to construct multiple buildings efficiently.",
-                    "Conditional Logic: Let the Agent make decisions based on its surroundings.",
+                    "Clear Prompts: Write detailed prompts that design a dancer and mix the music.",
+                    "Sequencing & Loops: Put dance moves in order and repeat them.",
+                    "Events: Make the party react to the player's actions.",
                   ],
                   bulletsAr: [
-                    "خوارزميات ذكية: خطّط ورتّب كلّ خطوة يقوم بها الوكيل.",
-                    "بناء آلي: استخدم الحلقات لبناء عدّة مبانٍ بكفاءة.",
-                    "منطق شرطي: دع الوكيل يتّخذ قرارات بناءً على محيطه.",
+                    "أوامر واضحة: اكتب أوامر مفصّلة لتصميم الراقص ودمج الموسيقى.",
+                    "التسلسل والحلقات: رتّب حركات الرقص وكرّرها.",
+                    "الأحداث: اجعل الحفلة تتفاعل مع أفعال اللاعب.",
                   ],
                   image: fitmeAppImg,
                   exportImage: fitmeAppStaticImg as string | undefined,
-                  alt: "Minecraft Code Town preview",
+                  alt: "AI dance party preview",
                 },
                 {
                   id: "p2",
-                  title: "Pitch & Present",
-                  titleAr: "العرض والتقديم",
-                  intro: "Step into the spotlight. Students use Canva to design visual slides, reflect on their favorite coding moments, and proudly present their Code Town to parents.",
-                  introAr: "اخطُ نحو الأضواء. يستخدم الطلاب {{Canva}} لتصميم شرائح بصرية، ويتأمّلون لحظاتهم البرمجية المفضّلة، ويقدّمون بفخر بلدتهم المبرمجة أمام الأهل.",
+                  title: "Present & Celebrate",
+                  titleAr: "اعرض إنجازاتك واحتفل بها",
+                  intro: "Students learn what makes an effective presentation and use Canva to create slides that showcase what they learned during the semester, then present their work confidently to an audience.",
+                  introAr: "يتعرّف الطلاب على عناصر العرض التقديمي الفعّال، ويستخدمون {{Canva}} لإنشاء شرائح تعرض ما تعلموه خلال الفصل الدراسي، ثم يقدّمون عملهم أمام الجمهور بثقة.",
                   bullets: [
-                    "Visual Slides: Design Canva slides that walk through the coding journey.",
-                    "Coding Reflection: Highlight favorite moments and breakthroughs.",
+                    "Visual Slides: Organize ideas with clear text and relevant pictures.",
+                    "Confident Delivery: Present your project and explain how you built it.",
                   ],
                   bulletsAr: [
-                    "شرائح بصرية: صمّم شرائح {{Canva}} تروي رحلة البرمجة.",
-                    "تأمّل برمجي: أبرز اللحظات المفضّلة ولحظات الاختراق.",
+                    "شرائح بصرية: نظّم أفكارك بنصوص واضحة وصور مناسبة.",
+                    "عرض واثق: قدّم مشروعك واشرح كيف بنيته.",
                   ],
                   image: pitchStageImg,
                   exportImage: undefined as string | undefined,
-                  alt: "Student presenting their Code Town on stage",
+                  alt: "Student presenting their project on stage",
                 },
               ];
               return (
