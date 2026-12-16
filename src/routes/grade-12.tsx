@@ -12,11 +12,11 @@ import g12M2Section01 from "@/assets/g12-m2-section-01.png";
 import g12M2Section02 from "@/assets/g12-m2-section-02.png";
 import g12M2Section03 from "@/assets/g12-m2-section-03.png";
 import g12M2ToolGithub from "@/assets/github-mark.svg";
-import g12M2CapstoneDeployment from "@/assets/g12-m2-capstone-deployment.webp";
-import g12M2CapstoneUber from "@/assets/g12-m2-capstone-uber.webp";
+import g12M2CapstoneDeployment from "@/assets/g12-m2-capstone-github-talabat.webp";
+import g12M2CapstoneUber from "@/assets/g12-m2-capstone-talabat-zones.webp";
 import { Download } from "lucide-react";
 import heroImg from "@/assets/g12-hero.webp";
-import g12M2HeroImg from "@/assets/g12-m2-hero.jpg";
+import g12M2HeroImg from "@/assets/g12-m2-hero-talabat.webp";
 import ischoolLogo from "@/assets/ischool-logo.webp";
 import capstone1Img from "@/assets/g12-capstone-1.webp";
 import capstone1StaticImg from "@/assets/g4-capstone-1-static.webp";
@@ -58,7 +58,7 @@ export const Route = createFileRoute("/grade-12")({
       {
         name: "description",
         content:
-          "Grade 12 AI Engineering journey: master Python, Pandas, NumPy, and Google Colab to clean, analyze, and visualize real-world data.",
+          "Grade 12 AI Engineering journey: analyze real-world data with Python, Pandas and NumPy, then build, evaluate and share machine-learning models.",
       },
       { property: "og:title", content: "Grade 12 — AI Engineering" },
       {
@@ -769,14 +769,14 @@ function Grade12PageInner() {
                     <ModuleTag number={2} name="Smart Models" nameAr="النماذج الذكية" lang={lang} />
                   </div>
                   <h1 className="text-[33px] sm:text-[45px] md:text-[57px] lg:text-[69px] font-semibold leading-[1.3] tracking-tight mb-6">
-                    <EditableText id="g12m2-hero-title-1" as="span" defaultValue="Build Predictive Models" valueAr="ابنِ نماذج تنبّؤية" className="block text-foreground text-[28px] sm:text-5xl lg:text-6xl" />
-                    <EditableText id="g12m2-hero-title-2" as="span" defaultValue="from Data to Decisions" valueAr="من البيانات إلى القرارات" className="block text-primary text-[22px] sm:text-[45px] my-[4px] sm:my-[15px]" />
+                    <EditableText id="g12m2-hero-title-1" as="span" defaultValue="Build Smart Models" valueAr="ابنِ نماذج ذكية" className="block text-foreground text-[28px] sm:text-5xl lg:text-6xl" />
+                    <EditableText id="g12m2-hero-title-2" as="span" defaultValue="with Machine Learning" valueAr="بالتعلّم الآلي" className="block text-primary text-[22px] sm:text-[45px] my-[4px] sm:my-[15px]" />
                   </h1>
                   <EditableText
                     id="g12m2-hero-body"
                     as="p"
-                    defaultValue="Step into the world of advanced Data Science! Students learn to preprocess complex data, engineer robust features, and train sophisticated machine learning models including Linear Regression, Decision Trees, and Random Forests. By bridging AI assistance with business acumen, they will transform raw data into powerful predictive engines."
-                    valueAr="ادخل إلى عالم علم البيانات المتقدّم! يتعلّم الطلاب معالجة البيانات المعقّدة، وهندسة الميزات القوية، وتدريب نماذج تعلّم آلي متطوّرة تشمل الانحدار الخطّي وأشجار القرار والغابات العشوائية. ومن خلال الجمع بين مساعدة الذكاء الاصطناعي وذكاء الأعمال، يحوّلون البيانات الخام إلى محرّكات تنبّؤ قوية."
+                    defaultValue="Students advance from data analysis to machine learning. They build regression, classification and clustering models, evaluate them with the right metrics, and choose the best model using evidence. They also explore neural networks, image recognition, pre-trained models and responsible AI, then apply everything to a real-world machine-learning project."
+                    valueAr="ينتقل الطلاب من تحليل البيانات إلى التعلّم الآلي. يبنون نماذج الانحدار والتصنيف والتجميع، ويقيّمونها بالمقاييس المناسبة، ويختارون أفضل نموذج بناءً على الأدلة. كما يستكشفون الشبكات العصبية والتعرّف على الصور والنماذج المدرّبة مسبقًا والاستخدام المسؤول للذكاء الاصطناعي، ثم يطبّقون كل ذلك في مشروع تعلّم آلي واقعي."
                     className="text-base sm:text-lg text-slate-600 dark:text-muted-foreground leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8 sm:mb-10"
                   />
                   <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-sm text-muted-foreground">
@@ -784,7 +784,7 @@ function Grade12PageInner() {
                     <span className="flex flex-nowrap items-center gap-0">
                       <EditableText id="g12m2-hero-stat-1" as="span" defaultValue="3 sections · 12 lessons" valueAr="3 أقسام · 12 درساً" />
                       <span aria-hidden>&nbsp;·&nbsp;</span>
-                      <EditableText id="g12m2-hero-stat-2" as="span" defaultValue="Predictive Machine Learning" valueAr="تعلّم آلي تنبّؤي" />
+                      <EditableText id="g12m2-hero-stat-2" as="span" defaultValue="Machine Learning & Modern AI" valueAr="التعلّم الآلي والذكاء الاصطناعي الحديث" />
                     </span>
                   </div>
                 </div>
@@ -794,17 +794,17 @@ function Grade12PageInner() {
                     <EditableImage
                       id="g12m2-hero-image"
                       defaultSrc={g12M2HeroImg}
-                      alt="Food delivery time predictor app mockup"
-                      width={702}
-                      height={1234}
+                      alt="Talabat delivery zones: Elbow Method chart and clustered zone types"
+                      width={1400}
+                      height={1866}
                       className="w-full h-auto object-contain rounded-2xl drop-shadow-2xl"
                     />
                     <div className="absolute -bottom-4 -right-2 md:-right-4 bg-accent text-accent-foreground rounded-2xl px-5 py-3 shadow-pop -rotate-3">
                       <EditableText
                         id="g12m2-hero-floating-tag"
                         as="div"
-                        defaultValue="Delivery Time Predictor"
-                        valueAr="متنبّئ وقت التوصيل"
+                        defaultValue="Talabat Delivery Zones"
+                        valueAr="مناطق توصيل طلبات"
                         className="font-semibold text-lg leading-tight"
                       />
                     </div>
@@ -821,7 +821,7 @@ function Grade12PageInner() {
                 <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.25] mb-5 text-foreground">
                   <EditableText id="g12m2-tools-title" as="span" defaultValue="The Tech Stack." valueAr="منظومة التقنيات." className="block" />
                 </h2>
-                <EditableText id="g12m2-tools-body" as="p" defaultValue="Professional algorithms and deployment platforms used by data scientists." valueAr="خوارزميات احترافية ومنصّات نشر يستخدمها علماء البيانات." className="text-lg text-muted-foreground max-w-2xl mx-auto" />
+                <EditableText id="g12m2-tools-body" as="p" defaultValue="The professional tools data scientists use to build, test and share machine-learning projects." valueAr="الأدوات الاحترافية التي يستخدمها علماء البيانات لبناء مشاريع التعلّم الآلي واختبارها ومشاركتها." className="text-lg text-muted-foreground max-w-2xl mx-auto" />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto justify-items-center">
@@ -833,8 +833,8 @@ function Grade12PageInner() {
                     tint: "bg-primary-soft",
                     title: "Python",
                     titleAr: "{{Python}}",
-                    body: "The industry-standard language for machine learning. Students use Python to preprocess data, engineer features, and train predictive models end-to-end.",
-                    bodyAr: "اللغة المعيارية في الصناعة للتعلّم الآلي. يستخدم الطلاب {{Python}} لمعالجة البيانات وهندسة الميزات وتدريب النماذج التنبّؤية من البداية إلى النهاية.",
+                    body: "The industry-standard language for machine learning. Students use Python to prepare data, then build regression, classification, clustering and neural-network models.",
+                    bodyAr: "اللغة المعيارية في الصناعة للتعلّم الآلي. يستخدم الطلاب {{Python}} لتجهيز البيانات، ثم بناء نماذج الانحدار والتصنيف والتجميع والشبكات العصبية.",
                   },
                   {
                     id: "colab",
@@ -843,8 +843,8 @@ function Grade12PageInner() {
                     tint: "bg-[#FCF9E5]",
                     title: "Google Colab",
                     titleAr: "{{Google Colab}}",
-                    body: "A cloud-based notebook environment for training and evaluating machine learning models directly in the browser, no setup required.",
-                    bodyAr: "بيئة دفاتر سحابية لتدريب وتقييم نماذج التعلّم الآلي مباشرة في المتصفّح دون أيّ إعداد.",
+                    body: "A cloud notebook where students train, compare and evaluate their models directly in the browser, with no setup required.",
+                    bodyAr: "دفتر سحابي يدرّب فيه الطلاب نماذجهم ويقارنونها ويقيّمونها مباشرة في المتصفّح دون أي إعداد.",
                   },
                   {
                     id: "github",
@@ -853,8 +853,8 @@ function Grade12PageInner() {
                     tint: "bg-[#F0F4FF]",
                     title: "GitHub",
                     titleAr: "{{GitHub}}",
-                    body: "The professional platform where students version control their code, publish their ML projects, and build a portfolio recruiters can actually browse.",
-                    bodyAr: "المنصّة الاحترافية حيث يدير الطلاب إصدارات الكود، وينشرون مشاريع التعلّم الآلي، ويبنون محفظة يمكن للمسؤولين عن التوظيف تصفّحها فعلاً.",
+                    body: "The professional platform where students publish their machine-learning project in an organized repository with a clear README to share with others.",
+                    bodyAr: "المنصّة الاحترافية التي ينشر عليها الطلاب مشروع التعلّم الآلي في مستودع منظّم مع ملف {{README}} واضح لمشاركته مع الآخرين.",
                   },
                 ].map((t) => (
                   <div
@@ -888,17 +888,17 @@ function Grade12PageInner() {
               <div className="text-center mb-12 sm:mb-16">
                 <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.3] mb-5 text-foreground">
                   <EditableText id="g12m2-outcomes-title-1" as="span" defaultValue="Four Learning Outcomes." valueAr="أربع نتائج تعلّم." className="block" />
-                  <EditableText id="g12m2-outcomes-title-2" as="span" defaultValue="One Data Scientist." valueAr="عالم بيانات واحد." className="block" />
+                  <EditableText id="g12m2-outcomes-title-2" as="span" defaultValue="One ML Engineer." valueAr="مهندس تعلّم آلي واحد." className="block" />
                 </h2>
-                <EditableText id="g12m2-outcomes-body" as="p" defaultValue="Real, transferable skills bridging predictive algorithms and business strategy." valueAr="مهارات حقيقية وقابلة للنقل تجسر بين الخوارزميات التنبّؤية واستراتيجية الأعمال." className="text-lg text-muted-foreground max-w-2xl mx-auto" />
+                <EditableText id="g12m2-outcomes-body" as="p" defaultValue="Real, transferable skills, from your first model to evidence-based business recommendations." valueAr="مهارات حقيقية وقابلة للنقل، من أول نموذج إلى توصيات أعمال قائمة على الأدلة." className="text-lg text-muted-foreground max-w-2xl mx-auto" />
               </div>
 
               <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
                 {[
-                  { icon: iconCodeXml, id: "g12m2-outcome-1", title: "Engineer Data Features", titleAr: "هندسة ميزات البيانات", body: "Transform raw datasets through encoding, scaling, and advanced feature selection techniques to optimize model performance.", bodyAr: "حوّل مجموعات البيانات الخام عبر الترميز والتحجيم وتقنيات اختيار الميزات المتقدّمة لتحسين أداء النموذج." },
-                  { icon: iconBrick, id: "g12m2-outcome-2", title: "Train Machine Learning Models", titleAr: "درّب نماذج التعلّم الآلي", body: "Implement and combine regression and classification algorithms to make accurate, data-driven predictions.", bodyAr: "طبّق وادمج خوارزميات الانحدار والتصنيف لإجراء تنبّؤات دقيقة قائمة على البيانات." },
-                  { icon: iconDatabase, id: "g12m2-outcome-3", title: "Evaluate & Optimize", titleAr: "قيّم وحسّن", body: "Use advanced evaluation metrics and data splitting strategies to ensure AI models are highly reliable.", bodyAr: "استخدم مقاييس تقييم متقدّمة واستراتيجيات تقسيم البيانات لضمان أن تكون نماذج الذكاء الاصطناعي موثوقة للغاية." },
-                  { icon: iconController, id: "g12m2-outcome-4", title: "Bridge Tech & Business", titleAr: "اجسر بين التقنية والأعمال", body: "Apply AI models to real-world business logistics and showcase projects professionally on a GitHub portfolio.", bodyAr: "طبّق نماذج الذكاء الاصطناعي على لوجستيات الأعمال الواقعية واعرض المشاريع باحترافية على محفظة {{GitHub}}." },
+                  { icon: iconCodeXml, id: "g12m2-outcome-1", title: "Build Predictive Models", titleAr: "ابنِ نماذج تنبّؤية", body: "Predict numbers and categories with Linear Regression, Logistic Regression, kNN, Decision Trees and Random Forests.", bodyAr: "تنبّأ بالأرقام والفئات باستخدام الانحدار الخطي والانحدار اللوجستي و{{kNN}} وأشجار القرار والغابات العشوائية." },
+                  { icon: iconBrick, id: "g12m2-outcome-2", title: "Evaluate & Improve Models", titleAr: "قيّم النماذج وحسّنها", body: "Judge models with accuracy, confusion matrices, precision, recall and F1, and fix overfitting with cross-validation.", bodyAr: "قيّم النماذج بالدقة ومصفوفة الالتباس والدقة النوعية والاستدعاء و{{F1}}، وعالج فرط التخصيص بالتحقق المتقاطع." },
+                  { icon: iconDatabase, id: "g12m2-outcome-3", title: "Discover Hidden Patterns", titleAr: "اكتشف الأنماط الخفية", body: "Use unsupervised learning and K-Means clustering, with the Elbow Method, to group similar data.", bodyAr: "استخدم التعلّم غير الموجّه والتجميع بـ{{K-Means}} مع طريقة المرفق لتجميع البيانات المتشابهة." },
+                  { icon: iconController, id: "g12m2-outcome-4", title: "Explore Modern AI Responsibly", titleAr: "استكشف الذكاء الاصطناعي الحديث بمسؤولية", body: "Build a neural network, use pre-trained image models, and discuss AI limits, bias and privacy.", bodyAr: "ابنِ شبكة عصبية، واستخدم نماذج صور مدرّبة مسبقًا، وناقش حدود الذكاء الاصطناعي والتحيّز والخصوصية." },
                 ].map(({ icon, id, title, titleAr, body, bodyAr }) => (
                   <div
                     key={id}
@@ -922,42 +922,42 @@ function Grade12PageInner() {
                 <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.25] mb-5">
                   <EditableText id="g12m2-path-title-1" as="span" defaultValue="Your Step-by-Step Roadmap." valueAr="خارطة طريقك خطوة بخطوة." className="block" />
                 </h2>
-                <EditableText id="g12m2-path-body" as="p" defaultValue="From raw data pipelines to deployed ensemble models." valueAr="من أنابيب البيانات الخام إلى النماذج التجميعية المنشورة." className="text-lg text-muted-foreground max-w-2xl mx-auto" />
+                <EditableText id="g12m2-path-body" as="p" defaultValue="From your first machine-learning model to real business recommendations." valueAr="من أول نموذج تعلّم آلي إلى توصيات أعمال حقيقية." className="text-lg text-muted-foreground max-w-2xl mx-auto" />
               </div>
 
               <VerticalRoadmap
                 modules={[
                   {
                     id: "g12m2s1",
-                    badge: "Section 01 · Data Prep & ML Fundamentals",
-                    badgeAr: "القسم 01 · تجهيز البيانات وأساسيات التعلّم الآلي",
-                    title: "Data Prep & ML Fundamentals",
-                    titleAr: "تجهيز البيانات وأساسيات التعلّم الآلي",
-                    body: "Lay the groundwork! Learn the foundations of predictive analysis, prepare datasets through encoding and scaling, and train your very first linear regression models.",
-                    bodyAr: "ضع الأساس! تعلّم أصول التحليل التنبّؤي، وجهّز مجموعات البيانات عبر الترميز والتحجيم، ودرّب أوّل نماذج الانحدار الخطّي.",
-                    skill: "Data Prep & ML",
+                    badge: "Section 01 · ML Foundations: Regression & Classification",
+                    badgeAr: "القسم 01 · أساسيات التعلّم الآلي: الانحدار والتصنيف",
+                    title: "ML Foundations: Regression & Classification",
+                    titleAr: "أساسيات التعلّم الآلي: الانحدار والتصنيف",
+                    body: "Learn how Machine Learning differs from traditional programming, predict energy use with Linear Regression, classify crops with Logistic Regression and kNN, and prepare data with encoding, scaling and feature engineering.",
+                    bodyAr: "تعرّف على اختلاف التعلّم الآلي عن البرمجة التقليدية، وتنبّأ باستهلاك الطاقة بالانحدار الخطي، وصنّف المحاصيل بالانحدار اللوجستي و{{kNN}}، وجهّز البيانات بالترميز والتحجيم وهندسة الميزات.",
+                    skill: "Regression & Classification",
                     lessons: [],
                   },
                   {
                     id: "g12m2s2",
-                    badge: "Section 02 · Advanced Models & Evaluation",
-                    badgeAr: "القسم 02 · النماذج المتقدّمة والتقييم",
-                    title: "Advanced Models & Evaluation",
-                    titleAr: "النماذج المتقدّمة والتقييم",
-                    body: "Level up your AI. Build classification models, evaluate their accuracy using industry-standard metrics, and harness the power of Decision Trees and Random Forests.",
-                    bodyAr: "ارتقِ بذكائك الاصطناعي. ابنِ نماذج تصنيف، وقيّم دقّتها بمقاييس قياسية في الصناعة، واستثمر قوّة أشجار القرار والغابات العشوائية.",
-                    skill: "Models & Evaluation",
+                    badge: "Section 02 · Evaluation, Trees & Clustering",
+                    badgeAr: "القسم 02 · التقييم والأشجار والتجميع",
+                    title: "Evaluation, Trees & Clustering",
+                    titleAr: "التقييم والأشجار والتجميع",
+                    body: "Evaluate a fraud detector with confusion matrices, precision, recall and F1, improve models with cross-validation, compare Decision Trees and Random Forests, and discover groups in data with K-Means.",
+                    bodyAr: "قيّم كاشف احتيال بمصفوفة الالتباس والدقة النوعية والاستدعاء و{{F1}}، وحسّن النماذج بالتحقق المتقاطع، وقارن أشجار القرار بالغابات العشوائية، واكتشف المجموعات في البيانات بـ{{K-Means}}.",
+                    skill: "Evaluation & Clustering",
                     lessons: [],
                   },
                   {
                     id: "g12m2s3",
-                    badge: "Section 03 · AI Agents, Business & Deployment",
-                    badgeAr: "القسم 03 · وكلاء الذكاء الاصطناعي والأعمال والنشر",
-                    title: "AI Agents, Business & Deployment",
-                    titleAr: "وكلاء الذكاء الاصطناعي والأعمال والنشر",
-                    body: "Connect code to the real world. Use AI agents to accelerate your coding, apply data science to business logistics, and publish your models to a professional GitHub portfolio.",
-                    bodyAr: "اربط الكود بالعالم الحقيقي. استخدم وكلاء الذكاء الاصطناعي لتسريع برمجتك، طبّق علم البيانات على لوجستيات الأعمال، وانشر نماذجك على محفظة {{GitHub}} احترافية.",
-                    skill: "AI Agents & Deployment",
+                    badge: "Section 03 · Neural Networks, Modern AI & Final Project",
+                    badgeAr: "القسم 03 · الشبكات العصبية والذكاء الاصطناعي الحديث والمشروع النهائي",
+                    title: "Neural Networks, Modern AI & Final Project",
+                    titleAr: "الشبكات العصبية والذكاء الاصطناعي الحديث والمشروع النهائي",
+                    body: "Build and train your first neural network, explore CNNs, pre-trained models and responsible AI, then complete the Talabat Delivery Zone Intelligence project and publish it on GitHub.",
+                    bodyAr: "ابنِ أول شبكة عصبية ودرّبها، واستكشف الشبكات الالتفافية والنماذج المدرّبة مسبقًا والاستخدام المسؤول للذكاء الاصطناعي، ثم أكمل مشروع ذكاء مناطق التوصيل لطلبات وانشره على {{GitHub}}.",
+                    skill: "Neural Networks & Final Project",
                     lessons: [],
                   },
                 ]}
@@ -972,7 +972,7 @@ function Grade12PageInner() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 md:py-28">
               <div className="text-center mb-12 sm:mb-16">
                 <EditableText id="g12m2-skills-title" as="h2" defaultValue="Hard Code. Soft Skills." valueAr="تقنيات صلبة. مهارات ناعمة." className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight mb-5" />
-                <EditableText id="g12m2-skills-body" as="p" defaultValue="Every graduate leaves with applied machine learning fluency and the business storytelling skills to ship a portfolio-ready predictive engine." valueAr="يخرج كلّ خرّيج بطلاقة تطبيقية في التعلّم الآلي ومهارات سرد أعمال لتقديم محرّك تنبّؤ جاهز للعرض." className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto" />
+                <EditableText id="g12m2-skills-body" as="p" defaultValue="Every graduate leaves able to build, evaluate and explain machine-learning models, and to turn their results into decisions." valueAr="يغادر كل خرّيج قادرًا على بناء نماذج التعلّم الآلي وتقييمها وشرحها، وتحويل نتائجها إلى قرارات." className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto" />
               </div>
 
               <div className="space-y-10 lg:space-y-0 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_repeat(4,1fr)] lg:gap-x-10 lg:gap-y-5">
@@ -982,10 +982,10 @@ function Grade12PageInner() {
                     <span className="h-px flex-1 bg-border" />
                   </div>
                   {[
-                    { id: "ml-algos", icon: iconG5Syntax, title: "Machine Learning Algorithms", titleAr: "خوارزميات التعلّم الآلي", body: "Implement regression and classification algorithms to power accurate, data-driven predictions.", bodyAr: "طبّق خوارزميات الانحدار والتصنيف لإنتاج تنبّؤات دقيقة قائمة على البيانات." },
-                    { id: "random-forest", icon: iconG5Game, title: "Random Forest", titleAr: "الغابة العشوائية", body: "Train ensemble Random Forest models to boost predictive accuracy on real-world datasets.", bodyAr: "درّب نماذج الغابة العشوائية التجميعية لرفع دقّة التنبّؤ على مجموعات بيانات واقعية." },
-                    { id: "feature-eng", icon: iconG5Logic, title: "Feature Engineering", titleAr: "هندسة الميزات", body: "Encode, scale, and select the right features so models learn from clean, signal-rich data.", bodyAr: "رمّز وحجّم واختر الميزات المناسبة لتتعلّم النماذج من بيانات نظيفة وغنيّة بالإشارة." },
-                    { id: "colab-github", icon: iconG5Debug, title: "Google Colab & GitHub", titleAr: "{{Google Colab}} و{{GitHub}}", body: "Develop notebooks in Colab and ship versioned, reviewable code to a GitHub portfolio.", bodyAr: "طوّر دفاتر {{Colab}} وادفع كوداً موسوماً وقابلاً للمراجعة إلى محفظة {{GitHub}}." },
+                    { id: "ml-algos", icon: iconG5Syntax, title: "Regression & Classification", titleAr: "الانحدار والتصنيف", body: "Build Linear Regression, Logistic Regression and kNN models to predict numbers and categories.", bodyAr: "ابنِ نماذج الانحدار الخطي والانحدار اللوجستي و{{kNN}} للتنبّؤ بالأرقام والفئات." },
+                    { id: "random-forest", icon: iconG5Game, title: "Decision Trees & Random Forests", titleAr: "أشجار القرار والغابات العشوائية", body: "Train tree-based models, control their depth and read feature importance.", bodyAr: "درّب النماذج القائمة على الأشجار، وتحكّم في عمقها، واقرأ أهمية الميزات." },
+                    { id: "feature-eng", icon: iconG5Logic, title: "Clustering with K-Means", titleAr: "التجميع بـ{{K-Means}}", body: "Scale features, choose k with the Elbow Method and interpret the clusters you find.", bodyAr: "حجّم الميزات، واختر عدد المجموعات بطريقة المرفق، وفسّر المجموعات التي تكتشفها." },
+                    { id: "colab-github", icon: iconG5Debug, title: "Neural Networks & Transfer Learning", titleAr: "الشبكات العصبية ونقل التعلّم", body: "Train a neural network and use pre-trained image models in Google Colab.", bodyAr: "درّب شبكة عصبية واستخدم نماذج صور مدرّبة مسبقًا في {{Google Colab}}." },
                   ].map((s) => (
                     <div key={s.id} className="bg-primary-soft rounded-3xl p-6 sm:p-7 h-full">
                       <div className="mb-4"><img src={s.icon} alt="" className="w-8 h-8" /></div>
@@ -1001,10 +1001,10 @@ function Grade12PageInner() {
                     <span className="h-px flex-1 bg-border" />
                   </div>
                   {[
-                    { id: "business", icon: iconG5Creative, title: "Business Acumen", titleAr: "ذكاء الأعمال", body: "Frame ML problems around business goals so models solve what stakeholders actually need.", bodyAr: "أطّر مشاكل التعلّم الآلي حول أهداف الأعمال لتحلّ النماذج ما يحتاجه أصحاب القرار فعلاً." },
-                    { id: "ai-coding", icon: iconG5Resilience, title: "AI-Assisted Coding", titleAr: "البرمجة بمساعدة الذكاء الاصطناعي", body: "Collaborate with AI coding agents to ship faster while staying in control of the code.", bodyAr: "تعاون مع وكلاء البرمجة الذكية لإنجاز أسرع مع البقاء مسيطراً على الكود." },
-                    { id: "model-eval", icon: iconG5Portfolio, title: "Model Evaluation", titleAr: "تقييم النماذج", body: "Use evaluation metrics and validation strategies to judge model quality before shipping.", bodyAr: "استخدم مقاييس التقييم واستراتيجيات التحقّق للحكم على جودة النموذج قبل النشر." },
-                    { id: "data-decisions", icon: iconG5Pitch, title: "Data-Driven Decision Making", titleAr: "اتّخاذ القرار القائم على البيانات", body: "Translate model output into clear, justified recommendations leadership can act on.", bodyAr: "حوّل مخرجات النموذج إلى توصيات واضحة ومبرّرة يمكن للقيادة التحرّك بناءً عليها." },
+                    { id: "business", icon: iconG5Creative, title: "Business Thinking", titleAr: "التفكير في الأعمال", body: "Turn machine-learning results into clear recommendations a business can act on.", bodyAr: "حوّل نتائج التعلّم الآلي إلى توصيات واضحة يمكن للشركة العمل بها." },
+                    { id: "ai-coding", icon: iconG5Resilience, title: "Evidence-Based Choices", titleAr: "اختيارات قائمة على الأدلة", body: "Compare models fairly and choose the best one using metrics, not guesses.", bodyAr: "قارن النماذج بإنصاف واختر أفضلها بناءً على المقاييس لا التخمين." },
+                    { id: "model-eval", icon: iconG5Portfolio, title: "Responsible AI", titleAr: "الذكاء الاصطناعي المسؤول", body: "Recognize AI limits, confidence, bias and privacy risks before trusting a model.", bodyAr: "تعرّف على حدود الذكاء الاصطناعي ومستوى ثقته والتحيّز ومخاطر الخصوصية قبل الوثوق بأي نموذج." },
+                    { id: "data-decisions", icon: iconG5Pitch, title: "Professional Presentation", titleAr: "العرض الاحترافي", body: "Document your project on GitHub and present your findings confidently with Canva.", bodyAr: "وثّق مشروعك على {{GitHub}} واعرض نتائجك بثقة باستخدام {{Canva}}." },
                   ].map((s) => (
                     <div key={s.id} className="bg-accent-soft rounded-3xl p-6 sm:p-7 h-full">
                       <div className="mb-4"><img src={s.icon} alt="" className="w-8 h-8" /></div>
@@ -1024,28 +1024,28 @@ function Grade12PageInner() {
                 <h2 className="text-[24px] sm:text-[30px] md:text-[42px] font-semibold tracking-tight leading-[1.3] mb-5">
                   <EditableText id="g12m2-capstone-title-1" as="span" defaultValue="The Final Project." valueAr="المشروع النهائي." className="block" />
                 </h2>
-                <EditableText id="g12m2-capstone-body" as="p" defaultValue="Showcasing predictive machine learning applied to business logistics." valueAr="إبراز التعلّم الآلي التنبّؤي مطبّقاً على لوجستيات الأعمال." className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed" />
+                <EditableText id="g12m2-capstone-body" as="p" defaultValue="Showcasing unsupervised machine learning applied to a real delivery business." valueAr="إبراز التعلّم الآلي غير الموجّه مطبّقًا على شركة توصيل حقيقية." className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed" />
               </div>
 
               {(() => {
                 const items = [
                   {
                     id: "p1",
-                    title: "Food Delivery Time Prediction",
-                    titleAr: "تنبّؤ وقت توصيل الطعام",
-                    intro: "Students combine all their machine learning knowledge to solve a real-world business problem: predicting food delivery times. They build, train, and evaluate an AI model that processes complex datasets to generate accurate estimates.",
-                    introAr: "يجمع الطلاب كلّ معرفتهم في التعلّم الآلي لحلّ مشكلة عمل حقيقية: التنبّؤ بأوقات توصيل الطعام. يبنون ويدرّبون ويقيّمون نموذج ذكاء اصطناعي يعالج مجموعات بيانات معقّدة لإنتاج تقديرات دقيقة.",
+                    title: "Talabat Delivery Zone Intelligence",
+                    titleAr: "ذكاء مناطق التوصيل لطلبات",
+                    intro: "Students use unsupervised machine learning to understand Talabat's delivery zones. They prepare and scale the zone data, apply K-Means clustering, choose the number of clusters with the Elbow Method, then name each zone type and turn the results into business recommendations.",
+                    introAr: "يستخدم الطلاب التعلّم الآلي غير الموجّه لفهم مناطق التوصيل لدى طلبات. يجهّزون بيانات المناطق ويحجّمونها، ويطبّقون التجميع بـ{{K-Means}}، ويختارون عدد المجموعات بطريقة المرفق، ثم يسمّون كل نوع من المناطق ويحوّلون النتائج إلى توصيات أعمال.",
                     image: g12M2CapstoneUber,
-                    alt: "Food delivery time prediction preview",
+                    alt: "Talabat delivery zone clustering preview",
                   },
                   {
                     id: "p2",
-                    title: "Professional Deployment via GitHub",
-                    titleAr: "النشر الاحترافي عبر {{GitHub}}",
-                    intro: "After building their predictive engine, students connect Google Colab to GitHub to version control their code and present their findings to parents, proving their readiness for university and the tech industry.",
-                    introAr: "بعد بناء محرّك التنبّؤ، يربط الطلاب {{Google Colab}} بـ{{GitHub}} للتحكّم في إصدارات الكود ويعرضون نتائجهم لأولياء الأمور، مثبتين جاهزيّتهم للجامعة وصناعة التقنية.",
+                    title: "Publish on GitHub & Present",
+                    titleAr: "النشر على {{GitHub}} والعرض",
+                    intro: "Students create a professional GitHub repository for their project, organize the files and documentation, write a clear README, then present their findings with Canva and share the final project with others.",
+                    introAr: "ينشئ الطلاب مستودعًا احترافيًا لمشروعهم على {{GitHub}}، وينظّمون الملفات والتوثيق، ويكتبون ملف {{README}} واضحًا، ثم يعرضون نتائجهم باستخدام {{Canva}} ويشاركون المشروع النهائي مع الآخرين.",
                     image: g12M2CapstoneDeployment,
-                    alt: "GitHub deployment dashboard",
+                    alt: "README of the talabat-delivery-zone-intelligence project repository",
                   },
                 ];
                 return (
